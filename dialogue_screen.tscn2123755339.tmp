@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://pcosxg30kkx2"]
+
+[ext_resource type="Script" uid="uid://cd6ls8te3ne5h" path="res://dialogue_screen.gd" id="1_uhn5l"]
+
+[node name="DialogueScreen" type="Control" unique_id=530766272]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_uhn5l")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1555720243]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -253.0
+offset_top = -104.5
+offset_right = 253.0
+offset_bottom = 104.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 40
+
+[node name="Character" type="Label" parent="VBoxContainer" unique_id=898691160]
+layout_mode = 2
+text = "Juan"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Dialogue" type="Label" parent="VBoxContainer" unique_id=2079940804]
+layout_mode = 2
+text = "I know you are real, Malayari. There's this chinita that walks around the library often. I kind of want her to notice me a little more..."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Buttons" type="HBoxContainer" parent="VBoxContainer" unique_id=352204260]
+layout_mode = 2
+theme_override_constants/separation = 190
+
+[node name="YesButton" type="Button" parent="VBoxContainer/Buttons" unique_id=538824720]
+layout_mode = 2
+text = "Yes"
+
+[node name="MaybeButton" type="Button" parent="VBoxContainer/Buttons" unique_id=405128607]
+layout_mode = 2
+text = "Maybe"
+
+[node name="NoButton" type="Button" parent="VBoxContainer/Buttons" unique_id=951075271]
+layout_mode = 2
+text = "No
+"

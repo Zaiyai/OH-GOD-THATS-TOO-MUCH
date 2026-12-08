@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cmipi2ikipxn6"]
+
+[ext_resource type="PackedScene" uid="uid://pcosxg30kkx2" path="res://scenes/dialogue_screen.tscn" id="1_f3sb7"]
+
+[node name="World" type="Node2D" unique_id=1172849116]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1362483272]
+
+[node name="DialogueScreen" parent="CanvasLayer" unique_id=530766272 instance=ExtResource("1_f3sb7")]

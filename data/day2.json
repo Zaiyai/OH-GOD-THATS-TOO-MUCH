@@ -1,0 +1,137 @@
+{
+  "day": 2,
+  "wishes": [
+	{
+	  "character": "Juan",
+	  "role": "Hopeless Romantic Student",
+	  "variants": [
+		{
+		  "node_id": "JUAN_02_NEG",
+		  "conditions": { "requires_any": ["JUAN_D1_NEG"] },
+		  "dialogues": "Thank you for granting my wish! I don’t think she liked it though. I honestly feel like she hates me now. I might still have a chance though. I wish she could just give me a hint.",
+		  "domain_keywords": ["hint", "sign", "clue", "notice", "maria", "love", "chance", "feel", "heart"],
+		  "negative_triggers": ["blind", "glow", "laser", "stalk", "follow", "explode", "scream", "loud", "repel", "curse"],
+		  "outcomes": {
+			"negative": {
+			  "adds_tag": "JUAN_D2_NEG",
+			  "faith_delta": -12,
+			  "strain_delta": 22
+			},
+			"neutral": {
+			  "adds_tag": "JUAN_D2_NEU",
+			  "faith_delta": -4,
+			  "strain_delta": 8
+			},
+			"positive": {
+			  "adds_tag": "JUAN_D2_POS",
+			  "faith_delta": 14,
+			  "strain_delta": 14
+			}
+		  }
+		},
+		{
+		  "node_id": "JUAN_02_NEU",
+		  "conditions": { "requires_any": ["JUAN_D1_NEU"] },
+		  "dialogues": "Thank you for granting my wish! I think she liked it. But I don’t think she likes me. I wish she could just give me a hint.",
+		  "domain_keywords": ["hint", "sign", "clue", "notice", "maria", "love", "chance", "feel", "heart"],
+		  "negative_triggers": ["blind", "glow", "laser", "stalk", "follow", "explode", "scream", "loud", "repel", "curse"],
+		  "outcomes": {
+			"negative": {
+			  "adds_tag": "JUAN_D2_NEG",
+			  "faith_delta": -12,
+			  "strain_delta": 22
+			},
+			"neutral": {
+			  "adds_tag": "JUAN_D2_NEU",
+			  "faith_delta": -4,
+			  "strain_delta": 8
+			},
+			"positive": {
+			  "adds_tag": "JUAN_D2_POS",
+			  "faith_delta": 14,
+			  "strain_delta": 14
+			}
+		  }
+		},
+		{
+		  "node_id": "JUAN_02_POS",
+		  "conditions": { "requires_any": ["JUAN_D1_POS"] },
+		  "dialogues": "Thank you for granting my wish! She loved it. I’m not too sure if she loves me though. I wish she could just give me a hint.",
+		  "domain_keywords": ["hint", "sign", "clue", "notice", "maria", "love", "chance", "feel", "heart"],
+		  "negative_triggers": ["blind", "glow", "laser", "stalk", "follow", "explode", "scream", "loud", "repel", "curse"],
+		  "outcomes": {
+			"negative": {
+			  "adds_tag": "JUAN_D2_NEG",
+			  "faith_delta": -12,
+			  "strain_delta": 22
+			},
+			"neutral": {
+			  "adds_tag": "JUAN_D2_NEU",
+			  "faith_delta": -4,
+			  "strain_delta": 8
+			},
+			"positive": {
+			  "adds_tag": "JUAN_D2_POS",
+			  "faith_delta": 14,
+			  "strain_delta": 14
+			}
+		  }
+		}
+	  ]
+	},
+	{
+	  "character": "Maria",
+	  "role": "Diligent Student & Aya's Tutor",
+	  "variants": [
+		{
+		  "node_id": "MARIA_01_CREEP",
+		  "conditions": { "requires_any": ["JUAN_CREEP"] },
+		  "dialogues": "I don't know if you're real or not, Malayari, but I wish that this boy from the library would realize that I'm actually not into him. It distracts me from my studies.",
+		  "domain_keywords": ["boy", "library", "study", "focus", "away", "leave", "alone", "repel", "shield", "ice"],
+		  "negative_triggers": ["launch", "magnet", "blast", "yeet", "throw", "fly", "banish", "hurt", "wall"],
+		  "outcomes": {
+			"negative": {
+			  "adds_tag": "MARIA_GUILTY",
+			  "faith_delta": -10,
+			  "strain_delta": 24
+			},
+			"neutral": {
+			  "adds_tag": "MARIA_ICE_QUEEN",
+			  "faith_delta": 2,
+			  "strain_delta": 6
+			},
+			"positive": {
+			  "adds_tag": "MARIA_ICE_QUEEN",
+			  "faith_delta": 12,
+			  "strain_delta": 15
+			}
+		  }
+		},
+		{
+		  "node_id": "MARIA_01_EXAMS",
+		  "conditions": {},
+		  "dialogues": "I don't know if you're real or not, Malayari, but I wish that I'm able to just absorb the knowledge from my books for this upcoming exam.",
+		  "domain_keywords": ["book", "absorb", "knowledge", "exam", "brain", "smart", "genius", "read", "study", "memory"],
+		  "negative_triggers": ["eat", "literal", "ink", "skin", "melt", "paper", "explode", "head", "dictionary"],
+		  "outcomes": {
+			"negative": {
+			  "adds_tag": "MARIA_FOOTNOTE",
+			  "faith_delta": -8,
+			  "strain_delta": 25
+			},
+			"neutral": {
+			  "adds_tag": "MARIA_GENIUS",
+			  "faith_delta": 4,
+			  "strain_delta": 5
+			},
+			"positive": {
+			  "adds_tag": "MARIA_GENIUS",
+			  "faith_delta": 16,
+			  "strain_delta": 14
+			}
+		  }
+		}
+	  ]
+	}
+  ]
+}
