@@ -27,10 +27,14 @@ func _on_advanced_day() -> void:
 	_on_advanced_wish()
 
 func _on_yes_button_pressed() -> void:
+	Dialogue.add_tag(Dialogue.Score.POSITIVE)
 	Dialogue.advance_wish()
 	
 func _on_maybe_button_pressed() -> void:
+	Dialogue.add_tag(Dialogue.Score.NEUTRAL)
 	Dialogue.advance_wish()
 
 func _on_no_button_pressed() -> void:
+	Dialogue.add_tag(Dialogue.Score.NEGATIVE)
 	Dialogue.advance_wish()
+	
