@@ -1,14 +1,19 @@
 {
   "day": 2,
-  "wishes": [
+  "entries": [
 	{
+	  "type": "wish",
 	  "character": "Juan",
 	  "role": "Hopeless Romantic Student",
 	  "variants": [
 		{
 		  "node_id": "JUAN_02_NEG",
 		  "conditions": { "requires_any": ["JUAN_D1_CREEP"] },
-		  "dialogues": "Thank you for granting my wish! I don’t think she liked it though. I honestly feel like she hates me now. I might still have a chance though. I wish she could just give me a hint.",
+		  "dialogues": [
+			"Thank you for granting my wish! I don’t think she liked it though. I honestly feel like she hates me now.",
+			"I might still have a chance though.",
+            "I wish she could just give me a hint."
+		  ],
 		  "domain_keywords": ["hint", "sign", "clue", "notice", "maria", "love", "chance", "feel", "heart"],
 		  "negative_triggers": ["blind", "glow", "laser", "stalk", "follow", "explode", "scream", "loud", "repel", "curse"],
 		  "outcomes": {
@@ -32,7 +37,11 @@
 		{
 		  "node_id": "JUAN_02_NEU",
 		  "conditions": { "requires_any": ["JUAN_D1_NEU"] },
-		  "dialogues": "Thank you for granting my wish! I think she liked it. But I don’t think she likes me. I wish she could just give me a hint.",
+		  "dialogues": [
+			"Thank you for granting my wish! I think she liked it.",
+			"But I don’t think she likes me.",
+            "I wish she could just give me a hint."
+		  ],
 		  "domain_keywords": ["hint", "sign", "clue", "notice", "maria", "love", "chance", "feel", "heart"],
 		  "negative_triggers": ["blind", "glow", "laser", "stalk", "follow", "explode", "scream", "loud", "repel", "curse"],
 		  "outcomes": {
@@ -56,7 +65,11 @@
 		{
 		  "node_id": "JUAN_02_POS",
 		  "conditions": { "requires_any": ["JUAN_D1_CHARM"] },
-		  "dialogues": "Thank you for granting my wish! She loved it. I’m not too sure if she loves me though. I wish she could just give me a hint.",
+		  "dialogues": [
+			"Thank you for granting my wish! She loved it.",
+			"I’m not too sure if she loves me though.",
+            "I wish she could just give me a hint."
+		  ],
 		  "domain_keywords": ["hint", "sign", "clue", "notice", "maria", "love", "chance", "feel", "heart"],
 		  "negative_triggers": ["blind", "glow", "laser", "stalk", "follow", "explode", "scream", "loud", "repel", "curse"],
 		  "outcomes": {
@@ -80,13 +93,17 @@
 	  ]
 	},
 	{
+	  "type": "wish",
 	  "character": "Maria",
 	  "role": "Diligent Student & Aya's Tutor",
 	  "variants": [
 		{
 		  "node_id": "MARIA_01_CREEP",
 		  "conditions": { "requires_any": ["JUAN_D1_CREEP"] },
-		  "dialogues": "I don't know if you're real or not, Malayari, but I wish that this boy from the library would realize that I'm actually not into him. It distracts me from my studies.",
+		  "dialogues": [
+			"I don't know if you're real or not, Malayari, but I wish that this boy from the library would realize that I'm actually not into him.",
+            "It distracts me from my studies."
+		  ],
 		  "domain_keywords": ["boy", "library", "study", "focus", "away", "leave", "alone", "repel", "shield", "ice"],
 		  "negative_triggers": ["launch", "magnet", "blast", "yeet", "throw", "fly", "banish", "hurt", "wall"],
 		  "outcomes": {
@@ -110,7 +127,9 @@
 		{
 		  "node_id": "MARIA_01_EXAMS",
 		  "conditions": {},
-		  "dialogues": "I don't know if you're real or not, Malayari, but I wish that I'm able to just absorb the knowledge from my books for this upcoming exam.",
+		  "dialogues": [
+            "I don't know if you're real or not, Malayari, but I wish that I'm able to just absorb the knowledge from my books for this upcoming exam."
+		  ],
 		  "domain_keywords": ["book", "absorb", "knowledge", "exam", "brain", "smart", "genius", "read", "study", "memory"],
 		  "negative_triggers": ["eat", "literal", "ink", "skin", "melt", "paper", "explode", "head", "dictionary"],
 		  "outcomes": {

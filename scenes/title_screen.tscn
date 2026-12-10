@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://br62ml2ivc0wk"]
+
+[ext_resource type="Script" uid="uid://dlrmwqhm6mvlm" path="res://scenes/title_screen.gd" id="1_fgkus"]
+
+[node name="title_screen" type="Control" unique_id=511533015 node_paths=PackedStringArray("title", "subtitle")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fgkus")
+title = NodePath("Container/Title")
+subtitle = NodePath("Container/Subtitle")
+
+[node name="Container" type="VBoxContainer" parent="." unique_id=783208848]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -0.5
+offset_top = -25.0
+offset_right = 0.5
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="Container" unique_id=409664144]
+layout_mode = 2
+text = "Title"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Container" unique_id=2071320533]
+layout_mode = 2
+text = "Subtitle"
+horizontal_alignment = 1
