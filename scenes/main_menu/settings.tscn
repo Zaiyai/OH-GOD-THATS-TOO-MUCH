@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://bixke1qou83b8"]
+
+[ext_resource type="FontFile" uid="uid://bnu5lnfh6dbti" path="res://assets/fonts/ShortStack-Regular.ttf" id="1_5p8wc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8rtd0"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="Settings" type="MarginContainer" unique_id=2093200193]
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=294758171]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Title" type="Label" parent="VBoxContainer" unique_id=909537622]
+layout_mode = 2
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="ButtonsVBox" type="VBoxContainer" parent="VBoxContainer" unique_id=1261196261]
+layout_mode = 2
+theme_override_constants/separation = 25
+
+[node name="startBtn" type="Button" parent="VBoxContainer/ButtonsVBox" unique_id=1505122253]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
+theme_override_fonts/font = ExtResource("1_5p8wc")
+theme_override_styles/normal = SubResource("StyleBoxFlat_8rtd0")
+text = "Gameplay"
+
+[node name="settingsBtn" type="Button" parent="VBoxContainer/ButtonsVBox" unique_id=778854999]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
+theme_override_fonts/font = ExtResource("1_5p8wc")
+theme_override_styles/normal = SubResource("StyleBoxFlat_8rtd0")
+text = "Audio
+"
+
+[node name="creditsBtn" type="Button" parent="VBoxContainer/ButtonsVBox" unique_id=394773631]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
+theme_override_fonts/font = ExtResource("1_5p8wc")
+theme_override_styles/normal = SubResource("StyleBoxFlat_8rtd0")
+text = "Music"
