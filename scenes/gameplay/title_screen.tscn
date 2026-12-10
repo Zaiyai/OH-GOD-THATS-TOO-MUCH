@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://br62ml2ivc0wk"]
 
-[ext_resource type="Script" uid="uid://dlrmwqhm6mvlm" path="res://scenes/title_screen.gd" id="1_fgkus"]
+[ext_resource type="Script" uid="uid://dlrmwqhm6mvlm" path="res://scenes/gameplay/title_screen.gd" id="1_fgkus"]
 
 [node name="title_screen" type="Control" unique_id=511533015 node_paths=PackedStringArray("title", "subtitle")]
 layout_mode = 3

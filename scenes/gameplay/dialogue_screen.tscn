@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://pcosxg30kkx2"]
 
-[ext_resource type="Script" uid="uid://d2foraj2g2ymq" path="res://scenes/dialogue_screen.gd" id="1_uhn5l"]
+[ext_resource type="Script" uid="uid://d2foraj2g2ymq" path="res://scenes/gameplay/dialogue_screen.gd" id="1_uhn5l"]
 
 [node name="DialogueScreen" type="Control" unique_id=530766272 node_paths=PackedStringArray("dayText", "characterText", "dialogueText", "okButton", "yesButton", "maybeButton", "noButton")]
 layout_mode = 3
