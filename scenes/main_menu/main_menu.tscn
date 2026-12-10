@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://b7tpg5y0itrrh"]
+
+[ext_resource type="Script" uid="uid://bk5ojjo3lg00n" path="res://scenes/main_menu/main_menu.gd" id="1_0ebjn"]
+[ext_resource type="FontFile" uid="uid://bnu5lnfh6dbti" path="res://assets/fonts/ShortStack-Regular.ttf" id="2_ob46e"]
+[ext_resource type="PackedScene" uid="uid://bixke1qou83b8" path="res://scenes/main_menu/settings.tscn" id="3_ob46e"]
+[ext_resource type="Texture2D" uid="uid://dso602qbqqs5x" path="res://icon.svg" id="3_uqeha"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8rtd0"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="MainMenu" type="CanvasLayer" unique_id=627137843 node_paths=PackedStringArray("menu_overlay", "back_button_container", "buttons_container", "buttons")]
+script = ExtResource("1_0ebjn")
+menu_overlay = NodePath("MenuOverlay")
+back_button_container = NodePath("BackButtonContainer")
+buttons_container = NodePath("ButtonsContainer")
+buttons = NodePath("ButtonsContainer/Buttons")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1989827466]
+offset_left = 5.0
+offset_top = 1.0
+offset_right = 1158.0
+offset_bottom = 644.0
+
+[node name="BackButtonContainer" type="MarginContainer" parent="." unique_id=1001646679]
+visible = false
+offset_right = 8.0
+offset_bottom = 58.0
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+
+[node name="BackButton" type="Button" parent="BackButtonContainer" unique_id=236985781]
+layout_mode = 2
+text = "Back"
+
+[node name="ButtonsContainer" type="MarginContainer" parent="." unique_id=1573779402]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -41.0
+offset_top = -255.0
+offset_right = 41.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_bottom = 50
+
+[node name="Buttons" type="VBoxContainer" parent="ButtonsContainer" unique_id=953785515]
+layout_mode = 2
+theme_override_constants/separation = 25
+
+[node name="startBtn" type="Button" parent="ButtonsContainer/Buttons" unique_id=1577895904]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
+theme_override_fonts/font = ExtResource("2_ob46e")
+theme_override_styles/normal = SubResource("StyleBoxFlat_8rtd0")
+text = "Start"
+
+[node name="settingsBtn" type="Button" parent="ButtonsContainer/Buttons" unique_id=71124116 groups=["menu_buttons"]]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
+theme_override_fonts/font = ExtResource("2_ob46e")
+theme_override_styles/normal = SubResource("StyleBoxFlat_8rtd0")
+text = "Settings"
+
+[node name="creditsBtn" type="Button" parent="ButtonsContainer/Buttons" unique_id=2051352735 groups=["menu_buttons"]]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
+theme_override_fonts/font = ExtResource("2_ob46e")
+theme_override_styles/normal = SubResource("StyleBoxFlat_8rtd0")
+text = "Credits"
+
+[node name="quitBtn" type="Button" parent="ButtonsContainer/Buttons" unique_id=25498870]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
+theme_override_fonts/font = ExtResource("2_ob46e")
+theme_override_styles/normal = SubResource("StyleBoxFlat_8rtd0")
+text = "Quit
+"
+
+[node name="MenuOverlay" type="MarginContainer" parent="." unique_id=870750973]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="MenuOverlay" unique_id=126720130]
+layout_mode = 2
+texture = ExtResource("3_uqeha")
+
+[node name="Settings" parent="MenuOverlay" unique_id=2093200193 instance=ExtResource("3_ob46e")]
+layout_mode = 2
+
+[connection signal="pressed" from="BackButtonContainer/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="ButtonsContainer/Buttons/settingsBtn" to="." method="_on_settings_btn_pressed"]
