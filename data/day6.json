@@ -1,0 +1,59 @@
+{
+  "day": 6,
+  "wishes": [
+	{
+	  "character": "Maria",
+	  "role": "Caring Ate (Tutoring Aya)",
+	  "variants": [
+		{
+		  "node_id": "MARIA_02_AYA_STRESSED",
+		  "conditions": { "requires_any": ["MARIA_ICE_QUEEN", "MARIA_FOOTNOTE"] },
+		  "dialogues": "Malayari, Aya has been crying over her math homework all afternoon, and I can't even comfort her properly like this. I just wish she didn't struggle so much in school.",
+		  "domain_keywords": ["aya", "math", "homework", "school", "smart", "solve", "numbers", "learn", "easy"],
+		  "negative_triggers": ["tyrant", "audit", "tax", "ruthless", "destroy", "calculator", "robot", "overlord"],
+		  "outcomes": {
+			"negative": {
+			  "adds_tag": "AYA_TYRANT",
+			  "faith_delta": -10,
+			  "strain_delta": 22
+			},
+			"neutral": {
+			  "adds_tag": "AYA_STAR",
+			  "faith_delta": 5,
+			  "strain_delta": 6
+			},
+			"positive": {
+			  "adds_tag": "AYA_STAR",
+			  "faith_delta": 15,
+			  "strain_delta": 14
+			}
+		  }
+		},
+		{
+		  "node_id": "MARIA_02_AYA_HAPPY",
+		  "conditions": {},
+		  "dialogues": "Malayari, I love tutoring Aya—she's like a little sister to me. She's so shy in class though! I wish she had a little more confidence to speak up.",
+		  "domain_keywords": ["aya", "confidence", "voice", "speak", "loud", "brave", "shine", "class", "proud"],
+		  "negative_triggers": ["megaphone", "shatter", "scream", "sonic", "boom", "deaf", "blast", "windows"],
+		  "outcomes": {
+			"negative": {
+			  "adds_tag": "AYA_MEGAPHONE",
+			  "faith_delta": -12,
+			  "strain_delta": 25
+			},
+			"neutral": {
+			  "adds_tag": "AYA_STAR",
+			  "faith_delta": 5,
+			  "strain_delta": 5
+			},
+			"positive": {
+			  "adds_tag": "AYA_STAR",
+			  "faith_delta": 16,
+			  "strain_delta": 14
+			}
+		  }
+		}
+	  ]
+	}
+  ]
+}

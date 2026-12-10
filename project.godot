@@ -15,6 +15,10 @@ run/main_scene="uid://b7tpg5y0itrrh"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Dialogue="*uid://dyn613h2meib"
+
 [dotnet]
 
 project/assembly_name="OH GOD- THAT-S TOO MUCH!"

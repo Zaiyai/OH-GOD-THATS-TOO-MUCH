@@ -1,0 +1,39 @@
+{
+  "day": 1,
+  "entries": [
+	{
+	  "type": "wish",
+	  "character": "Juan",
+	  "role": "Hopeless Romantic Student",
+	  "variants": [
+		{
+		  "node_id": "JUAN_01_START",
+		  "conditions": {},
+		  "dialogues": [
+			"I know you are real, Malayari. There's this chinita (Maria) that walks around the library often.",
+            "I kind of want her to notice me a little more..."
+		  ],
+		  "domain_keywords": ["notice", "library", "maria", "love", "charm", "glow", "attract", "look", "book"],
+		  "negative_triggers": ["blind", "glow", "laser", "stalk", "follow", "explode", "scream", "loud", "repel", "curse"],
+		  "outcomes": {
+			"negative": {
+			  "adds_tag": "JUAN_D1_CREEP",
+			  "faith_delta": -12,
+			  "strain_delta": 22
+			},
+			"neutral": {
+			  "adds_tag": "JUAN_D1_NEU",
+			  "faith_delta": -4,
+			  "strain_delta": 8
+			},
+			"positive": {
+			  "adds_tag": "JUAN_D1_CHARM",
+			  "faith_delta": 14,
+			  "strain_delta": 14
+			}
+		  }
+		}
+	  ]
+	}
+  ]
+}
