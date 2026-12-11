@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://b7tpg5y0itrrh"]
 
-[ext_resource type="FontFile" uid="uid://bnu5lnfh6dbti" path="res://assets/fonts/ShortStack-Regular.ttf" id="1_28flt"]
+[ext_resource type="Texture2D" uid="uid://bnahaf47bp1l6" path="res://assets/images/main page .png" id="1_bqqt6"]
+[ext_resource type="FontFile" uid="uid://bnu5lnfh6dbti" path="res://assets/fonts/ShortStack-Regular.ttf" id="1_l6cm7"]
+[ext_resource type="FontFile" uid="uid://dv7x312v55qa8" path="res://assets/fonts/HennyPenny-Regular.ttf" id="2_ekxnf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8rtd0"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -14,43 +16,89 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bqqt6"]
+bg_color = Color(0.1065897, 0.072992705, 0.048553996, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c5k48"]
+bg_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
 [node name="Main" type="Node2D" unique_id=1641981554]
 
+[node name="Background" type="TextureRect" parent="." unique_id=1989827466]
+offset_left = 5.0
+offset_top = 1.0
+offset_right = 1158.0
+offset_bottom = 644.0
+texture = ExtResource("1_bqqt6")
+expand_mode = 1
+
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=953785515]
-offset_left = 503.0
-offset_top = 397.0
-offset_right = 674.0
-offset_bottom = 582.0
+offset_left = 834.0
+offset_top = 393.0
+offset_right = 1014.0
+offset_bottom = 584.0
 theme_override_constants/separation = 25
 
 [node name="startBtn" type="Button" parent="VBoxContainer" unique_id=1577895904]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
-theme_override_fonts/font = ExtResource("1_28flt")
+theme_override_fonts/font = ExtResource("1_l6cm7")
 theme_override_styles/normal = SubResource("StyleBoxFlat_8rtd0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bqqt6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_c5k48")
 text = "Start"
 
-[node name="creditsBtn" type="Button" parent="VBoxContainer" unique_id=2051352735]
+[node name="setttingsBtn" type="Button" parent="VBoxContainer" unique_id=2141673308]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
-theme_override_fonts/font = ExtResource("1_28flt")
+theme_override_fonts/font = ExtResource("1_l6cm7")
 theme_override_styles/normal = SubResource("StyleBoxFlat_8rtd0")
-text = "Credits"
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bqqt6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_c5k48")
+text = "Settings
+"
 
-[node name="quitBtn" type="Button" parent="VBoxContainer" unique_id=25498870]
+[node name="credsBtn" type="Button" parent="VBoxContainer" unique_id=1580648195]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
-theme_override_fonts/font = ExtResource("1_28flt")
+theme_override_fonts/font = ExtResource("1_l6cm7")
 theme_override_styles/normal = SubResource("StyleBoxFlat_8rtd0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bqqt6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_c5k48")
+text = "Credits
+"
+
+[node name="quitBtn" type="Button" parent="VBoxContainer" unique_id=160449773]
+visible = false
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
+theme_override_fonts/font = ExtResource("1_l6cm7")
+theme_override_styles/normal = SubResource("StyleBoxFlat_8rtd0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bqqt6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_c5k48")
 text = "Quit
 "
 
-[node name="Background" type="TextureRect" parent="." unique_id=1989827466]
-visible = false
-offset_left = 5.0
-offset_top = 1.0
-offset_right = 1158.0
-offset_bottom = 644.0
+[node name="Label" type="Label" parent="." unique_id=1955306977]
+offset_left = 762.0
+offset_top = 80.0
+offset_right = 1107.0
+offset_bottom = 377.0
+theme_override_colors/font_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
+theme_override_fonts/font = ExtResource("2_ekxnf")
+theme_override_font_sizes/font_size = 54
+text = "OH GOD! 
+THAT's ...
+TOO MUCH!"

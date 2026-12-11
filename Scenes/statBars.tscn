@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cous3y26ns5u1"]
+
+[node name="StatBars" type="Control" unique_id=1217644405]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="statBar" type="ProgressBar" parent="." unique_id=358337602]
+layout_mode = 0
+offset_left = 187.0
+offset_top = 41.0
+offset_right = 460.0
+offset_bottom = 76.0
