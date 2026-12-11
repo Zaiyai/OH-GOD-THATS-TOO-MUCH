@@ -1,6 +1,5 @@
 extends Control
 
-@export var dayText : Label
 @export var characterText : Label
 @export var dialogueText : Label
 
@@ -17,7 +16,6 @@ func _ready() -> void:
 	Dialogue.advanced_entry.connect(_on_advanced_entry)
 	Dialogue.advanced_text.connect(_on_advanced_text)
 	
-	dayText.text = "Day " + str(Dialogue.day_counter)
 	characterText.text = Dialogue.current_character
 	dialogueText.text = Dialogue.current_text
 
@@ -31,7 +29,6 @@ func _on_advanced_entry() -> void:
 	dialogueText.text = Dialogue.current_text
 
 func _on_advanced_day() -> void:
-	dayText.text = "Day " + str(Dialogue.day_counter)
 	_on_advanced_entry()
 
 func _on_ok_button_pressed() -> void:

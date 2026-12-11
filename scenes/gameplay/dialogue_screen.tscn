@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://pcosxg30kkx2"]
 
 [ext_resource type="Script" uid="uid://d2foraj2g2ymq" path="res://scenes/gameplay/dialogue_screen.gd" id="1_uhn5l"]
-[ext_resource type="Texture2D" uid="uid://dso602qbqqs5x" path="res://icon.svg" id="2_d3yy4"]
 [ext_resource type="Script" uid="uid://bdotx1iba7dmg" path="res://scenes/gameplay/text_box.gd" id="3_20570"]
 
 [node name="DialogueScreen" type="Control" unique_id=530766272 node_paths=PackedStringArray("dayText", "characterText", "dialogueText", "okButton", "textbox", "submitButton")]
@@ -12,38 +11,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_uhn5l")
-dayText = NodePath("DayContainer/Day")
+dayText = NodePath("")
 characterText = NodePath("BottomContainer/CharacterNameContainer/Character")
 dialogueText = NodePath("DialogueContainer/Dialogue")
 okButton = NodePath("BottomContainer/InputContainer/TextBoxContainer/OkButton")
 textbox = NodePath("BottomContainer/InputContainer/TextBoxContainer/TextBox")
 submitButton = NodePath("BottomContainer/InputContainer/SubmitButtonContainer/SubmitButton")
-
-[node name="DayContainer" type="MarginContainer" parent="." unique_id=2077759752]
-layout_mode = 1
-offset_right = 58.0
-offset_bottom = 38.0
-theme_override_constants/margin_left = 15
-theme_override_constants/margin_top = 15
-
-[node name="Day" type="Label" parent="DayContainer" unique_id=1961687168]
-layout_mode = 2
-text = "Day 1"
-
-[node name="CharacterContainer" type="MarginContainer" parent="." unique_id=1005346520]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -328.0
-offset_right = 265.0
-grow_vertical = 0
-theme_override_constants/margin_left = 160
-theme_override_constants/margin_bottom = 200
-
-[node name="Character" type="TextureRect" parent="CharacterContainer" unique_id=2057974977]
-layout_mode = 2
-texture = ExtResource("2_d3yy4")
 
 [node name="BottomContainer" type="MarginContainer" parent="." unique_id=504790561]
 layout_mode = 1

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dlrmwqhm6mvlm" path="res://scenes/gameplay/title_screen.gd" id="1_fgkus"]
 
-[node name="title_screen" type="Control" unique_id=511533015 node_paths=PackedStringArray("title", "subtitle")]
+[node name="TitleScreen" type="Control" unique_id=511533015 node_paths=PackedStringArray("title", "subtitle")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
