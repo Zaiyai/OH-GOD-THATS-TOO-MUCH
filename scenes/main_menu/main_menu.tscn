@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://b7tpg5y0itrrh"]
 
-[ext_resource type="Texture2D" uid="uid://bnahaf47bp1l6" path="res://assets/images/main page .png" id="1_bqqt6"]
-[ext_resource type="FontFile" uid="uid://bnu5lnfh6dbti" path="res://assets/fonts/ShortStack-Regular.ttf" id="1_l6cm7"]
-[ext_resource type="FontFile" uid="uid://dv7x312v55qa8" path="res://assets/fonts/HennyPenny-Regular.ttf" id="2_ekxnf"]
+[ext_resource type="Script" uid="uid://bk5ojjo3lg00n" path="res://scenes/main_menu/main_menu.gd" id="1_uqeha"]
+[ext_resource type="Texture2D" uid="uid://bnahaf47bp1l6" path="res://assets/images/main page .png" id="2_wem23"]
+[ext_resource type="FontFile" uid="uid://dv7x312v55qa8" path="res://assets/fonts/HennyPenny-Regular.ttf" id="3_3ovsr"]
+[ext_resource type="FontFile" uid="uid://bnu5lnfh6dbti" path="res://assets/fonts/ShortStack-Regular.ttf" id="4_5seab"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8rtd0"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -30,62 +31,72 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[node name="Main" type="Node2D" unique_id=1641981554]
+[node name="MainMenu" type="Control" unique_id=877636910 node_paths=PackedStringArray("buttons_container")]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_uqeha")
+buttons_container = NodePath("ButtonContainer")
 
 [node name="Background" type="TextureRect" parent="." unique_id=1989827466]
+layout_mode = 0
 offset_left = 5.0
 offset_top = 1.0
 offset_right = 1158.0
 offset_bottom = 644.0
-texture = ExtResource("1_bqqt6")
+texture = ExtResource("2_wem23")
 expand_mode = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=953785515]
+[node name="Title" type="Label" parent="." unique_id=1955306977]
+layout_mode = 0
+offset_left = 762.0
+offset_top = 80.0
+offset_right = 1107.0
+offset_bottom = 377.0
+theme_override_colors/font_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
+theme_override_fonts/font = ExtResource("3_3ovsr")
+theme_override_font_sizes/font_size = 54
+text = "OH GOD! 
+THAT's ...
+TOO MUCH!"
+
+[node name="ButtonContainer" type="VBoxContainer" parent="." unique_id=953785515]
+layout_mode = 0
 offset_left = 834.0
 offset_top = 393.0
 offset_right = 1014.0
 offset_bottom = 584.0
 theme_override_constants/separation = 25
 
-[node name="newgameBtn" type="Button" parent="VBoxContainer" unique_id=1577895904]
+[node name="NewGameBtn" type="Button" parent="ButtonContainer" unique_id=1577895904]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
-theme_override_fonts/font = ExtResource("1_l6cm7")
+theme_override_fonts/font = ExtResource("4_5seab")
 theme_override_styles/normal = SubResource("StyleBoxFlat_8rtd0")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_bqqt6")
 theme_override_styles/hover = SubResource("StyleBoxFlat_c5k48")
 text = "New Game"
 
-[node name="continueBtn" type="Button" parent="VBoxContainer" unique_id=627400009]
+[node name="ContinueBtn" type="Button" parent="ButtonContainer" unique_id=627400009]
+visible = false
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
-theme_override_fonts/font = ExtResource("1_l6cm7")
+theme_override_fonts/font = ExtResource("4_5seab")
 theme_override_styles/normal = SubResource("StyleBoxFlat_8rtd0")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_bqqt6")
 theme_override_styles/hover = SubResource("StyleBoxFlat_c5k48")
 text = "Continue"
 
-[node name="setttingsBtn" type="Button" parent="VBoxContainer" unique_id=2141673308]
+[node name="SetttingsBtn" type="Button" parent="ButtonContainer" unique_id=2141673308]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
-theme_override_fonts/font = ExtResource("1_l6cm7")
+theme_override_fonts/font = ExtResource("4_5seab")
 theme_override_styles/normal = SubResource("StyleBoxFlat_8rtd0")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_bqqt6")
 theme_override_styles/hover = SubResource("StyleBoxFlat_c5k48")
 text = "Settings
 "
 
-[node name="Label" type="Label" parent="." unique_id=1955306977]
-offset_left = 762.0
-offset_top = 80.0
-offset_right = 1107.0
-offset_bottom = 377.0
-theme_override_colors/font_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
-theme_override_fonts/font = ExtResource("2_ekxnf")
-theme_override_font_sizes/font_size = 54
-text = "OH GOD! 
-THAT's ...
-TOO MUCH!"
+[connection signal="pressed" from="ButtonContainer/NewGameBtn" to="." method="_on_new_game_btn_pressed"]
