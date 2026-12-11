@@ -1,0 +1,83 @@
+{
+  "day": 3,
+  "wishes": [
+	{
+	  "character": "Juan",
+	  "role": "Hopeless Romantic Student",
+	  "variants": [
+		{
+		  "node_id": "JUAN_03_NEG",
+		  "conditions": { "requires_any": ["JUAN_D2_NEG"] },
+		  "dialogues": "Okay, that definitely made things weirder between us... I just want one normal conversation with her without making a fool of myself.",
+		  "domain_keywords": ["talk", "conversation", "voice", "words", "speak", "normal", "smooth", "calm", "listen"],
+		  "negative_triggers": ["mute", "roar", "shakespeare", "opera", "sing", "echo", "curse", "scream", "freeze"],
+		  "outcomes": {
+			"negative": {
+			  "adds_tag": "JUAN_D3_NEG",
+			  "faith_delta": -12,
+			  "strain_delta": 22
+			},
+			"neutral": {
+			  "adds_tag": "JUAN_D3_NEU",
+			  "faith_delta": -4,
+			  "strain_delta": 8
+			},
+			"positive": {
+			  "adds_tag": "JUAN_D3_POS",
+			  "faith_delta": 14,
+			  "strain_delta": 14
+			}
+		  }
+		},
+		{
+		  "node_id": "JUAN_03_NEU",
+		  "conditions": { "requires_any": ["JUAN_D2_NEU"] },
+		  "dialogues": "She smiled at me briefly, so I think I'm finally on her radar! I wish I had the confidence to actually sit at her study table today.",
+		  "domain_keywords": ["confidence", "brave", "table", "sit", "study", "talk", "courage", "calm", "charm"],
+		  "negative_triggers": ["arrogant", "flex", "flip", "crash", "break", "scream", "loud", "repel", "explode"],
+		  "outcomes": {
+			"negative": {
+			  "adds_tag": "JUAN_D3_NEG",
+			  "faith_delta": -12,
+			  "strain_delta": 22
+			},
+			"neutral": {
+			  "adds_tag": "JUAN_D3_NEU",
+			  "faith_delta": -4,
+			  "strain_delta": 8
+			},
+			"positive": {
+			  "adds_tag": "JUAN_D3_POS",
+			  "faith_delta": 14,
+			  "strain_delta": 14
+			}
+		  }
+		},
+		{
+		  "node_id": "JUAN_03_POS",
+		  "conditions": { "requires_any": ["JUAN_D2_POS"] },
+		  "dialogues": "She kept glancing my way all afternoon! My heart won't stop racing. I wish I could find the perfect excuse to walk her home after library hours.",
+		  "domain_keywords": ["walk", "home", "rain", "umbrella", "time", "excuse", "together", "evening", "path"],
+		  "negative_triggers": ["storm", "flood", "lightning", "trap", "chase", "lost", "curfew", "hurricane"],
+		  "outcomes": {
+			"negative": {
+			  "adds_tag": "JUAN_D3_NEG",
+			  "faith_delta": -12,
+			  "strain_delta": 22
+			},
+			"neutral": {
+			  "adds_tag": "JUAN_D3_NEU",
+			  "faith_delta": -4,
+			  "strain_delta": 8
+			},
+			"positive": {
+			  "adds_tag": "JUAN_D3_POS",
+			  "faith_delta": 14,
+			  "strain_delta": 14
+			}
+		  }
+		}
+	  ]
+	}
+  ]
+}

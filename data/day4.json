@@ -1,0 +1,83 @@
+{
+  "day": 4,
+  "wishes": [
+	{
+	  "character": "Juan",
+	  "role": "Hopeless Romantic Student",
+	  "variants": [
+		{
+		  "node_id": "JUAN_04_NEG",
+		  "conditions": { "requires_any": ["JUAN_D3_NEG"] },
+		  "dialogues": "Malayari, I keep messing this up and I feel terrible for bothering her. Please, just let me give her a sincere, normal apology gift so she knows I mean well.",
+		  "domain_keywords": ["gift", "apologize", "book", "flower", "sincere", "normal", "sweet", "peace", "card"],
+		  "negative_triggers": ["giant", "explode", "curse", "trap", "orbit", "blind", "scream", "destroy"],
+		  "outcomes": {
+			"negative": {
+			  "adds_tag": "JUAN_CREEP",
+			  "faith_delta": -15,
+			  "strain_delta": 25
+			},
+			"neutral": {
+			  "adds_tag": "JUAN_AWKWARD",
+			  "faith_delta": 5,
+			  "strain_delta": 5
+			},
+			"positive": {
+			  "adds_tag": "JUAN_CHARMING",
+			  "faith_delta": 18,
+			  "strain_delta": 12
+			}
+		  }
+		},
+		{
+		  "node_id": "JUAN_04_NEU",
+		  "conditions": { "requires_any": ["JUAN_D3_NEU"] },
+		  "dialogues": "We finally talked for a bit! She's even sweeter up close. I want to give her a small gift tomorrow so she remembers me—nothing too crazy!",
+		  "domain_keywords": ["gift", "flower", "book", "chocolate", "sweet", "small", "heart", "memory", "smile"],
+		  "negative_triggers": ["giant", "explode", "curse", "trap", "orbit", "blind", "scream", "destroy"],
+		  "outcomes": {
+			"negative": {
+			  "adds_tag": "JUAN_CREEP",
+			  "faith_delta": -14,
+			  "strain_delta": 24
+			},
+			"neutral": {
+			  "adds_tag": "JUAN_AWKWARD",
+			  "faith_delta": 8,
+			  "strain_delta": 4
+			},
+			"positive": {
+			  "adds_tag": "JUAN_CHARMING",
+			  "faith_delta": 20,
+			  "strain_delta": 12
+			}
+		  }
+		},
+		{
+		  "node_id": "JUAN_04_POS",
+		  "conditions": { "requires_any": ["JUAN_D3_POS"] },
+		  "dialogues": "Hey, thanks! I feel like me and her are really getting along now—especially after yesterday! I guess I'm just in denial if she really likes me or not. Could you grant me a gift I could give her?",
+		  "domain_keywords": ["gift", "flower", "star", "book", "heart", "love", "sweet", "ring", "chocolate"],
+		  "negative_triggers": ["giant", "black hole", "explode", "blind", "meteor", "destroy", "curse"],
+		  "outcomes": {
+			"negative": {
+			  "adds_tag": "JUAN_CREEP",
+			  "faith_delta": -14,
+			  "strain_delta": 28
+			},
+			"neutral": {
+			  "adds_tag": "JUAN_AWKWARD",
+			  "faith_delta": 10,
+			  "strain_delta": -8
+			},
+			"positive": {
+			  "adds_tag": "JUAN_CHARMING",
+			  "faith_delta": 25,
+			  "strain_delta": 14
+			}
+		  }
+		}
+	  ]
+	}
+  ]
+}

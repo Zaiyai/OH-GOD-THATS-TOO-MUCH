@@ -8,5 +8,7 @@
 [Bb]in/
 [Oo]bj/
 
-# Godot
-.godot/
+# Builds
+builds/
+export_presets.cfg
+

@@ -1,0 +1,24 @@
+{
+  "day": 0,
+  "entries": [
+	{
+	  "type": "message",
+	  "character": "Bathala",
+	  "role": "Supreme Deity & Reviewer",
+	  "variants": [
+		{
+		  "node_id": "BATHALA_00_INTRO",
+		  "conditions": {},
+		  "dialogues": [
+			"Ah, the new Malayari. Welcome to Manila. Listen carefully.",
+			"The Malayari before you was asked for money. He granted one copper coin. One. Nobody believed in him anymore. Poof.",
+			"The one before him never hit the Blessings Quota. Poof.",
+			"And the one before THAT overloaded reality. Monkeys as big as trees. Dragons eating the moon, with sound effects. We had to remove him.",
+            "So: hit the quota, keep reality grounded, keep them believing in you. On the seventh day I come back for your review. Good luck."
+		  ],
+		  "tutorial": "Type how you grant each wish. Too plain and they stop believing. Too wild and reality strains."
+		}
+	  ]
+	}
+  ]
+}
