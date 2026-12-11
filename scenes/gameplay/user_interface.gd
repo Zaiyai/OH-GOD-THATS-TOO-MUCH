@@ -16,7 +16,6 @@ func _on_advanced_day() -> void:
 func _on_title_screen_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			print("CLICKed")
 			if on_title_screen:
 				on_title_screen = false
 				dialogue_screen.visible = true

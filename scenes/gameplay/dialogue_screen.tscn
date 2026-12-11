@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://pcosxg30kkx2"]
 
 [ext_resource type="Script" uid="uid://d2foraj2g2ymq" path="res://scenes/gameplay/dialogue_screen.gd" id="1_uhn5l"]
+[ext_resource type="Texture2D" uid="uid://dso602qbqqs5x" path="res://icon.svg" id="2_d3yy4"]
+[ext_resource type="Script" uid="uid://bdotx1iba7dmg" path="res://scenes/gameplay/text_box.gd" id="3_20570"]
 
-[node name="DialogueScreen" type="Control" unique_id=530766272 node_paths=PackedStringArray("dayText", "characterText", "dialogueText", "okButton", "yesButton", "maybeButton", "noButton")]
+[node name="DialogueScreen" type="Control" unique_id=530766272 node_paths=PackedStringArray("dayText", "characterText", "dialogueText", "okButton", "textbox", "submitButton")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -10,76 +12,130 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_uhn5l")
-dayText = NodePath("MarginContainer/Day")
-characterText = NodePath("VBoxContainer/Character")
-dialogueText = NodePath("VBoxContainer/Dialogue")
-okButton = NodePath("VBoxContainer/OkButton")
-yesButton = NodePath("VBoxContainer/OptionButtons/YesButton")
-maybeButton = NodePath("VBoxContainer/OptionButtons/MaybeButton")
-noButton = NodePath("VBoxContainer/OptionButtons/NoButton")
+dayText = NodePath("DayContainer/Day")
+characterText = NodePath("BottomContainer/CharacterNameContainer/Character")
+dialogueText = NodePath("DialogueContainer/Dialogue")
+okButton = NodePath("BottomContainer/InputContainer/TextBoxContainer/OkButton")
+textbox = NodePath("BottomContainer/InputContainer/TextBoxContainer/TextBox")
+submitButton = NodePath("BottomContainer/InputContainer/SubmitButtonContainer/SubmitButton")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2077759752]
+[node name="DayContainer" type="MarginContainer" parent="." unique_id=2077759752]
 layout_mode = 1
 offset_right = 58.0
 offset_bottom = 38.0
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 15
 
-[node name="Day" type="Label" parent="MarginContainer" unique_id=1961687168]
+[node name="Day" type="Label" parent="DayContainer" unique_id=1961687168]
 layout_mode = 2
 text = "Day 1"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1555720243]
+[node name="CharacterContainer" type="MarginContainer" parent="." unique_id=1005346520]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -253.0
-offset_top = -104.5
-offset_right = 253.0
-offset_bottom = 104.5
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 40
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -328.0
+offset_right = 265.0
+grow_vertical = 0
+theme_override_constants/margin_left = 160
+theme_override_constants/margin_bottom = 200
 
-[node name="Character" type="Label" parent="VBoxContainer" unique_id=898691160]
+[node name="Character" type="TextureRect" parent="CharacterContainer" unique_id=2057974977]
+layout_mode = 2
+texture = ExtResource("2_d3yy4")
+
+[node name="BottomContainer" type="MarginContainer" parent="." unique_id=504790561]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -170.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="CharacterNameContainer" type="MarginContainer" parent="BottomContainer" unique_id=1502332531]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_constants/margin_left = 100
+
+[node name="Panel" type="Panel" parent="BottomContainer/CharacterNameContainer" unique_id=1208867201]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+
+[node name="Character" type="Label" parent="BottomContainer/CharacterNameContainer" unique_id=717393288]
 layout_mode = 2
 text = "Juan"
 horizontal_alignment = 1
-autowrap_mode = 2
 
-[node name="Dialogue" type="Label" parent="VBoxContainer" unique_id=2079940804]
+[node name="InputContainer" type="MarginContainer" parent="BottomContainer" unique_id=1599941054]
 layout_mode = 2
-text = "I know you are real, Malayari. There's this chinita that walks around the library often. I kind of want her to notice me a little more..."
-horizontal_alignment = 1
-autowrap_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
 
-[node name="OkButton" type="Button" parent="VBoxContainer" unique_id=21345005]
+[node name="Panel" type="Panel" parent="BottomContainer/InputContainer" unique_id=1794966105]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+
+[node name="TextBoxContainer" type="MarginContainer" parent="BottomContainer/InputContainer" unique_id=1937474785]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="OkButton" type="Button" parent="BottomContainer/InputContainer/TextBoxContainer" unique_id=21345005]
 layout_mode = 2
 text = "Ok"
 
-[node name="OptionButtons" type="HBoxContainer" parent="VBoxContainer" unique_id=352204260]
-unique_name_in_owner = true
+[node name="TextBox" type="TextEdit" parent="BottomContainer/InputContainer/TextBoxContainer" unique_id=2055372665]
 visible = false
+custom_minimum_size = Vector2(200, 60)
 layout_mode = 2
-theme_override_constants/separation = 190
+placeholder_text = "Input your decree here..."
+script = ExtResource("3_20570")
 
-[node name="YesButton" type="Button" parent="VBoxContainer/OptionButtons" unique_id=538824720]
+[node name="SubmitButtonContainer" type="MarginContainer" parent="BottomContainer/InputContainer" unique_id=1683903390]
 layout_mode = 2
-text = "Yes"
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
 
-[node name="MaybeButton" type="Button" parent="VBoxContainer/OptionButtons" unique_id=405128607]
+[node name="SubmitButton" type="Button" parent="BottomContainer/InputContainer/SubmitButtonContainer" unique_id=1369944670]
+visible = false
+custom_minimum_size = Vector2(90, 0)
 layout_mode = 2
-text = "Maybe"
+text = "Submit"
 
-[node name="NoButton" type="Button" parent="VBoxContainer/OptionButtons" unique_id=951075271]
+[node name="DialogueContainer" type="MarginContainer" parent="." unique_id=2139732821]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -620.0
+offset_bottom = 209.0
+grow_horizontal = 0
+theme_override_constants/margin_top = 200
+theme_override_constants/margin_right = 170
+
+[node name="Panel" type="Panel" parent="DialogueContainer" unique_id=2052937272]
 layout_mode = 2
-text = "No
-"
 
-[connection signal="pressed" from="VBoxContainer/OkButton" to="." method="_on_ok_button_pressed"]
-[connection signal="pressed" from="VBoxContainer/OptionButtons/YesButton" to="." method="_on_yes_button_pressed"]
-[connection signal="pressed" from="VBoxContainer/OptionButtons/MaybeButton" to="." method="_on_maybe_button_pressed"]
-[connection signal="pressed" from="VBoxContainer/OptionButtons/NoButton" to="." method="_on_no_button_pressed"]
+[node name="Dialogue" type="Label" parent="DialogueContainer" unique_id=2079940804]
+custom_minimum_size = Vector2(500, 120)
+layout_mode = 2
+text = "I know you are real, Malayari. There's this chinita that walks around the library often. I kind of want her to notice me a little more..."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[connection signal="pressed" from="BottomContainer/InputContainer/TextBoxContainer/OkButton" to="." method="_on_ok_button_pressed"]
+[connection signal="pressed" from="BottomContainer/InputContainer/SubmitButtonContainer/SubmitButton" to="BottomContainer/InputContainer/TextBoxContainer/TextBox" method="_on_submit_button_pressed"]
