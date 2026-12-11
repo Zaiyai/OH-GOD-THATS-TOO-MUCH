@@ -21,9 +21,9 @@ Dialogue="*uid://dyn613h2meib"
 
 [display]
 
-window/size/mode=2
-window/stretch/mode="viewport"
-window/stretch/aspect="expand"
+window/size/mode=3
+window/stretch/mode="canvas_items"
+window/stretch/aspect="ignore"
 
 [dotnet]
 
