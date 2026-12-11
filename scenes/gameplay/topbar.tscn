@@ -30,6 +30,22 @@ theme_override_constants/separation = 40
 layout_mode = 2
 theme_override_constants/separation = 30
 
+[node name="PopupContainer" type="HBoxContainer" parent="StatsContainer/VBoxContainer/Stats" unique_id=562292919]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="StatsContainer/VBoxContainer/Stats/PopupContainer" unique_id=1244824561]
+layout_mode = 2
+text = "+ 1000"
+label_settings = SubResource("LabelSettings_igc4g")
+
+[node name="StrainIcon" type="TextureRect" parent="StatsContainer/VBoxContainer/Stats/PopupContainer" unique_id=614401051]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("1_blgfh")
+expand_mode = 1
+
 [node name="HBoxContainer" type="HBoxContainer" parent="StatsContainer/VBoxContainer/Stats" unique_id=1697605041]
 layout_mode = 2
 theme_override_constants/separation = 12
@@ -57,22 +73,6 @@ expand_mode = 1
 [node name="StrainMeter" type="Label" parent="StatsContainer/VBoxContainer/Stats/HBoxContainer2" unique_id=86292434]
 layout_mode = 2
 text = "40%"
-
-[node name="PopupContainer" type="HBoxContainer" parent="StatsContainer/VBoxContainer" unique_id=562292919]
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_constants/separation = 15
-
-[node name="Label" type="Label" parent="StatsContainer/VBoxContainer/PopupContainer" unique_id=1244824561]
-layout_mode = 2
-text = "+ 1000"
-label_settings = SubResource("LabelSettings_igc4g")
-
-[node name="StrainIcon" type="TextureRect" parent="StatsContainer/VBoxContainer/PopupContainer" unique_id=614401051]
-custom_minimum_size = Vector2(30, 30)
-layout_mode = 2
-texture = ExtResource("1_blgfh")
-expand_mode = 1
 
 [node name="MenuContainer" type="MarginContainer" parent="." unique_id=2104704287]
 layout_mode = 1
