@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dep5vq0n7jt5r" path="res://scenes/gameplay/user_interface.gd" id="1_l1v76"]
 [ext_resource type="PackedScene" uid="uid://pcosxg30kkx2" path="res://scenes/gameplay/dialogue_screen.tscn" id="2_ct7aa"]
 [ext_resource type="PackedScene" uid="uid://br62ml2ivc0wk" path="res://scenes/gameplay/title_screen.tscn" id="3_ocj2s"]
+[ext_resource type="PackedScene" uid="uid://dlvn2g8g52odo" path="res://scenes/gameplay/topbar.tscn" id="4_m3hu3"]
 
 [node name="World" type="Node2D" unique_id=1172849116]
 
@@ -15,5 +16,7 @@ title_screen = NodePath("title_screen")
 
 [node name="title_screen" parent="User Interface" unique_id=511533015 instance=ExtResource("3_ocj2s")]
 visible = false
+
+[node name="TopBar" parent="User Interface" unique_id=485907154 instance=ExtResource("4_m3hu3")]
 
 [connection signal="gui_input" from="User Interface/title_screen" to="User Interface" method="_on_title_screen_gui_input"]

@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dlvn2g8g52odo"]
+
+[ext_resource type="Texture2D" uid="uid://cd6qrgco1cebe" path="res://assets/icons/menu-01.svg" id="1_blgfh"]
+
+[node name="TopBar" type="Control" unique_id=485907154]
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+
+[node name="MenuContainer" type="MarginContainer" parent="." unique_id=2104704287]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+
+[node name="MenuButton" type="TextureButton" parent="MenuContainer" unique_id=766674968]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+texture_normal = ExtResource("1_blgfh")
+ignore_texture_size = true
+stretch_mode = 0
