@@ -6,7 +6,7 @@ extends CanvasLayer
 
 func _on_back_button_pressed() -> void:
 	menu_overlay.visible = false
-	#back_button_container.visible = false
+	back_button_container.visible = false
 	buttons_container.visible = true
 
 func _on_settings_btn_pressed() -> void:
@@ -20,5 +20,5 @@ func _on_new_game_btn_pressed() -> void:
 
 func _on_setttings_btn_pressed() -> void:
 	menu_overlay.visible = true
-	#back_button_container.visible = true
+	back_button_container.visible = true
 	buttons_container.visible = false
