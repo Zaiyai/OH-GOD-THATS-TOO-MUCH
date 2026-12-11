@@ -1,3 +1,13 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Visual Studio
+.vs/
+.vscode/
+[Bb]in/
+[Oo]bj/
+
+# Builds
+builds/
+export_presets.cfg
