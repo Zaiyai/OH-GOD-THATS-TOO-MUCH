@@ -47,7 +47,7 @@ offset_right = 1014.0
 offset_bottom = 584.0
 theme_override_constants/separation = 25
 
-[node name="startBtn" type="Button" parent="VBoxContainer" unique_id=1577895904]
+[node name="newgameBtn" type="Button" parent="VBoxContainer" unique_id=1577895904]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
@@ -55,7 +55,17 @@ theme_override_fonts/font = ExtResource("1_l6cm7")
 theme_override_styles/normal = SubResource("StyleBoxFlat_8rtd0")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_bqqt6")
 theme_override_styles/hover = SubResource("StyleBoxFlat_c5k48")
-text = "Start"
+text = "New Game"
+
+[node name="continueBtn" type="Button" parent="VBoxContainer" unique_id=627400009]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
+theme_override_fonts/font = ExtResource("1_l6cm7")
+theme_override_styles/normal = SubResource("StyleBoxFlat_8rtd0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bqqt6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_c5k48")
+text = "Continue"
 
 [node name="setttingsBtn" type="Button" parent="VBoxContainer" unique_id=2141673308]
 custom_minimum_size = Vector2(0, 45)
@@ -66,29 +76,6 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_8rtd0")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_bqqt6")
 theme_override_styles/hover = SubResource("StyleBoxFlat_c5k48")
 text = "Settings
-"
-
-[node name="credsBtn" type="Button" parent="VBoxContainer" unique_id=1580648195]
-custom_minimum_size = Vector2(0, 45)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
-theme_override_fonts/font = ExtResource("1_l6cm7")
-theme_override_styles/normal = SubResource("StyleBoxFlat_8rtd0")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_bqqt6")
-theme_override_styles/hover = SubResource("StyleBoxFlat_c5k48")
-text = "Credits
-"
-
-[node name="quitBtn" type="Button" parent="VBoxContainer" unique_id=160449773]
-visible = false
-custom_minimum_size = Vector2(0, 45)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
-theme_override_fonts/font = ExtResource("1_l6cm7")
-theme_override_styles/normal = SubResource("StyleBoxFlat_8rtd0")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_bqqt6")
-theme_override_styles/hover = SubResource("StyleBoxFlat_c5k48")
-text = "Quit
 "
 
 [node name="Label" type="Label" parent="." unique_id=1955306977]
