@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://br62ml2ivc0wk" path="res://scenes/gameplay/title_screen.tscn" id="3_ocj2s"]
 [ext_resource type="PackedScene" uid="uid://dlvn2g8g52odo" path="res://scenes/gameplay/topbar.tscn" id="4_m3hu3"]
 
-[node name="World" type="Node2D" unique_id=1172849116]
+[node name="Gameplay" type="Node2D" unique_id=1172849116]
 
 [node name="User Interface" type="CanvasLayer" parent="." unique_id=1362483272 node_paths=PackedStringArray("dialogue_screen", "title_screen")]
 script = ExtResource("1_l1v76")
