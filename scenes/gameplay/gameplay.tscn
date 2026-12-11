@@ -40,13 +40,6 @@ layout_mode = 2
 text = "Day 1"
 
 [node name="DialogueScreen" parent="User Interface" unique_id=530766272 instance=ExtResource("2_ct7aa")]
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_left = 160.0
-offset_top = 320.0
-offset_right = 288.0
-offset_bottom = 448.0
 
 [node name="TopBar" parent="User Interface" unique_id=485907154 instance=ExtResource("4_m3hu3")]
 

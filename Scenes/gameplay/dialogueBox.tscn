@@ -2,32 +2,25 @@
 
 [ext_resource type="FontFile" uid="uid://bnu5lnfh6dbti" path="res://assets/fonts/ShortStack-Regular.ttf" id="1_g3ugv"]
 
-[node name="DialogueBox" type="Control" unique_id=1595572667]
+[node name="DialogueBox" type="Control" unique_id=1552547246]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="dialogueContainer" type="Control" parent="." unique_id=1552547246]
 anchors_preset = 0
 offset_left = 401.0
 offset_top = 44.0
 offset_right = 1115.0
 offset_bottom = 324.0
 
-[node name="line" type="Line2D" parent="dialogueContainer" unique_id=594317307]
+[node name="line" type="Line2D" parent="." unique_id=594317307]
 position = Vector2(-339, -37)
 points = PackedVector2Array(353, 317, 443, 267, 716, 290, 1042, 293, 1017, 58, 632, 68, 425, 82, 420, 220, 352, 318)
 default_color = Color(0, 0, 0, 1)
 
-[node name="chatBubble" type="Polygon2D" parent="dialogueContainer" unique_id=1405232331]
+[node name="chatBubble" type="Polygon2D" parent="." unique_id=1405232331]
 position = Vector2(-286, -24)
 scale = Vector2(0.94262296, 0.902439)
 polygon = PackedVector2Array(361.75653, 270.3784, 317, 334, 411, 277, 496, 281, 708, 300, 846.5739, 301.40543, 1049, 304, 1025, 47, 616, 61, 394, 75, 393, 227)
 
-[node name="dialogueLbl" type="Label" parent="dialogueContainer/chatBubble" unique_id=1751288022]
+[node name="dialogueLbl" type="Label" parent="chatBubble" unique_id=1751288022]
 offset_left = 432.8348
 offset_top = 93.081085
 offset_right = 1011.00867
