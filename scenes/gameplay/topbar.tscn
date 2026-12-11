@@ -1,12 +1,55 @@
 [gd_scene format=3 uid="uid://dlvn2g8g52odo"]
 
-[ext_resource type="Texture2D" uid="uid://cd6qrgco1cebe" path="res://assets/icons/menu-01.svg" id="1_blgfh"]
+[ext_resource type="Texture2D" uid="uid://dso602qbqqs5x" path="res://icon.svg" id="1_blgfh"]
 
 [node name="TopBar" type="Control" unique_id=485907154]
 layout_mode = 3
 anchors_preset = 10
 anchor_right = 1.0
 grow_horizontal = 2
+
+[node name="StatsContainer" type="MarginContainer" parent="." unique_id=1059534681]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -60.0
+offset_bottom = 60.0
+grow_horizontal = 0
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 180
+
+[node name="HBoxContainer" type="HBoxContainer" parent="StatsContainer" unique_id=1413075750]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="HBoxContainer" type="HBoxContainer" parent="StatsContainer/HBoxContainer" unique_id=1697605041]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="FaithIcon" type="TextureRect" parent="StatsContainer/HBoxContainer/HBoxContainer" unique_id=1819588360]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("1_blgfh")
+expand_mode = 1
+
+[node name="FaithMeter" type="Label" parent="StatsContainer/HBoxContainer/HBoxContainer" unique_id=1233679557]
+layout_mode = 2
+text = "40"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="StatsContainer/HBoxContainer" unique_id=1342798851]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="StrainIcon" type="TextureRect" parent="StatsContainer/HBoxContainer/HBoxContainer2" unique_id=1350510014]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("1_blgfh")
+expand_mode = 1
+
+[node name="StrainMeter" type="Label" parent="StatsContainer/HBoxContainer/HBoxContainer2" unique_id=86292434]
+layout_mode = 2
+text = "40%"
 
 [node name="MenuContainer" type="MarginContainer" parent="." unique_id=2104704287]
 layout_mode = 1
