@@ -47,8 +47,9 @@ text = "Day 1"
 [node name="TitleScreen" parent="User Interface" unique_id=511533015 instance=ExtResource("3_ocj2s")]
 visible = false
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=582649077]
+[node name="BGMusic" type="AudioStreamPlayer" parent="." unique_id=582649077]
 stream = ExtResource("6_0w2j2")
 autoplay = true
+bus = &"Music"
 
 [connection signal="gui_input" from="User Interface/TitleScreen" to="User Interface" method="_on_title_screen_gui_input"]

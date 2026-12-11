@@ -111,9 +111,10 @@ theme_override_constants/margin_top = 40
 layout_mode = 2
 text = "Back"
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1214390424]
+[node name="BGMusic" type="AudioStreamPlayer" parent="." unique_id=1214390424]
 stream = ExtResource("6_3ovsr")
 autoplay = true
+bus = &"Music"
 
 [connection signal="pressed" from="ButtonContainer/NewGameBtn" to="." method="_on_new_game_btn_pressed"]
 [connection signal="pressed" from="ButtonContainer/SetttingsBtn" to="." method="_on_setttings_btn_pressed"]

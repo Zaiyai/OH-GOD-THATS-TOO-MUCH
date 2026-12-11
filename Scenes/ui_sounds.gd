@@ -5,7 +5,7 @@ var player: AudioStreamPlayer
 
 func _ready() -> void:
 	player = AudioStreamPlayer.new()
-	player.bus = "Master"
+	player.bus = "SFX"
 	add_child(player)
 	_load_button_sounds()
 	get_tree().node_added.connect(_on_node_added)
