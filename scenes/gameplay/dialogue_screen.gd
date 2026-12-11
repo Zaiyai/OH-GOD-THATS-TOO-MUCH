@@ -40,7 +40,7 @@ func _on_ok_button_pressed() -> void:
 func toggle_input_type() -> void:
 	if Dialogue.current_entry_type == "wish" && Dialogue.is_last_text:
 		textbox.visible = true
-		submitButton.visible = true
+		submitButton.visible = true	
 		okButton.visible = false
 	else:
 		textbox.visible = false
