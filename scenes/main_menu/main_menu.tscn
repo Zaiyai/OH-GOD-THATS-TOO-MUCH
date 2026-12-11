@@ -3,9 +3,8 @@
 [ext_resource type="Script" uid="uid://bk5ojjo3lg00n" path="res://scenes/main_menu/main_menu.gd" id="1_uqeha"]
 [ext_resource type="Texture2D" uid="uid://bnahaf47bp1l6" path="res://assets/images/main page .png" id="2_wem23"]
 [ext_resource type="FontFile" uid="uid://dv7x312v55qa8" path="res://assets/fonts/HennyPenny-Regular.ttf" id="3_3ovsr"]
-[ext_resource type="PackedScene" uid="uid://bixke1qou83b8" path="res://scenes/main_menu/settings.tscn" id="3_ob46e"]
-[ext_resource type="Texture2D" uid="uid://dso602qbqqs5x" path="res://icon.svg" id="3_uqeha"]
 [ext_resource type="FontFile" uid="uid://bnu5lnfh6dbti" path="res://assets/fonts/ShortStack-Regular.ttf" id="4_5seab"]
+[ext_resource type="PackedScene" uid="uid://box2e81lmmhp" path="res://scenes/main_menu/settings_popup.tscn" id="5_wem23"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8rtd0"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -33,9 +32,9 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[node name="MainMenu" type="CanvasLayer" unique_id=250262766 node_paths=PackedStringArray("menu_overlay", "back_button_container", "buttons_container")]
+[node name="MainMenu" type="CanvasLayer" unique_id=250262766 node_paths=PackedStringArray("settings_popup", "back_button_container", "buttons_container")]
 script = ExtResource("1_uqeha")
-menu_overlay = NodePath("MenuOverlay")
+settings_popup = NodePath("SettingsPopup")
 back_button_container = NodePath("BackButtonContainer")
 buttons_container = NodePath("ButtonContainer")
 
@@ -98,26 +97,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_c5k48")
 text = "Settings
 "
 
-[node name="MenuOverlay" type="MarginContainer" parent="." unique_id=1158070824]
-visible = false
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -97.0
-offset_top = -169.0
-offset_right = 97.0
-offset_bottom = 169.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Background" type="TextureRect" parent="MenuOverlay" unique_id=428298709]
-layout_mode = 2
-texture = ExtResource("3_uqeha")
-
-[node name="Settings" parent="MenuOverlay" unique_id=2093200193 instance=ExtResource("3_ob46e")]
-layout_mode = 2
+[node name="SettingsPopup" parent="." unique_id=169865024 instance=ExtResource("5_wem23")]
 
 [node name="BackButtonContainer" type="MarginContainer" parent="." unique_id=1620125463]
 visible = false
