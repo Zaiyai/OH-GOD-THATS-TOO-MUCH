@@ -22,18 +22,11 @@ func _ready() -> void:
 	dialogueText.text = Dialogue.current_text
 
 func _on_advanced_text() -> void:
-	if Dialogue.current_entry_type == "wish" && Dialogue.is_last_text:
-		textbox.visible = true
-		submitButton.visible = true
-		okButton.visible = false
-	else:
-		textbox.visible = false
-		submitButton.visible = false
-		okButton.visible = true
-	
+	toggle_input_type()
 	dialogueText.text = Dialogue.current_text
 
 func _on_advanced_entry() -> void:
+	toggle_input_type()
 	characterText.text = Dialogue.current_character
 	dialogueText.text = Dialogue.current_text
 
@@ -43,3 +36,13 @@ func _on_advanced_day() -> void:
 
 func _on_ok_button_pressed() -> void:
 	Dialogue.advance_text()
+
+func toggle_input_type() -> void:
+	if Dialogue.current_entry_type == "wish" && Dialogue.is_last_text:
+		textbox.visible = true
+		submitButton.visible = true
+		okButton.visible = false
+	else:
+		textbox.visible = false
+		submitButton.visible = false
+		okButton.visible = true
