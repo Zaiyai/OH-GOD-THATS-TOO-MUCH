@@ -309,7 +309,9 @@ mouse_default_cursor_shape = 2
 theme_override_styles/slider = SubResource("StyleBoxLine_ptyr0")
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_0l63i")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_ptyr0")
-value = 100.0
+max_value = 1.0
+step = 0.001
+value = 1.0
 
 [node name="Label2" type="Label" parent="Margin/Root/Body/PanelContainer/GameplayPage/voice" unique_id=222199120]
 layout_mode = 2
@@ -342,7 +344,9 @@ mouse_default_cursor_shape = 2
 theme_override_styles/slider = SubResource("StyleBoxLine_ptyr0")
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_0l63i")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_ptyr0")
-value = 100.0
+max_value = 1.0
+step = 0.001
+value = 1.0
 
 [node name="Label2" type="Label" parent="Margin/Root/Body/PanelContainer/GameplayPage/sfx" unique_id=920286943]
 layout_mode = 2
@@ -375,7 +379,9 @@ mouse_default_cursor_shape = 2
 theme_override_styles/slider = SubResource("StyleBoxLine_ptyr0")
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_0l63i")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_ptyr0")
-value = 100.0
+max_value = 1.0
+step = 0.001
+value = 1.0
 
 [node name="Label2" type="Label" parent="Margin/Root/Body/PanelContainer/GameplayPage/bg" unique_id=227516379]
 layout_mode = 2

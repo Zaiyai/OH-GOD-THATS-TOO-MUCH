@@ -14,6 +14,10 @@ extends Control
 @export var sfx_mute : CheckButton
 @export var bg_mute : CheckButton
 
+@onready var sfx_bus = AudioServer.get_bus_index("SFX")
+@onready var bg_bus = AudioServer.get_bus_index("Music")
+@onready var voice_bus = AudioServer.get_bus_index("Voice")
+
 func _on_display_btn_pressed() -> void:
 	gameplay_button.button_pressed = false
 	display_button.button_pressed = true
@@ -53,11 +57,14 @@ func _on_voice_mute_pressed() -> void:
 func _on_bg_slider_value_changed(value: float) -> void:
 	if !bg_mute.button_pressed:
 		old_bg_slider_value = bg_slider.value
+	AudioServer.set_bus_volume_db(bg_bus, linear_to_db(bg_slider.value))
 
 func _on_sfxslider_value_changed(value: float) -> void:
 	if !sfx_mute.button_pressed:
 		old_sfx_slider_value = sfx_slider.value
+	AudioServer.set_bus_volume_db(sfx_bus, linear_to_db(sfx_slider.value))
 
 func _on_voice_slider_value_changed(value: float) -> void:
 	if !voice_mute.button_pressed:
 		old_voice_slider_value = voice_slider.value
+	AudioServer.set_bus_volume_db(voice_bus, linear_to_db(voice_slider.value))
