@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://cmipi2ikipxn6"]
+
+[ext_resource type="Script" uid="uid://cu3rx112w08qp" path="res://scenes/gameplay/gameplay.gd" id="1_gh441"]
+[ext_resource type="Script" uid="uid://dep5vq0n7jt5r" path="res://scenes/gameplay/user_interface.gd" id="1_l1v76"]
+[ext_resource type="PackedScene" uid="uid://pcosxg30kkx2" path="res://scenes/gameplay/dialogue_screen.tscn" id="2_ct7aa"]
+[ext_resource type="PackedScene" uid="uid://br62ml2ivc0wk" path="res://scenes/gameplay/title_screen.tscn" id="3_ocj2s"]
+[ext_resource type="PackedScene" uid="uid://dlvn2g8g52odo" path="res://scenes/gameplay/topbar.tscn" id="4_m3hu3"]
+[ext_resource type="Texture2D" uid="uid://dso602qbqqs5x" path="res://icon.svg" id="5_q64rj"]
+
+[node name="Gameplay" type="Node2D" unique_id=1172849116 node_paths=PackedStringArray("music_node")]
+script = ExtResource("1_gh441")
+music_node = NodePath("AudioStreamPlayer")
+
+[node name="User Interface" type="CanvasLayer" parent="." unique_id=1362483272 node_paths=PackedStringArray("dialogue_screen", "title_screen", "dayText")]
+script = ExtResource("1_l1v76")
+dialogue_screen = NodePath("DialogueScreen")
+title_screen = NodePath("title_screen")
+dayText = NodePath("DayContainer/Day")
+
+[node name="DayContainer" type="MarginContainer" parent="User Interface" unique_id=630058787]
+offset_right = 58.0
+offset_bottom = 38.0
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+
+[node name="Day" type="Label" parent="User Interface/DayContainer" unique_id=1924964173]
+layout_mode = 2
+text = "Day 1"
+
+[node name="CharacterContainer" type="MarginContainer" parent="User Interface" unique_id=633318873]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -328.0
+offset_right = 288.0
+grow_vertical = 0
+theme_override_constants/margin_left = 210
+theme_override_constants/margin_bottom = 200
+
+[node name="Character" type="TextureRect" parent="User Interface/CharacterContainer" unique_id=1867924981]
+layout_mode = 2
+texture = ExtResource("5_q64rj")
+
+[node name="DialogueScreen" parent="User Interface" unique_id=530766272 instance=ExtResource("2_ct7aa")]
+
+[node name="title_screen" parent="User Interface" unique_id=511533015 instance=ExtResource("3_ocj2s")]
+visible = false
+
+[node name="TopBar" parent="User Interface" unique_id=485907154 instance=ExtResource("4_m3hu3")]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1896026930]
+bus = &"Music"
+
+[connection signal="gui_input" from="User Interface/title_screen" to="User Interface" method="_on_title_screen_gui_input"]
