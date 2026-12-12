@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://cmipi2ikipxn6"]
 
-[ext_resource type="Script" uid="uid://dep5vq0n7jt5r" path="res://scenes/gameplay/user_interface.gd" id="1_l1v76"]
-[ext_resource type="PackedScene" uid="uid://pcosxg30kkx2" path="res://scenes/gameplay/dialogue_screen.tscn" id="2_ct7aa"]
-[ext_resource type="PackedScene" uid="uid://br62ml2ivc0wk" path="res://scenes/gameplay/title_screen.tscn" id="3_ocj2s"]
-[ext_resource type="PackedScene" uid="uid://dlvn2g8g52odo" path="res://scenes/gameplay/topbar.tscn" id="4_m3hu3"]
+[ext_resource type="Script" uid="uid://dep5vq0n7jt5r" path="res://Scenes/gameplay/user_interface.gd" id="1_l1v76"]
+[ext_resource type="PackedScene" uid="uid://pcosxg30kkx2" path="res://Scenes/gameplay/dialogue_screen.tscn" id="2_ct7aa"]
+[ext_resource type="FontFile" uid="uid://bnu5lnfh6dbti" path="res://assets/fonts/ShortStack-Regular.ttf" id="3_1f1h4"]
+[ext_resource type="PackedScene" uid="uid://br62ml2ivc0wk" path="res://Scenes/gameplay/title_screen.tscn" id="3_ocj2s"]
+[ext_resource type="PackedScene" uid="uid://dlvn2g8g52odo" path="res://Scenes/gameplay/topbar.tscn" id="4_m3hu3"]
 [ext_resource type="Texture2D" uid="uid://dso602qbqqs5x" path="res://icon.svg" id="5_q64rj"]
 
 [node name="Gameplay" type="Node2D" unique_id=1172849116]
@@ -37,6 +38,7 @@ theme_override_constants/margin_top = 15
 
 [node name="Day" type="Label" parent="User Interface/DayContainer" unique_id=362749908]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_1f1h4")
 text = "Day 1"
 
 [node name="DialogueScreen" parent="User Interface" unique_id=530766272 instance=ExtResource("2_ct7aa")]

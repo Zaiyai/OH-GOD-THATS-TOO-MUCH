@@ -11,23 +11,32 @@ offset_right = 1115.0
 offset_bottom = 324.0
 
 [node name="line" type="Line2D" parent="." unique_id=594317307]
-position = Vector2(-339, -37)
-points = PackedVector2Array(353, 317, 443, 267, 716, 290, 1042, 293, 1017, 58, 632, 68, 425, 82, 420, 220, 352, 318)
+position = Vector2(-292.06863, 13.371431)
+scale = Vector2(0.8627738, 0.8464286)
+points = PackedVector2Array(357.06766, 310.27847, 443, 267, 526.40125, 271.77954, 715.21924, 266.2677, 966.9767, 264.063, 988.75116, 94.075935, 627.12683, 76.35442, 425, 82, 420, 220, 358.2267, 311.4599)
 default_color = Color(0, 0, 0, 1)
 
 [node name="chatBubble" type="Polygon2D" parent="." unique_id=1405232331]
-position = Vector2(-286, -24)
-scale = Vector2(0.94262296, 0.902439)
-polygon = PackedVector2Array(361.75653, 270.3784, 317, 334, 411, 277, 496, 281, 708, 300, 846.5739, 301.40543, 1049, 304, 1025, 47, 616, 61, 394, 75, 393, 227)
+position = Vector2(-243.38025, 25.559277)
+scale = Vector2(0.80817574, 0.754058)
+polygon = PackedVector2Array(361.75653, 270.3784, 328.3695, 325.49316, 411, 277, 496, 281, 709.6247, 276.43665, 858.1014, 273.95624, 973.5832, 271.47583, 992.82904, 89.43706, 615.4358, 70.87085, 394, 75, 393, 227)
 
 [node name="dialogueLbl" type="Label" parent="chatBubble" unique_id=1751288022]
-offset_left = 432.8348
-offset_top = 93.081085
-offset_right = 1011.00867
-offset_bottom = 261.51355
+offset_left = 417.45898
+offset_top = 94.741684
+offset_right = 986.6423
+offset_bottom = 267.1422
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("1_g3ugv")
 theme_override_font_sizes/font_size = 18
 text = "Sample text...."
-vertical_alignment = 1
 autowrap_mode = 2
+
+[node name="Label" type="Label" parent="chatBubble" unique_id=1032664627]
+offset_left = 742.8833
+offset_top = 240.61905
+offset_right = 949.5215
+offset_bottom = 277.75146
+theme_override_colors/font_color = Color(0.40260395, 0.40260383, 0.40260395, 1)
+theme_override_fonts/font = ExtResource("1_g3ugv")
+text = "SPACE bar to continue"

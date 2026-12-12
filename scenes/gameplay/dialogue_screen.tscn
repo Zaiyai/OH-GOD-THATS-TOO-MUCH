@@ -1,8 +1,83 @@
 [gd_scene format=3 uid="uid://pcosxg30kkx2"]
 
-[ext_resource type="Script" uid="uid://d2foraj2g2ymq" path="res://scenes/gameplay/dialogue_screen.gd" id="1_uhn5l"]
-[ext_resource type="Script" uid="uid://bdotx1iba7dmg" path="res://scenes/gameplay/text_box.gd" id="3_20570"]
-[ext_resource type="PackedScene" uid="uid://qrkot3ef6p3" path="res://scenes/gameplay/dialogueBox.tscn" id="3_alaat"]
+[ext_resource type="Script" uid="uid://d2foraj2g2ymq" path="res://Scenes/gameplay/dialogue_screen.gd" id="1_uhn5l"]
+[ext_resource type="FontFile" uid="uid://bnu5lnfh6dbti" path="res://assets/fonts/ShortStack-Regular.ttf" id="2_qiggc"]
+[ext_resource type="Script" uid="uid://bdotx1iba7dmg" path="res://Scenes/gameplay/text_box.gd" id="3_20570"]
+[ext_resource type="PackedScene" uid="uid://qrkot3ef6p3" path="res://Scenes/gameplay/dialogueBox.tscn" id="3_alaat"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qiggc"]
+bg_color = Color(0.84705883, 0.7529412, 0.60784316, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 12.0
+expand_margin_top = 12.0
+expand_margin_right = 12.0
+expand_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_geftl"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cy1ac"]
+bg_color = Color(0.67058825, 0.44705883, 0.3529412, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+expand_margin_left = 12.0
+expand_margin_top = 6.0
+expand_margin_right = 12.0
+expand_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5niam"]
+bg_color = Color(0.51087326, 0.3258436, 0.24761945, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+expand_margin_left = 12.0
+expand_margin_top = 6.0
+expand_margin_right = 12.0
+expand_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tnhgd"]
+bg_color = Color(0.77949226, 0.54962987, 0.45340824, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+expand_margin_left = 12.0
+expand_margin_top = 6.0
+expand_margin_right = 12.0
+expand_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ov6o8"]
+bg_color = Color(0.67058825, 0.44705883, 0.3529412, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.08421811, 0.046190143, 0.029657146, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [node name="DialogueScreen" type="Control" unique_id=530766272 node_paths=PackedStringArray("characterText", "dialogueText", "okButton", "textbox", "submitButton")]
 layout_mode = 3
@@ -12,7 +87,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_uhn5l")
-characterText = NodePath("BottomContainer/CharacterNameContainer/Character")
+characterText = NodePath("CharacterNameContainer/Character")
 dialogueText = NodePath("DialogueBox/chatBubble/dialogueLbl")
 okButton = NodePath("BottomContainer/InputContainer/TextBoxContainer/OkButton")
 textbox = NodePath("BottomContainer/InputContainer/TextBoxContainer/TextBox")
@@ -24,27 +99,15 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -170.0
+offset_left = 85.0
+offset_top = -223.0
+offset_right = -74.0
+offset_bottom = 35.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
-
-[node name="CharacterNameContainer" type="MarginContainer" parent="BottomContainer" unique_id=1502332531]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 0
-theme_override_constants/margin_left = 100
-
-[node name="Panel" type="Panel" parent="BottomContainer/CharacterNameContainer" unique_id=1208867201]
-custom_minimum_size = Vector2(200, 50)
-layout_mode = 2
-
-[node name="Character" type="Label" parent="BottomContainer/CharacterNameContainer" unique_id=717393288]
-layout_mode = 2
-text = "Juan"
-horizontal_alignment = 1
 
 [node name="InputContainer" type="MarginContainer" parent="BottomContainer" unique_id=1599941054]
 layout_mode = 2
@@ -53,9 +116,21 @@ theme_override_constants/margin_top = 40
 theme_override_constants/margin_right = 40
 theme_override_constants/margin_bottom = 40
 
-[node name="Panel" type="Panel" parent="BottomContainer/InputContainer" unique_id=1794966105]
-custom_minimum_size = Vector2(0, 150)
-layout_mode = 2
+[node name="Panel" type="Polygon2D" parent="BottomContainer/InputContainer" unique_id=1777604870]
+position = Vector2(22, 0)
+color = Color(0.7748077, 0.6687521, 0.503693, 1)
+polygon = PackedVector2Array(10, 30, -30.316498, 146.59009, 23, 187, 131.81093, 186.87787, 337, 195, 492, 187, 679, 202, 914, 186, 953, 81, 875, 28)
+
+[node name="Line2D" type="Line2D" parent="BottomContainer/InputContainer" unique_id=673034352]
+position = Vector2(23, 0)
+points = PackedVector2Array(-29, 101, 23, 188, 141, 182, 202, 195, 297, 178, 413, 189, 563, 202, 735, 194, 868, 188, 938, 152, 873, 28, 780, 20, 676, 27, 401, 40, 323, 22, 46, 24, -31, 101)
+width = 6.0
+default_color = Color(0.12408299, 0.12408296, 0.12408296, 1)
+
+[node name="Panel2" type="Polygon2D" parent="BottomContainer/InputContainer" unique_id=523403134]
+position = Vector2(22, -1)
+color = Color(0.9490196, 0.9019608, 0.7529412, 1)
+polygon = PackedVector2Array(47, 26, -29, 101, 23, 187, 142, 181, 206, 194, 297, 178, 401, 187, 565, 200, 871, 186, 938, 153, 874, 29, 783, 22, 654, 30, 403, 42, 322.63385, 23.793854)
 
 [node name="TextBoxContainer" type="MarginContainer" parent="BottomContainer/InputContainer" unique_id=1937474785]
 layout_mode = 2
@@ -70,8 +145,14 @@ text = "Ok"
 
 [node name="TextBox" type="TextEdit" parent="BottomContainer/InputContainer/TextBoxContainer" unique_id=2055372665]
 visible = false
-custom_minimum_size = Vector2(200, 60)
 layout_mode = 2
+theme_override_colors/font_selected_color = Color(0.20847273, 0.118292, 0.08045787, 0.5294118)
+theme_override_colors/selection_color = Color(0.5019608, 0.5019608, 0.5019608, 0)
+theme_override_colors/font_color = Color(0.14117648, 0.101960786, 0.078431375, 1)
+theme_override_colors/font_placeholder_color = Color(0.43529412, 0.30588236, 0.24705882, 0.6431373)
+theme_override_fonts/font = ExtResource("2_qiggc")
+theme_override_styles/normal = SubResource("StyleBoxFlat_qiggc")
+theme_override_styles/focus = SubResource("StyleBoxFlat_geftl")
 placeholder_text = "Input your decree here..."
 script = ExtResource("3_20570")
 
@@ -86,7 +167,36 @@ theme_override_constants/margin_bottom = 30
 visible = false
 custom_minimum_size = Vector2(90, 0)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.08235294, 0.047058824, 0.02745098, 1)
+theme_override_colors/font_pressed_color = Color(0.08235294, 0.047058824, 0.02745098, 1)
+theme_override_colors/font_hover_color = Color(0.08235294, 0.047058824, 0.02745098, 1)
+theme_override_fonts/font = ExtResource("2_qiggc")
+theme_override_styles/normal = SubResource("StyleBoxFlat_cy1ac")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5niam")
+theme_override_styles/hover = SubResource("StyleBoxFlat_tnhgd")
 text = "Submit"
+
+[node name="CharacterNameContainer" type="MarginContainer" parent="." unique_id=1502332531]
+layout_mode = 0
+offset_left = 77.0
+offset_top = 432.0
+offset_right = 377.0
+offset_bottom = 482.0
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_constants/margin_left = 100
+
+[node name="Panel" type="Panel" parent="CharacterNameContainer" unique_id=1208867201]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ov6o8")
+
+[node name="Character" type="Label" parent="CharacterNameContainer" unique_id=717393288]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_qiggc")
+text = "Juan"
+horizontal_alignment = 1
 
 [node name="DialogueBox" parent="." unique_id=1595572667 instance=ExtResource("3_alaat")]
 layout_mode = 1
