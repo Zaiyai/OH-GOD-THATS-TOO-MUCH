@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cmipi2ikipxn6"]
 
+[ext_resource type="Script" uid="uid://cu3rx112w08qp" path="res://scenes/gameplay/gameplay.gd" id="1_gh441"]
 [ext_resource type="Script" uid="uid://dep5vq0n7jt5r" path="res://scenes/gameplay/user_interface.gd" id="1_l1v76"]
 [ext_resource type="PackedScene" uid="uid://pcosxg30kkx2" path="res://scenes/gameplay/dialogue_screen.tscn" id="2_ct7aa"]
 [ext_resource type="PackedScene" uid="uid://br62ml2ivc0wk" path="res://scenes/gameplay/title_screen.tscn" id="3_ocj2s"]
@@ -7,7 +8,9 @@
 [ext_resource type="Texture2D" uid="uid://dso602qbqqs5x" path="res://icon.svg" id="5_q64rj"]
 [ext_resource type="AudioStream" uid="uid://bhdjkcinax12" path="res://assets/music/days/day1.ogg" id="6_0w2j2"]
 
-[node name="Gameplay" type="Node2D" unique_id=1172849116]
+[node name="Gameplay" type="Node2D" unique_id=1172849116 node_paths=PackedStringArray("music_node")]
+script = ExtResource("1_gh441")
+music_node = NodePath("BGMusic")
 
 [node name="User Interface" type="CanvasLayer" parent="." unique_id=1362483272 node_paths=PackedStringArray("dialogue_screen", "title_screen", "dayText", "characterTexture")]
 script = ExtResource("1_l1v76")
@@ -49,7 +52,6 @@ visible = false
 
 [node name="BGMusic" type="AudioStreamPlayer" parent="." unique_id=582649077]
 stream = ExtResource("6_0w2j2")
-autoplay = true
 bus = &"Music"
 
 [connection signal="gui_input" from="User Interface/TitleScreen" to="User Interface" method="_on_title_screen_gui_input"]
