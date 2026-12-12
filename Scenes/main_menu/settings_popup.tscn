@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://box2e81lmmhp"]
 
 [ext_resource type="FontFile" uid="uid://dv7x312v55qa8" path="res://assets/fonts/HennyPenny-Regular.ttf" id="1_7qc3c"]
+[ext_resource type="Script" uid="uid://dx41myhmesgog" path="res://scenes/main_menu/settings_popup.gd" id="1_sh05q"]
 [ext_resource type="FontFile" uid="uid://bnu5lnfh6dbti" path="res://assets/fonts/ShortStack-Regular.ttf" id="2_pvgcr"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sggwb"]
@@ -117,13 +118,18 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[node name="settingsMenu" type="Control" unique_id=609990656]
+[node name="SettingsPopup" type="Control" unique_id=609990656 node_paths=PackedStringArray("gameplay_button", "display_button", "gameplay_page", "display_page")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_sh05q")
+gameplay_button = NodePath("Margin/Root/Body/Sidebar/sidebarList/gameplayBtn")
+display_button = NodePath("Margin/Root/Body/Sidebar/sidebarList/displayBtn")
+gameplay_page = NodePath("Margin/Root/Body/PanelContainer/GameplayPage")
+display_page = NodePath("Margin/Root/Body/PanelContainer/DisplayPage")
 
 [node name="Background" type="Panel" parent="." unique_id=1932893162]
 layout_mode = 0
@@ -591,3 +597,6 @@ theme_override_colors/font_color = Color(0.5609549, 0.5609549, 0.5609549, 1)
 theme_override_fonts/font = ExtResource("2_pvgcr")
 theme_override_font_sizes/font_size = 12
 text = "Uses an alternative readable font."
+
+[connection signal="pressed" from="Margin/Root/Body/Sidebar/sidebarList/gameplayBtn" to="." method="_on_gameplay_btn_pressed"]
+[connection signal="pressed" from="Margin/Root/Body/Sidebar/sidebarList/displayBtn" to="." method="_on_display_btn_pressed"]
