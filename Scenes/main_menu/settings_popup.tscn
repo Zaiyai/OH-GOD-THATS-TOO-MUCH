@@ -179,6 +179,7 @@ theme_override_constants/separation = 24
 [node name="gameplayBtn" type="Button" parent="Margin/Root/Body/Sidebar/sidebarList" unique_id=1963948526]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
+mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
 theme_override_colors/font_pressed_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
 theme_override_colors/font_hover_color = Color(0.22745098, 0.16862746, 0.12941177, 1)
@@ -197,6 +198,7 @@ alignment = 2
 [node name="displayBtn" type="Button" parent="Margin/Root/Body/Sidebar/sidebarList" unique_id=1673550885]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
+mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
 theme_override_colors/font_pressed_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
 theme_override_colors/font_hover_color = Color(0.22745098, 0.16862746, 0.12941177, 1)
@@ -242,6 +244,7 @@ layout_mode = 2
 
 [node name="delayslider" type="HSlider" parent="Margin/Root/Body/PanelContainer/GameplayPage/promptDelay/HBoxContainer" unique_id=944278574]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 theme_override_styles/slider = SubResource("StyleBoxLine_ptyr0")
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_0l63i")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_ptyr0")
@@ -259,6 +262,7 @@ text = "Confirm Response"
 
 [node name="responseChk" type="CheckBox" parent="Margin/Root/Body/PanelContainer/GameplayPage/confirm" unique_id=898166801]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 
 [node name="Label2" type="Label" parent="Margin/Root/Body/PanelContainer/GameplayPage/confirm" unique_id=120185511]
 layout_mode = 2
@@ -295,6 +299,7 @@ alignment = 1
 
 [node name="voiceSlider" type="HSlider" parent="Margin/Root/Body/PanelContainer/GameplayPage/voice/HBoxContainer" unique_id=747180570]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 theme_override_styles/slider = SubResource("StyleBoxLine_ptyr0")
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_0l63i")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_ptyr0")
@@ -308,6 +313,7 @@ text = "Mute"
 
 [node name="voiceMute" type="CheckButton" parent="Margin/Root/Body/PanelContainer/GameplayPage/voice" unique_id=428440410]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 
 [node name="sfx" type="HBoxContainer" parent="Margin/Root/Body/PanelContainer/GameplayPage" unique_id=2091496613]
 layout_mode = 2
@@ -326,6 +332,7 @@ alignment = 1
 
 [node name="sfxslider" type="HSlider" parent="Margin/Root/Body/PanelContainer/GameplayPage/sfx/HBoxContainer" unique_id=1216773158]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 theme_override_styles/slider = SubResource("StyleBoxLine_ptyr0")
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_0l63i")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_ptyr0")
@@ -339,6 +346,7 @@ text = "Mute"
 
 [node name="sfxMute" type="CheckButton" parent="Margin/Root/Body/PanelContainer/GameplayPage/sfx" unique_id=1943443818]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 
 [node name="bg" type="HBoxContainer" parent="Margin/Root/Body/PanelContainer/GameplayPage" unique_id=1814538580]
 layout_mode = 2
@@ -357,6 +365,7 @@ alignment = 1
 
 [node name="bgSlider" type="HSlider" parent="Margin/Root/Body/PanelContainer/GameplayPage/bg/HBoxContainer" unique_id=134587939]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 theme_override_styles/slider = SubResource("StyleBoxLine_ptyr0")
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_0l63i")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_ptyr0")
@@ -370,6 +379,7 @@ text = "Mute"
 
 [node name="bgMute" type="CheckButton" parent="Margin/Root/Body/PanelContainer/GameplayPage/bg" unique_id=144559881]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 
 [node name="HSeparator2" type="HSeparator" parent="Margin/Root/Body/PanelContainer/GameplayPage" unique_id=2127013779]
 layout_mode = 2
@@ -393,6 +403,7 @@ text = "Autosave"
 
 [node name="autosaveChk" type="CheckBox" parent="Margin/Root/Body/PanelContainer/GameplayPage/autosave" unique_id=353620229]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 button_pressed = true
 
 [node name="Label2" type="Label" parent="Margin/Root/Body/PanelContainer/GameplayPage/autosave" unique_id=231443103]
@@ -409,6 +420,7 @@ theme_override_constants/separation = 33
 [node name="deleteBtn" type="Button" parent="Margin/Root/Body/PanelContainer/GameplayPage/confirm2" unique_id=633784582]
 custom_minimum_size = Vector2(120, 35)
 layout_mode = 2
+mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.22647971, 0.19152397, 0.17626414, 1)
 theme_override_fonts/font = ExtResource("2_pvgcr")
 theme_override_font_sizes/font_size = 14
@@ -442,6 +454,7 @@ text = "Display Mode"
 
 [node name="displayOptions" type="OptionButton" parent="Margin/Root/Body/PanelContainer/DisplayPage/DisplayMode" unique_id=2049378262]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.17112228, 0.14282528, 0.13047063, 1)
 theme_override_fonts/font = ExtResource("2_pvgcr")
 theme_override_font_sizes/font_size = 14
@@ -470,6 +483,7 @@ text = "Resolution"
 
 [node name="resOptions" type="OptionButton" parent="Margin/Root/Body/PanelContainer/DisplayPage/Resolution" unique_id=953494003]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.17112228, 0.14282528, 0.13047063, 1)
 theme_override_fonts/font = ExtResource("2_pvgcr")
 theme_override_font_sizes/font_size = 14
@@ -504,6 +518,7 @@ text = "Font Size"
 
 [node name="fontOptions" type="OptionButton" parent="Margin/Root/Body/PanelContainer/DisplayPage/Font" unique_id=1919582684]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.17112228, 0.14282528, 0.13047063, 1)
 theme_override_fonts/font = ExtResource("2_pvgcr")
 theme_override_font_sizes/font_size = 14
@@ -550,6 +565,7 @@ text = "Contrast"
 
 [node name="autosaveChk" type="CheckBox" parent="Margin/Root/Body/PanelContainer/DisplayPage/Contrast" unique_id=1484233418]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 
 [node name="Label2" type="Label" parent="Margin/Root/Body/PanelContainer/DisplayPage/Contrast" unique_id=1118533853]
 layout_mode = 2
@@ -570,6 +586,7 @@ text = "Reduce Motion"
 
 [node name="motionChk" type="CheckBox" parent="Margin/Root/Body/PanelContainer/DisplayPage/Reduce Motion" unique_id=702822755]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 
 [node name="Label2" type="Label" parent="Margin/Root/Body/PanelContainer/DisplayPage/Reduce Motion" unique_id=498671731]
 layout_mode = 2
@@ -590,6 +607,7 @@ text = "Dyslexia-Friendly Font	"
 
 [node name="fontChk" type="CheckBox" parent="Margin/Root/Body/PanelContainer/DisplayPage/Dyslexia-Friendly Font" unique_id=466787767]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 
 [node name="Label2" type="Label" parent="Margin/Root/Body/PanelContainer/DisplayPage/Dyslexia-Friendly Font" unique_id=1152688052]
 layout_mode = 2
