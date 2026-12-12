@@ -1,10 +1,14 @@
 [gd_scene format=3 uid="uid://cmipi2ikipxn6"]
 
+[ext_resource type="Script" uid="uid://cu3rx112w08qp" path="res://scenes/gameplay/gameplay.gd" id="1_gh441"]
 [ext_resource type="Script" uid="uid://dep5vq0n7jt5r" path="res://scenes/gameplay/user_interface.gd" id="1_l1v76"]
 [ext_resource type="PackedScene" uid="uid://pcosxg30kkx2" path="res://scenes/gameplay/dialogue_screen.tscn" id="2_ct7aa"]
 [ext_resource type="PackedScene" uid="uid://br62ml2ivc0wk" path="res://scenes/gameplay/title_screen.tscn" id="3_ocj2s"]
+[ext_resource type="PackedScene" uid="uid://dlvn2g8g52odo" path="res://scenes/gameplay/topbar.tscn" id="4_m3hu3"]
 
-[node name="Gameplay" type="Node2D" unique_id=1172849116]
+[node name="Gameplay" type="Node2D" unique_id=1172849116 node_paths=PackedStringArray("music_node")]
+script = ExtResource("1_gh441")
+music_node = NodePath("AudioStreamPlayer")
 
 [node name="User Interface" type="CanvasLayer" parent="." unique_id=1362483272 node_paths=PackedStringArray("dialogue_screen", "title_screen")]
 script = ExtResource("1_l1v76")
@@ -15,5 +19,10 @@ title_screen = NodePath("title_screen")
 
 [node name="title_screen" parent="User Interface" unique_id=511533015 instance=ExtResource("3_ocj2s")]
 visible = false
+
+[node name="TopBar" parent="User Interface" unique_id=485907154 instance=ExtResource("4_m3hu3")]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1896026930]
+bus = &"Music"
 
 [connection signal="gui_input" from="User Interface/title_screen" to="User Interface" method="_on_title_screen_gui_input"]

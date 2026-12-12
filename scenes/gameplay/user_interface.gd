@@ -10,7 +10,7 @@ var on_title_screen = false
 
 func _ready() -> void:
 	Dialogue.advanced_day.connect(_on_advanced_day)
-	dayText.text = "Day " + str(Dialogue.day_counter)
+	#dayText.text = "Day " + str(Dialogue.day_counter)
 	
 func _on_advanced_day() -> void:
 	dayText.text = "Day " + str(Dialogue.day_counter)
