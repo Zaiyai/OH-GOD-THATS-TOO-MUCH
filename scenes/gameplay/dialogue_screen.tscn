@@ -88,7 +88,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_uhn5l")
 characterText = NodePath("CharacterNameContainer/CharacterName")
-dialogueText = NodePath("DialogueBox/chatBubble/dialogueLbl")
+dialogueText = NodePath("DialogueContainer/DialogueBox/chatBubble/dialogueLbl")
 okButton = NodePath("BottomContainer/InputContainer/TextBoxContainer/OkButton")
 textbox = NodePath("BottomContainer/InputContainer/TextBoxContainer/TextBox")
 submitButton = NodePath("BottomContainer/InputContainer/SubmitButtonContainer/SubmitButton")
@@ -198,27 +198,21 @@ theme_override_fonts/font = ExtResource("2_qiggc")
 text = "Juan"
 horizontal_alignment = 1
 
-[node name="DialogueBox" parent="." unique_id=1595572667 instance=ExtResource("3_alaat")]
+[node name="DialogueContainer" type="MarginContainer" parent="." unique_id=848307182]
 layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -751.0
+offset_top = 44.0
+offset_right = -751.0
+offset_bottom = 44.0
+grow_horizontal = 0
 
-[node name="line" parent="DialogueBox" index="0" unique_id=594317307]
-position = Vector2(-339, -37)
-scale = Vector2(1, 1)
-points = PackedVector2Array(353, 317, 443, 267, 716, 290, 1042, 293, 1017, 58, 632, 68, 425, 82, 420, 220, 352, 318)
-
-[node name="chatBubble" parent="DialogueBox" index="1" unique_id=1405232331]
-position = Vector2(-286, -24)
-scale = Vector2(0.94262296, 0.902439)
-polygon = PackedVector2Array(361.75653, 270.3784, 317, 334, 411, 277, 496, 281, 708, 300, 846.5739, 301.40543, 1049, 304, 1025, 47, 616, 61, 394, 75, 393, 227)
-
-[node name="dialogueLbl" parent="DialogueBox/chatBubble" index="0" unique_id=1751288022]
-offset_left = 432.8348
-offset_top = 93.081085
-offset_right = 1011.00867
-offset_bottom = 261.51355
-vertical_alignment = 1
+[node name="DialogueBox" parent="DialogueContainer" unique_id=1552547246 instance=ExtResource("3_alaat")]
+layout_mode = 2
 
 [connection signal="pressed" from="BottomContainer/InputContainer/TextBoxContainer/OkButton" to="." method="_on_ok_button_pressed"]
 [connection signal="pressed" from="BottomContainer/InputContainer/SubmitButtonContainer/SubmitButton" to="BottomContainer/InputContainer/TextBoxContainer/TextBox" method="_on_submit_button_pressed"]
 
-[editable path="DialogueBox"]
+[editable path="DialogueContainer/DialogueBox"]
