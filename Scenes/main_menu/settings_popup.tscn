@@ -118,7 +118,7 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[node name="SettingsPopup" type="Control" unique_id=609990656 node_paths=PackedStringArray("gameplay_button", "display_button", "gameplay_page", "display_page")]
+[node name="SettingsPopup" type="Control" unique_id=609990656 node_paths=PackedStringArray("gameplay_button", "display_button", "gameplay_page", "display_page", "voice_slider", "sfx_slider", "bg_slider", "voice_mute", "sfx_mute", "bg_mute")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -130,6 +130,12 @@ gameplay_button = NodePath("Margin/Root/Body/Sidebar/sidebarList/gameplayBtn")
 display_button = NodePath("Margin/Root/Body/Sidebar/sidebarList/displayBtn")
 gameplay_page = NodePath("Margin/Root/Body/PanelContainer/GameplayPage")
 display_page = NodePath("Margin/Root/Body/PanelContainer/DisplayPage")
+voice_slider = NodePath("Margin/Root/Body/PanelContainer/GameplayPage/voice/HBoxContainer/voiceSlider")
+sfx_slider = NodePath("Margin/Root/Body/PanelContainer/GameplayPage/sfx/HBoxContainer/sfxslider")
+bg_slider = NodePath("Margin/Root/Body/PanelContainer/GameplayPage/bg/HBoxContainer/bgSlider")
+voice_mute = NodePath("Margin/Root/Body/PanelContainer/GameplayPage/voice/voiceMute")
+sfx_mute = NodePath("Margin/Root/Body/PanelContainer/GameplayPage/sfx/sfxMute")
+bg_mute = NodePath("Margin/Root/Body/PanelContainer/GameplayPage/bg/bgMute")
 
 [node name="Background" type="Panel" parent="." unique_id=1932893162]
 layout_mode = 0
@@ -618,3 +624,9 @@ text = "Uses an alternative readable font."
 
 [connection signal="pressed" from="Margin/Root/Body/Sidebar/sidebarList/gameplayBtn" to="." method="_on_gameplay_btn_pressed"]
 [connection signal="pressed" from="Margin/Root/Body/Sidebar/sidebarList/displayBtn" to="." method="_on_display_btn_pressed"]
+[connection signal="value_changed" from="Margin/Root/Body/PanelContainer/GameplayPage/voice/HBoxContainer/voiceSlider" to="." method="_on_voice_slider_value_changed"]
+[connection signal="pressed" from="Margin/Root/Body/PanelContainer/GameplayPage/voice/voiceMute" to="." method="_on_voice_mute_pressed"]
+[connection signal="value_changed" from="Margin/Root/Body/PanelContainer/GameplayPage/sfx/HBoxContainer/sfxslider" to="." method="_on_sfxslider_value_changed"]
+[connection signal="pressed" from="Margin/Root/Body/PanelContainer/GameplayPage/sfx/sfxMute" to="." method="_on_sfx_mute_pressed"]
+[connection signal="value_changed" from="Margin/Root/Body/PanelContainer/GameplayPage/bg/HBoxContainer/bgSlider" to="." method="_on_bg_slider_value_changed"]
+[connection signal="pressed" from="Margin/Root/Body/PanelContainer/GameplayPage/bg/bgMute" to="." method="_on_bg_mute_pressed"]
