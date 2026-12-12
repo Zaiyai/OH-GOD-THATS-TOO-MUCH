@@ -98,6 +98,7 @@ text = "Settings
 "
 
 [node name="SettingsPopup" parent="." unique_id=169865024 instance=ExtResource("5_wem23")]
+visible = false
 
 [node name="BackButtonContainer" type="MarginContainer" parent="." unique_id=1620125463]
 visible = false

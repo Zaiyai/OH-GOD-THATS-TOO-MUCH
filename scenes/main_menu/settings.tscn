@@ -2,7 +2,7 @@
 
 [ext_resource type="FontFile" uid="uid://bnu5lnfh6dbti" path="res://assets/fonts/ShortStack-Regular.ttf" id="1_5p8wc"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8rtd0"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_04x7j"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 border_width_left = 3
 border_width_top = 3
@@ -14,7 +14,23 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_motmw"]
+bg_color = Color(0.1065897, 0.072992705, 0.048553996, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rpn8q"]
+bg_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
 [node name="Settings" type="MarginContainer" unique_id=2093200193]
+offset_right = 326.0
+offset_bottom = 338.0
 theme_override_constants/margin_left = 50
 theme_override_constants/margin_top = 50
 theme_override_constants/margin_right = 50
@@ -33,27 +49,32 @@ horizontal_alignment = 1
 layout_mode = 2
 theme_override_constants/separation = 25
 
-[node name="startBtn" type="Button" parent="VBoxContainer/ButtonsVBox" unique_id=1505122253]
+[node name="NewGameBtn" type="Button" parent="VBoxContainer/ButtonsVBox" unique_id=1658255166]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
 theme_override_fonts/font = ExtResource("1_5p8wc")
-theme_override_styles/normal = SubResource("StyleBoxFlat_8rtd0")
-text = "Gameplay"
+theme_override_styles/normal = SubResource("StyleBoxFlat_04x7j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_motmw")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rpn8q")
+text = "New Game"
 
-[node name="settingsBtn" type="Button" parent="VBoxContainer/ButtonsVBox" unique_id=778854999]
+[node name="NewGameBtn2" type="Button" parent="VBoxContainer/ButtonsVBox" unique_id=38886316]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
 theme_override_fonts/font = ExtResource("1_5p8wc")
-theme_override_styles/normal = SubResource("StyleBoxFlat_8rtd0")
-text = "Audio
-"
+theme_override_styles/normal = SubResource("StyleBoxFlat_04x7j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_motmw")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rpn8q")
+text = "New Game"
 
-[node name="creditsBtn" type="Button" parent="VBoxContainer/ButtonsVBox" unique_id=394773631]
+[node name="NewGameBtn3" type="Button" parent="VBoxContainer/ButtonsVBox" unique_id=1797037386]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
 theme_override_fonts/font = ExtResource("1_5p8wc")
-theme_override_styles/normal = SubResource("StyleBoxFlat_8rtd0")
-text = "Music"
+theme_override_styles/normal = SubResource("StyleBoxFlat_04x7j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_motmw")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rpn8q")
+text = "New Game"
