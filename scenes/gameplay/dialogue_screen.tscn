@@ -140,11 +140,11 @@ theme_override_constants/margin_right = 40
 theme_override_constants/margin_bottom = 40
 
 [node name="OkButton" type="Button" parent="BottomContainer/InputContainer/TextBoxContainer" unique_id=21345005]
-visible = false
 layout_mode = 2
 text = "Ok"
 
 [node name="TextBox" type="TextEdit" parent="BottomContainer/InputContainer/TextBoxContainer" unique_id=2055372665]
+visible = false
 layout_mode = 2
 theme_override_colors/font_selected_color = Color(0.20847273, 0.118292, 0.08045787, 0.5294118)
 theme_override_colors/selection_color = Color(0.5019608, 0.5019608, 0.5019608, 0)
@@ -157,6 +157,7 @@ placeholder_text = "Input your decree here..."
 script = ExtResource("3_20570")
 
 [node name="SubmitButtonContainer" type="MarginContainer" parent="BottomContainer/InputContainer" unique_id=1683903390]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
@@ -211,15 +212,13 @@ grow_horizontal = 0
 [node name="DialogueBox" parent="DialogueContainer" unique_id=1552547246 instance=ExtResource("3_alaat")]
 layout_mode = 2
 
-[node name="chatBubble" parent="DialogueBox" index="1" unique_id=1405232331]
-color = Color(0.9490532, 0.9542319, 0.915616, 1)
+[node name="line" parent="DialogueContainer/DialogueBox" index="0" unique_id=594317307]
+position = Vector2(-292.06863, 13.371431)
+points = PackedVector2Array(357.06766, 310.27847, 443, 267, 526.40125, 271.77954, 715.21924, 266.2677, 966.9767, 264.063, 988.75116, 94.075935, 627.12683, 76.35442, 425, 82, 420, 220, 358.2267, 311.4599)
+width = 10.0
 
-[node name="Label" parent="DialogueBox/chatBubble" index="1" unique_id=1032664627]
-offset_left = 731.74713
-offset_top = 237.96674
-offset_right = 952.74713
-offset_bottom = 275.09915
-text = "SPACE bar to continue ▼"
+[node name="chatBubble" parent="DialogueContainer/DialogueBox" index="1" unique_id=1405232331]
+polygon = PackedVector2Array(361.75653, 270.3784, 328.3695, 325.49316, 411, 277, 496, 281, 709.6247, 276.43665, 858.1014, 273.95624, 973.5832, 271.47583, 992.82904, 89.43706, 615.4358, 70.87085, 394, 75, 393, 227)
 
 [connection signal="pressed" from="BottomContainer/InputContainer/TextBoxContainer/OkButton" to="." method="_on_ok_button_pressed"]
 [connection signal="pressed" from="BottomContainer/InputContainer/SubmitButtonContainer/SubmitButton" to="BottomContainer/InputContainer/TextBoxContainer/TextBox" method="_on_submit_button_pressed"]
