@@ -3,7 +3,6 @@ extends Control
 @export var characterText : Label
 @export var dialogueText : Label
 
-@onready var optionButtons : Container = %OptionButtons
 @export var okButton : Button
 
 @export var textbox : TextEdit
