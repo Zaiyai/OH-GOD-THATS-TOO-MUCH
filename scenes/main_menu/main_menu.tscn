@@ -5,6 +5,7 @@
 [ext_resource type="FontFile" uid="uid://dv7x312v55qa8" path="res://assets/fonts/HennyPenny-Regular.ttf" id="3_3ovsr"]
 [ext_resource type="FontFile" uid="uid://bnu5lnfh6dbti" path="res://assets/fonts/ShortStack-Regular.ttf" id="4_5seab"]
 [ext_resource type="PackedScene" uid="uid://box2e81lmmhp" path="res://scenes/main_menu/settings_popup.tscn" id="5_wem23"]
+[ext_resource type="AudioStream" uid="uid://dm5jthlfb7utj" path="res://assets/music/main_menu.ogg" id="6_3ovsr"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8rtd0"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -65,7 +66,7 @@ offset_right = 1014.0
 offset_bottom = 584.0
 theme_override_constants/separation = 25
 
-[node name="NewGameBtn" type="Button" parent="ButtonContainer" unique_id=1577895904]
+[node name="NewGameBtn" type="Button" parent="ButtonContainer" unique_id=1577895904 groups=["turn_page_button"]]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
@@ -75,7 +76,7 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_bqqt6")
 theme_override_styles/hover = SubResource("StyleBoxFlat_c5k48")
 text = "New Game"
 
-[node name="ContinueBtn" type="Button" parent="ButtonContainer" unique_id=627400009]
+[node name="ContinueBtn" type="Button" parent="ButtonContainer" unique_id=627400009 groups=["turn_page_button"]]
 visible = false
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
@@ -86,7 +87,7 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_bqqt6")
 theme_override_styles/hover = SubResource("StyleBoxFlat_c5k48")
 text = "Continue"
 
-[node name="SetttingsBtn" type="Button" parent="ButtonContainer" unique_id=2141673308]
+[node name="SetttingsBtn" type="Button" parent="ButtonContainer" unique_id=2141673308 groups=["turn_page_button"]]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
@@ -106,9 +107,14 @@ offset_bottom = 58.0
 theme_override_constants/margin_left = 40
 theme_override_constants/margin_top = 40
 
-[node name="BackButton" type="Button" parent="BackButtonContainer" unique_id=1130628517]
+[node name="BackButton" type="Button" parent="BackButtonContainer" unique_id=1130628517 groups=["turn_page_button"]]
 layout_mode = 2
 text = "Back"
+
+[node name="BGMusic" type="AudioStreamPlayer" parent="." unique_id=1214390424]
+stream = ExtResource("6_3ovsr")
+autoplay = true
+bus = &"Music"
 
 [connection signal="pressed" from="ButtonContainer/NewGameBtn" to="." method="_on_new_game_btn_pressed"]
 [connection signal="pressed" from="ButtonContainer/SetttingsBtn" to="." method="_on_setttings_btn_pressed"]

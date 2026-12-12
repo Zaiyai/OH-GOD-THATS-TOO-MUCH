@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://br62ml2ivc0wk" path="res://scenes/gameplay/title_screen.tscn" id="3_ocj2s"]
 [ext_resource type="PackedScene" uid="uid://dlvn2g8g52odo" path="res://scenes/gameplay/topbar.tscn" id="4_m3hu3"]
 [ext_resource type="Texture2D" uid="uid://dso602qbqqs5x" path="res://icon.svg" id="5_q64rj"]
+[ext_resource type="AudioStream" uid="uid://boxucp3xbl6vu" path="res://assets/music/days/day1.ogg" id="6_0w2j2"]
 
 [node name="Gameplay" type="Node2D" unique_id=1172849116]
 
@@ -45,5 +46,10 @@ text = "Day 1"
 
 [node name="TitleScreen" parent="User Interface" unique_id=511533015 instance=ExtResource("3_ocj2s")]
 visible = false
+
+[node name="BGMusic" type="AudioStreamPlayer" parent="." unique_id=582649077]
+stream = ExtResource("6_0w2j2")
+autoplay = true
+bus = &"Music"
 
 [connection signal="gui_input" from="User Interface/TitleScreen" to="User Interface" method="_on_title_screen_gui_input"]
