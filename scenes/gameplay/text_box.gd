@@ -29,6 +29,9 @@ func _on_submit_button_pressed() -> void:
 	handle_decree()
 
 func handle_decree() -> void:
+	if text.strip_edges().is_empty():
+		return
+	
 	chime_player.stream = chime_sounds.pick_random()
 	chime_player.play()
 	
