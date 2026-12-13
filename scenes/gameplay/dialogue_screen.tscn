@@ -177,7 +177,6 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_tnhgd")
 text = "Submit"
 
 [node name="CharacterNameContainer" type="MarginContainer" parent="." unique_id=1502332531]
-visible = false
 layout_mode = 0
 offset_left = 77.0
 offset_top = 432.0

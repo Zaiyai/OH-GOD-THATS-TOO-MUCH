@@ -4,10 +4,10 @@
 [ext_resource type="Script" uid="uid://dep5vq0n7jt5r" path="res://scenes/gameplay/user_interface.gd" id="1_l1v76"]
 [ext_resource type="PackedScene" uid="uid://pcosxg30kkx2" path="res://scenes/gameplay/dialogue_screen.tscn" id="2_ct7aa"]
 [ext_resource type="Texture2D" uid="uid://7afrf5mhpkc6" path="res://assets/images/bg.png" id="2_pa1on"]
-[ext_resource type="Texture2D" uid="uid://dpqvon7g67bp6" path="res://assets/images/characters/aling theresa speaking.png" id="3_gh441"]
 [ext_resource type="PackedScene" uid="uid://br62ml2ivc0wk" path="res://scenes/gameplay/title_screen.tscn" id="3_ocj2s"]
 [ext_resource type="FontFile" uid="uid://bnu5lnfh6dbti" path="res://assets/fonts/ShortStack-Regular.ttf" id="4_elju3"]
 [ext_resource type="PackedScene" uid="uid://dlvn2g8g52odo" path="res://scenes/gameplay/topbar.tscn" id="4_m3hu3"]
+[ext_resource type="Texture2D" uid="uid://c7r4t6eupwr7q" path="res://assets/images/characters/juan.png" id="5_elju3"]
 [ext_resource type="PackedScene" uid="uid://box2e81lmmhp" path="res://scenes/main_menu/settings_popup.tscn" id="7_gh441"]
 
 [node name="Gameplay" type="Control" unique_id=1879540616 node_paths=PackedStringArray("music_node", "menu_button", "settings_popup")]
@@ -58,12 +58,12 @@ anchor_bottom = 1.0
 offset_top = -328.0
 offset_right = 338.0
 grow_vertical = 0
-theme_override_constants/margin_left = 100
+theme_override_constants/margin_left = 80
 
 [node name="Character" type="TextureRect" parent="User Interface/CharacterContainer" unique_id=1867924981]
 custom_minimum_size = Vector2(390, 500)
 layout_mode = 2
-texture = ExtResource("3_gh441")
+texture = ExtResource("5_elju3")
 expand_mode = 1
 
 [node name="DialogueScreen" parent="User Interface" unique_id=530766272 instance=ExtResource("2_ct7aa")]

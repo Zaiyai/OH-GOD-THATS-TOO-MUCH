@@ -44,10 +44,8 @@ func toggle_input_type() -> void:
 		submitButton.visible = true
 		spaceHelperText.visible = false
 		bottomContainer.visible = true
-		characterNameContainer.visible = true
 	else:
 		textbox.visible = false
 		submitButton.visible = false
 		spaceHelperText.visible = true
 		bottomContainer.visible = false
-		characterNameContainer.visible = false
