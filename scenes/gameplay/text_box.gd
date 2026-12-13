@@ -17,7 +17,6 @@ func handle_decree() -> void:
 		Dialogue.add_tag(Dialogue.Score.NEGATIVE)
 	else:
 		Dialogue.add_tag(Dialogue.Score.NEUTRAL)
-	print(text)
 	
 	Dialogue.advance_entry()
 	clear()

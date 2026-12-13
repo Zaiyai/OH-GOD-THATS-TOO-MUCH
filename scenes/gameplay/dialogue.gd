@@ -46,6 +46,12 @@ func check_if_last_text() -> void:
 	if (text_counter + 1) > current_variant["dialogues"].size() - 1:
 		is_last_text = true
 
+func apply_variant_tag(variant: Dictionary) -> void:
+	if variant.has("adds_tag"):
+		var tag = variant["adds_tag"]
+		if not tags.has(tag):
+			tags.append(tag)
+
 func advance_day() -> void:
 	if day_counter >= 6:
 		push_warning("Maximum day reached")
@@ -138,6 +144,7 @@ func update_entry() -> void:
 			break
 	
 	if has_variant:
+		apply_variant_tag(current_variant)
 		current_dialogue = current_variant["dialogues"]
 		current_text = current_dialogue[0]
 		check_if_last_text()
