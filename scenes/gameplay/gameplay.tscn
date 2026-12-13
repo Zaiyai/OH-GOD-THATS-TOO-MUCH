@@ -6,10 +6,13 @@
 [ext_resource type="PackedScene" uid="uid://br62ml2ivc0wk" path="res://scenes/gameplay/title_screen.tscn" id="3_ocj2s"]
 [ext_resource type="PackedScene" uid="uid://dlvn2g8g52odo" path="res://scenes/gameplay/topbar.tscn" id="4_m3hu3"]
 [ext_resource type="Texture2D" uid="uid://dso602qbqqs5x" path="res://icon.svg" id="5_q64rj"]
+[ext_resource type="PackedScene" uid="uid://box2e81lmmhp" path="res://scenes/main_menu/settings_popup.tscn" id="7_gh441"]
 
-[node name="Gameplay" type="Node2D" unique_id=1172849116 node_paths=PackedStringArray("music_node")]
+[node name="Gameplay" type="Node2D" unique_id=1172849116 node_paths=PackedStringArray("music_node", "menu_button", "settings_popup")]
 script = ExtResource("1_gh441")
 music_node = NodePath("AudioStreamPlayer")
+menu_button = NodePath("User Interface/TopBar/MenuContainer/MenuButton")
+settings_popup = NodePath("User Interface/SettingsPopup")
 
 [node name="User Interface" type="CanvasLayer" parent="." unique_id=1362483272 node_paths=PackedStringArray("dialogue_screen", "title_screen", "dayText")]
 script = ExtResource("1_l1v76")
@@ -48,7 +51,15 @@ visible = false
 
 [node name="TopBar" parent="User Interface" unique_id=485907154 instance=ExtResource("4_m3hu3")]
 
+[node name="SettingsPopup" parent="User Interface" unique_id=609990656 instance=ExtResource("7_gh441")]
+visible = false
+
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1896026930]
 bus = &"Music"
 
 [connection signal="gui_input" from="User Interface/title_screen" to="User Interface" method="_on_title_screen_gui_input"]
+[connection signal="pressed" from="User Interface/TopBar/MenuContainer/MenuButton" to="." method="_on_menu_button_pressed"]
+[connection signal="pressed" from="User Interface/SettingsPopup/Margin/Root/HBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
+
+[editable path="User Interface/TopBar"]
+[editable path="User Interface/SettingsPopup"]
