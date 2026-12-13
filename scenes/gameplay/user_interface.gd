@@ -7,6 +7,7 @@ const PORTRAIT_DIRECTORY := "res://assets/images/characters/"
 
 @export var dayText : Label
 @export var characterTexture : TextureRect
+@export var pointsText : Label
 
 var on_title_screen = false
 var portrait_cache : Dictionary = {}
@@ -14,7 +15,10 @@ var portrait_cache : Dictionary = {}
 func _ready() -> void:
 	Dialogue.advanced_day.connect(_on_advanced_day)
 	Dialogue.advanced_entry.connect(_on_advanced_entry)
+	Dialogue.blessings_awarded.connect(_on_blessings_awarded)
 	dayText.text = "Day " + str(Dialogue.day_counter)
+	if pointsText != null:
+		pointsText.visible = false
 	update_character()
 	
 func _on_advanced_day() -> void:
@@ -27,6 +31,14 @@ func _on_advanced_day() -> void:
 
 func _on_advanced_entry() -> void:
 	update_character()
+
+func _on_blessings_awarded(points: int) -> void:
+	if pointsText == null:
+		push_warning("Points label is not assigned.")
+		return
+	
+	pointsText.text = "+ " + str(points)
+	pointsText.visible = true
 
 func update_character() -> void:
 	if characterTexture == null:

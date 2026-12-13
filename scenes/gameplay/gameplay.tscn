@@ -33,12 +33,13 @@ texture = ExtResource("2_pa1on")
 expand_mode = 1
 stretch_mode = 4
 
-[node name="User Interface" type="CanvasLayer" parent="." unique_id=1362483272 node_paths=PackedStringArray("dialogue_screen", "title_screen", "dayText", "characterTexture")]
+[node name="User Interface" type="CanvasLayer" parent="." unique_id=1362483272 node_paths=PackedStringArray("dialogue_screen", "title_screen", "dayText", "characterTexture", "pointsText")]
 script = ExtResource("1_l1v76")
 dialogue_screen = NodePath("DialogueScreen")
 title_screen = NodePath("title_screen")
 dayText = NodePath("DayContainer/Day")
 characterTexture = NodePath("CharacterContainer/Character")
+pointsText = NodePath("TopBar/StatsContainer/VBoxContainer/Stats/PopupContainer/Label")
 
 [node name="DayContainer" type="MarginContainer" parent="User Interface" unique_id=630058787]
 offset_right = 58.0

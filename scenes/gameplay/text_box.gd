@@ -35,12 +35,6 @@ func handle_decree() -> void:
 	chime_player.stream = chime_sounds.pick_random()
 	chime_player.play()
 	
-	if text.contains("yes"):
-		Dialogue.add_tag(Dialogue.Score.POSITIVE)
-	elif text.contains("no"):
-		Dialogue.add_tag(Dialogue.Score.NEGATIVE)
-	else:
-		Dialogue.add_tag(Dialogue.Score.NEUTRAL)
-	
+	Dialogue.handle_decree(text)
 	Dialogue.advance_entry()
 	clear()
