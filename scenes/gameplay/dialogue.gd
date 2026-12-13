@@ -9,7 +9,7 @@ signal advanced_text()
 var tags: Array[String] = []
 
 var days: Array[Dictionary] = []
-var day_counter := 0
+var day_counter := 6
 var current_day : Dictionary
 
 var entry_counter := 0
@@ -29,7 +29,7 @@ var current_text : String
 var is_last_text : bool
 
 func _ready() -> void:
-	for i in range(7):
+	for i in range(8):
 		days.append(_load_dialogue_day(i))
 	current_day = days[0]
 	current_entry = current_day["entries"][0]
@@ -63,7 +63,7 @@ func apply_variant_tag(variant: Dictionary) -> void:
 			tags.append(tag)
 
 func advance_day() -> void:
-	if day_counter >= 6:
+	if day_counter >= 7:
 		push_warning("Maximum day reached")
 		return
 	day_counter += 1
@@ -100,7 +100,6 @@ func add_tag(score: Score) -> void:
 			tags.append(outcomes["negative"]["adds_tag"])
 		Score.NEUTRAL:
 			tags.append(outcomes["neutral"]["adds_tag"])
-	print("tags: " + str(tags))
 
 func update_entry() -> void:
 	current_entry = current_day["entries"][entry_counter]

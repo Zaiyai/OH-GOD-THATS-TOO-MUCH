@@ -8,3 +8,7 @@ func _ready() -> void:
 	
 func _on_advanced_day() -> void:
 	title.text = "Day " + str(Dialogue.day_counter)
+	subtitle.text = ""
+	
+	if Dialogue.day_counter == 7:
+		subtitle.text = "Judgement Day"
