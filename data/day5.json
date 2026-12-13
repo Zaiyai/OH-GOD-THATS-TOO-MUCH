@@ -370,13 +370,13 @@
     },
     {
       "type": "wish",
-      "character": "Anonymous NPC 1",
+      "character": "Chris",
       "variants": [
         {
           "node_id": "ANON1_05_BETTER_JOB",
           "conditions": {},
           "expression": "idle",
-          "portrait": null,
+          "portrait": "npc1.png",
           "dialogues": [
             "Please help me find a better job. I want to earn enough to provide for my family."
           ],
@@ -555,13 +555,13 @@
     },
     {
       "type": "wish",
-      "character": "Anonymous NPC 2",
+      "character": "James",
       "variants": [
         {
           "node_id": "ANON2_05_RECONCILE",
           "conditions": {},
           "expression": "idle",
-          "portrait": null,
+          "portrait": "npc2.png",
           "dialogues": [
             "I wish my family could settle our differences. I miss having everyone together."
           ],

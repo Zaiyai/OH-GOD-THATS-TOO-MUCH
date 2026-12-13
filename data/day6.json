@@ -191,13 +191,13 @@
     },
     {
       "type": "wish",
-      "character": "Anonymous NPC 1",
+      "character": "Chris",
       "variants": [
         {
           "node_id": "ANON1_06_OPPORTUNITY",
           "conditions": {},
           "expression": "idle",
-          "portrait": null,
+          "portrait": "npc1.png",
           "dialogues": [
             "Please let better opportunities come my way. I don't want to give up on making a better life for my family."
           ],
@@ -448,13 +448,13 @@
     },
     {
       "type": "wish",
-      "character": "Anonymous NPC 2",
+      "character": "James",
       "variants": [
         {
           "node_id": "ANON2_06_PEACEFUL_DAY",
           "conditions": {},
           "expression": "idle",
-          "portrait": null,
+          "portrait": "npc2.png",
           "dialogues": [
             "I wish my family could finally have a peaceful day together. We've been arguing for far too long."
           ],

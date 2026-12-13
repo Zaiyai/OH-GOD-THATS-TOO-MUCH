@@ -185,13 +185,13 @@
 	},
 	{
 	  "type": "wish",
-	  "character": "Anonymous NPC 1",
+	  "character": "Chris",
 	  "variants": [
 		{
 		  "node_id": "ANON1_01_HARVEST",
 		  "conditions": {},
 		  "expression": "idle",
-		  "portrait": null,
+		  "portrait": "npc1.png",
 		  "dialogues": [
             "Please let our palay harvest be enough this season. My family is counting on it."
 		  ],
@@ -244,13 +244,13 @@
 	},
 	{
 	  "type": "wish",
-	  "character": "Anonymous NPC 2",
+	  "character": "James",
 	  "variants": [
 		{
 		  "node_id": "ANON2_01_STORE",
 		  "conditions": {},
 		  "expression": "idle",
-		  "portrait": null,
+		  "portrait": "npc2.png",
 		  "dialogues": [
             "I wish my sari-sari store would get more customers. It's been a slow month, and I'm starting to worry about our expenses."
 		  ],

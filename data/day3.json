@@ -133,13 +133,13 @@
     },
     {
       "type": "wish",
-      "character": "Anonymous NPC 1",
+      "character": "Chris",
       "variants": [
         {
           "node_id": "ANON1_03_HARVEST",
           "conditions": {},
           "expression": "idle",
-          "portrait": null,
+          "portrait": "npc1.png",
           "dialogues": [
             "Please let our palay harvest be enough this season. My family is counting on it."
           ],
@@ -256,13 +256,13 @@
     },
     {
       "type": "wish",
-      "character": "Anonymous NPC 2",
+      "character": "James",
       "variants": [
         {
           "node_id": "ANON2_03_MOTHER",
           "conditions": {},
           "expression": "idle",
-          "portrait": null,
+          "portrait": "npc2.png",
           "dialogues": [
             "Please help my mother feel better. I don't want her to keep worrying about me."
           ],

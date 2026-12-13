@@ -370,13 +370,13 @@
     },
     {
       "type": "wish",
-      "character": "Anonymous NPC 1",
+      "character": "Chris",
       "variants": [
         {
           "node_id": "ANON1_04_ROOF",
           "conditions": {},
           "expression": "idle",
-          "portrait": null,
+          "portrait": "npc1.png",
           "dialogues": [
             "Please help me save enough money to repair our roof. The rain has been getting worse, and I'm worried it might start leaking."
           ],
@@ -677,13 +677,13 @@
     },
     {
       "type": "wish",
-      "character": "Anonymous NPC 2",
+      "character": "James",
       "variants": [
         {
           "node_id": "ANON2_04_STUDY_SPACE",
           "conditions": {},
           "expression": "idle",
-          "portrait": null,
+          "portrait": "npc2.png",
           "dialogues": [
             "I wish my children had a better place to study. It's hard for them to concentrate when our house is so crowded."
           ],
