@@ -10,7 +10,10 @@ extends Control
 @export var textbox : TextEdit
 @export var submitButton : Button
 
+@onready var dialogueContainer : Control = $DialogueContainer
+
 var dialogue : Dictionary
+var character_entrance_active := false
 
 func _ready() -> void:
 	Dialogue.advanced_day.connect(_on_advanced_day)
@@ -23,6 +26,9 @@ func _ready() -> void:
 
 func _input(event: InputEvent) -> void:
 	if not is_visible_in_tree():
+		return
+
+	if character_entrance_active:
 		return
 
 	if _settings_popup_is_open():
@@ -41,7 +47,7 @@ func _input(event: InputEvent) -> void:
 		call_deferred("_advance_text_if_available")
 
 func _advance_text_if_available() -> void:
-	if not is_visible_in_tree() or _settings_popup_is_open():
+	if not is_visible_in_tree() or character_entrance_active or _settings_popup_is_open():
 		return
 
 	if Dialogue.current_entry_type == "wish" and Dialogue.is_last_text:
@@ -52,6 +58,18 @@ func _advance_text_if_available() -> void:
 func _settings_popup_is_open() -> bool:
 	var settings_popup := get_node_or_null("../SettingsPopup") as Control
 	return settings_popup != null and settings_popup.is_visible_in_tree()
+
+func begin_character_entrance() -> void:
+	character_entrance_active = true
+	characterNameContainer.visible = false
+	dialogueContainer.visible = false
+	bottomContainer.visible = false
+
+func finish_character_entrance() -> void:
+	character_entrance_active = false
+	characterNameContainer.visible = true
+	dialogueContainer.visible = true
+	toggle_input_type()
 
 func _on_advanced_text() -> void:
 	toggle_input_type()

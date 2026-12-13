@@ -10,6 +10,7 @@ const BLESSINGS_FADE_DURATION := 0.5
 @export var title_screen : Control
 
 @export var dayText : Label
+@export var characterContainer : Control
 @export var characterTexture : TextureRect
 @export var pointsText : Label
 @export var faithText : Label
@@ -17,6 +18,7 @@ const BLESSINGS_FADE_DURATION := 0.5
 
 var on_title_screen = false
 var on_ending_title_screen = false
+var last_displayed_character := ""
 var portrait_cache : Dictionary = {}
 var blessings_base_modulate := Color.WHITE
 var faith_base_modulate := Color.WHITE
@@ -26,6 +28,7 @@ var last_strain := 0
 var blessings_tween: Tween
 var faith_tween: Tween
 var strain_tween: Tween
+var character_transition_tween: Tween
 
 func _ready() -> void:
 	Dialogue.advanced_day.connect(_on_advanced_day)
@@ -36,6 +39,7 @@ func _ready() -> void:
 	Dialogue.game_over_triggered.connect(_on_game_over_triggered)
 	Dialogue.ending_completed.connect(_on_ending_completed)
 	
+	last_displayed_character = Dialogue.current_character
 	if pointsText != null:
 		blessings_base_modulate = pointsText.modulate
 		_update_blessings_display(Dialogue.shift_blessings, Dialogue.blessings_quota)
@@ -58,7 +62,11 @@ func _on_advanced_day() -> void:
 	update_character()
 
 func _on_advanced_entry() -> void:
-	update_character()
+	if Dialogue.current_character == last_displayed_character:
+		update_character()
+		return
+
+	_animate_if_speaker_changed(true)
 
 func _on_game_over_triggered(_ending_tag: String) -> void:
 	on_title_screen = false
@@ -66,7 +74,6 @@ func _on_game_over_triggered(_ending_tag: String) -> void:
 	title_screen.visible = false
 	dialogue_screen.visible = true
 	dayText.text = "Day " + str(Dialogue.day_counter)
-	update_character()
 
 func _on_ending_completed(ending_title: String, ending_subtitle: String) -> void:
 	on_title_screen = true
@@ -139,6 +146,44 @@ func update_character() -> void:
 	characterTexture.texture = texture
 	characterTexture.visible = texture != null and not on_title_screen
 
+func _animate_if_speaker_changed(animate_exit: bool = false) -> void:
+	if Dialogue.current_character == last_displayed_character:
+		return
+	if on_title_screen or not dialogue_screen.is_visible_in_tree():
+		update_character()
+		return
+
+	last_displayed_character = Dialogue.current_character
+	if characterContainer == null:
+		push_warning("Character container is not assigned.")
+		return
+
+	dialogue_screen.call("begin_character_entrance")
+	_transition_character(animate_exit)
+
+func _transition_character(animate_exit: bool) -> void:
+	var target_x := characterContainer.position.x
+	var travel_distance := characterContainer.size.x + 16.0
+
+	if animate_exit and characterTexture != null and characterTexture.visible:
+		var exit_x := target_x - travel_distance
+		await _tween_character_to_x(exit_x)
+
+	update_character()
+	characterContainer.position.x = target_x - travel_distance
+	await _tween_character_to_x(target_x)
+	dialogue_screen.call("finish_character_entrance")
+
+func _tween_character_to_x(target_x: float) -> void:
+	character_transition_tween = create_tween()
+	character_transition_tween.tween_property(
+		characterContainer,
+		"position:x",
+		target_x,
+		randf_range(1.0, 3.0)
+	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	await character_transition_tween.finished
+
 func _load_portrait(portrait: String) -> Texture2D:
 	if portrait.is_empty():
 		return null
@@ -168,3 +213,4 @@ func _on_title_screen_gui_input(event: InputEvent) -> void:
 				dialogue_screen.visible = true
 				title_screen.visible = false
 				update_character()
+				_animate_if_speaker_changed()

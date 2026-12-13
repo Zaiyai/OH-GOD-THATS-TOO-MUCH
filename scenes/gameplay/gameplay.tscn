@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://cmipi2ikipxn6"]
 
-[ext_resource type="Script" uid="uid://cu3rx112w08qp" path="res://scenes/gameplay/gameplay.gd" id="1_gh441"]
-[ext_resource type="Script" uid="uid://dep5vq0n7jt5r" path="res://scenes/gameplay/user_interface.gd" id="1_l1v76"]
-[ext_resource type="PackedScene" uid="uid://pcosxg30kkx2" path="res://scenes/gameplay/dialogue_screen.tscn" id="2_ct7aa"]
+[ext_resource type="Script" uid="uid://cu3rx112w08qp" path="res://Scenes/gameplay/gameplay.gd" id="1_gh441"]
+[ext_resource type="Script" uid="uid://dep5vq0n7jt5r" path="res://Scenes/gameplay/user_interface.gd" id="1_l1v76"]
+[ext_resource type="PackedScene" uid="uid://pcosxg30kkx2" path="res://Scenes/gameplay/dialogue_screen.tscn" id="2_ct7aa"]
 [ext_resource type="Texture2D" uid="uid://7afrf5mhpkc6" path="res://assets/images/bg.png" id="2_pa1on"]
-[ext_resource type="PackedScene" uid="uid://br62ml2ivc0wk" path="res://scenes/gameplay/title_screen.tscn" id="3_ocj2s"]
+[ext_resource type="PackedScene" uid="uid://br62ml2ivc0wk" path="res://Scenes/gameplay/title_screen.tscn" id="3_ocj2s"]
 [ext_resource type="FontFile" uid="uid://bnu5lnfh6dbti" path="res://assets/fonts/ShortStack-Regular.ttf" id="4_elju3"]
-[ext_resource type="PackedScene" uid="uid://dlvn2g8g52odo" path="res://scenes/gameplay/topbar.tscn" id="4_m3hu3"]
+[ext_resource type="PackedScene" uid="uid://dlvn2g8g52odo" path="res://Scenes/gameplay/topbar.tscn" id="4_m3hu3"]
 [ext_resource type="Texture2D" uid="uid://c7r4t6eupwr7q" path="res://assets/images/characters/juan.png" id="5_elju3"]
 [ext_resource type="PackedScene" uid="uid://box2e81lmmhp" path="res://scenes/main_menu/settings_popup.tscn" id="7_gh441"]
 
@@ -33,11 +33,12 @@ texture = ExtResource("2_pa1on")
 expand_mode = 1
 stretch_mode = 4
 
-[node name="User Interface" type="CanvasLayer" parent="." unique_id=1362483272 node_paths=PackedStringArray("dialogue_screen", "title_screen", "dayText", "characterTexture", "pointsText", "faithText", "strainText")]
+[node name="User Interface" type="CanvasLayer" parent="." unique_id=1362483272 node_paths=PackedStringArray("dialogue_screen", "title_screen", "dayText", "characterContainer", "characterTexture", "pointsText", "faithText", "strainText")]
 script = ExtResource("1_l1v76")
 dialogue_screen = NodePath("DialogueScreen")
 title_screen = NodePath("title_screen")
 dayText = NodePath("DayContainer/Day")
+characterContainer = NodePath("CharacterContainer")
 characterTexture = NodePath("CharacterContainer/Character")
 pointsText = NodePath("TopBar/StatsContainer/VBoxContainer/Stats/PopupContainer/Label")
 faithText = NodePath("TopBar/StatsContainer/VBoxContainer/Stats/FaithContainer/FaithMeter")
