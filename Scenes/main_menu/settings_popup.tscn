@@ -118,7 +118,7 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[node name="SettingsPopup" type="Control" unique_id=609990656 node_paths=PackedStringArray("gameplay_button", "display_button", "gameplay_page", "display_page", "voice_slider", "sfx_slider", "bg_slider", "voice_mute", "sfx_mute", "bg_mute")]
+[node name="SettingsPopup" type="Control" unique_id=609990656 node_paths=PackedStringArray("gameplay_button", "display_button", "credits_button", "gameplay_page", "display_page", "credits_page", "voice_slider", "sfx_slider", "bg_slider", "voice_mute", "sfx_mute", "bg_mute")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -128,8 +128,10 @@ grow_vertical = 2
 script = ExtResource("1_sh05q")
 gameplay_button = NodePath("Margin/Root/Body/Sidebar/sidebarList/gameplayBtn")
 display_button = NodePath("Margin/Root/Body/Sidebar/sidebarList/displayBtn")
+credits_button = NodePath("Margin/Root/Body/Sidebar/sidebarList/creditsBtn")
 gameplay_page = NodePath("Margin/Root/Body/PanelContainer/GameplayPage")
 display_page = NodePath("Margin/Root/Body/PanelContainer/DisplayPage")
+credits_page = NodePath("Margin/Root/Body/PanelContainer/CreditsPage")
 voice_slider = NodePath("Margin/Root/Body/PanelContainer/GameplayPage/voice/HBoxContainer/voiceSlider")
 sfx_slider = NodePath("Margin/Root/Body/PanelContainer/GameplayPage/sfx/HBoxContainer/sfxslider")
 bg_slider = NodePath("Margin/Root/Body/PanelContainer/GameplayPage/bg/HBoxContainer/bgSlider")
@@ -219,12 +221,30 @@ text = "DISPLAY &
  ACESSIBILITY"
 alignment = 2
 
+[node name="creditsBtn" type="Button" parent="Margin/Root/Body/Sidebar/sidebarList" unique_id=1840939261]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
+theme_override_colors/font_pressed_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
+theme_override_colors/font_hover_color = Color(0.22745098, 0.16862746, 0.12941177, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
+theme_override_fonts/font = ExtResource("2_pvgcr")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_gn6xx")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dw77s")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pvgcr")
+toggle_mode = true
+text = "CREDITS"
+alignment = 2
+
 [node name="PanelContainer" type="PanelContainer" parent="Margin/Root/Body" unique_id=229684527]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_1f8g2")
 
 [node name="GameplayPage" type="VBoxContainer" parent="Margin/Root/Body/PanelContainer" unique_id=2068250049]
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 12
 
@@ -628,8 +648,243 @@ theme_override_fonts/font = ExtResource("2_pvgcr")
 theme_override_font_sizes/font_size = 12
 text = "Uses an alternative readable font."
 
+[node name="CreditsPage" type="VBoxContainer" parent="Margin/Root/Body/PanelContainer" unique_id=1729863964]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Programmer" type="HBoxContainer" parent="Margin/Root/Body/PanelContainer/CreditsPage" unique_id=288970128]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Label2" type="Label" parent="Margin/Root/Body/PanelContainer/CreditsPage/Programmer" unique_id=1971065212]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.17112228, 0.14282528, 0.13047063, 1)
+theme_override_fonts/font = ExtResource("2_pvgcr")
+theme_override_font_sizes/font_size = 16
+text = "Programming:"
+
+[node name="Label3" type="Label" parent="Margin/Root/Body/PanelContainer/CreditsPage/Programmer" unique_id=793453918]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.17112228, 0.14282528, 0.13047063, 1)
+theme_override_fonts/font = ExtResource("2_pvgcr")
+theme_override_font_sizes/font_size = 16
+text = "cycolour"
+
+[node name="Artist" type="HBoxContainer" parent="Margin/Root/Body/PanelContainer/CreditsPage" unique_id=807276855]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Label" type="Label" parent="Margin/Root/Body/PanelContainer/CreditsPage/Artist" unique_id=600300952]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.17112228, 0.14282528, 0.13047063, 1)
+theme_override_fonts/font = ExtResource("2_pvgcr")
+theme_override_font_sizes/font_size = 16
+text = "Art:"
+
+[node name="Label3" type="Label" parent="Margin/Root/Body/PanelContainer/CreditsPage/Artist" unique_id=1282181004]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.17112228, 0.14282528, 0.13047063, 1)
+theme_override_fonts/font = ExtResource("2_pvgcr")
+theme_override_font_sizes/font_size = 16
+text = "ange-chae & joshiel-ldc"
+
+[node name="Musician" type="HBoxContainer" parent="Margin/Root/Body/PanelContainer/CreditsPage" unique_id=1605647346]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Label2" type="Label" parent="Margin/Root/Body/PanelContainer/CreditsPage/Musician" unique_id=1249454709]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.17112228, 0.14282528, 0.13047063, 1)
+theme_override_fonts/font = ExtResource("2_pvgcr")
+theme_override_font_sizes/font_size = 16
+text = "Music:"
+
+[node name="Label3" type="Label" parent="Margin/Root/Body/PanelContainer/CreditsPage/Musician" unique_id=1607286860]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.17112228, 0.14282528, 0.13047063, 1)
+theme_override_fonts/font = ExtResource("2_pvgcr")
+theme_override_font_sizes/font_size = 16
+text = "cycolour"
+
+[node name="Story" type="HBoxContainer" parent="Margin/Root/Body/PanelContainer/CreditsPage" unique_id=257809997]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Label2" type="Label" parent="Margin/Root/Body/PanelContainer/CreditsPage/Story" unique_id=861874472]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.17112228, 0.14282528, 0.13047063, 1)
+theme_override_fonts/font = ExtResource("2_pvgcr")
+theme_override_font_sizes/font_size = 16
+text = "Story:"
+
+[node name="Label3" type="Label" parent="Margin/Root/Body/PanelContainer/CreditsPage/Story" unique_id=1780049343]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.17112228, 0.14282528, 0.13047063, 1)
+theme_override_fonts/font = ExtResource("2_pvgcr")
+theme_override_font_sizes/font_size = 16
+text = "esnupipat & cherryrc-dev"
+
+[node name="VO" type="GridContainer" parent="Margin/Root/Body/PanelContainer/CreditsPage" unique_id=768320469]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+columns = 5
+
+[node name="Label2" type="Label" parent="Margin/Root/Body/PanelContainer/CreditsPage/VO" unique_id=1046396083]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.17112228, 0.14282528, 0.13047063, 1)
+theme_override_fonts/font = ExtResource("2_pvgcr")
+theme_override_font_sizes/font_size = 16
+text = "Voices:"
+
+[node name="Space" type="Control" parent="Margin/Root/Body/PanelContainer/CreditsPage/VO" unique_id=2068326689]
+layout_mode = 2
+
+[node name="Space2" type="Control" parent="Margin/Root/Body/PanelContainer/CreditsPage/VO" unique_id=1970289972]
+layout_mode = 2
+
+[node name="Space3" type="Control" parent="Margin/Root/Body/PanelContainer/CreditsPage/VO" unique_id=1449052467]
+layout_mode = 2
+
+[node name="Space7" type="Control" parent="Margin/Root/Body/PanelContainer/CreditsPage/VO" unique_id=1632806645]
+layout_mode = 2
+
+[node name="Space8" type="Control" parent="Margin/Root/Body/PanelContainer/CreditsPage/VO" unique_id=394521978]
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="Margin/Root/Body/PanelContainer/CreditsPage/VO" unique_id=114226845]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.17112228, 0.14282528, 0.13047063, 1)
+theme_override_fonts/font = ExtResource("2_pvgcr")
+theme_override_font_sizes/font_size = 14
+text = "Juan:"
+
+[node name="Label4" type="Label" parent="Margin/Root/Body/PanelContainer/CreditsPage/VO" unique_id=1119497769]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.17112228, 0.14282528, 0.13047063, 1)
+theme_override_fonts/font = ExtResource("2_pvgcr")
+theme_override_font_sizes/font_size = 16
+text = "cycolour"
+
+[node name="Label6" type="Label" parent="Margin/Root/Body/PanelContainer/CreditsPage/VO" unique_id=1962847343]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.17112228, 0.14282528, 0.13047063, 1)
+theme_override_fonts/font = ExtResource("2_pvgcr")
+theme_override_font_sizes/font_size = 14
+text = "Maria:"
+
+[node name="Label5" type="Label" parent="Margin/Root/Body/PanelContainer/CreditsPage/VO" unique_id=1161604335]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.17112228, 0.14282528, 0.13047063, 1)
+theme_override_fonts/font = ExtResource("2_pvgcr")
+theme_override_font_sizes/font_size = 16
+text = "cycolour"
+
+[node name="Space6" type="Control" parent="Margin/Root/Body/PanelContainer/CreditsPage/VO" unique_id=1525615675]
+layout_mode = 2
+
+[node name="Label8" type="Label" parent="Margin/Root/Body/PanelContainer/CreditsPage/VO" unique_id=1611523985]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.17112228, 0.14282528, 0.13047063, 1)
+theme_override_fonts/font = ExtResource("2_pvgcr")
+theme_override_font_sizes/font_size = 14
+text = "Beatrice:"
+
+[node name="Label7" type="Label" parent="Margin/Root/Body/PanelContainer/CreditsPage/VO" unique_id=1080082251]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.17112228, 0.14282528, 0.13047063, 1)
+theme_override_fonts/font = ExtResource("2_pvgcr")
+theme_override_font_sizes/font_size = 16
+text = "cycolour"
+
+[node name="Label10" type="Label" parent="Margin/Root/Body/PanelContainer/CreditsPage/VO" unique_id=930994288]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.17112228, 0.14282528, 0.13047063, 1)
+theme_override_fonts/font = ExtResource("2_pvgcr")
+theme_override_font_sizes/font_size = 14
+text = "Mang Kanor:"
+
+[node name="Label9" type="Label" parent="Margin/Root/Body/PanelContainer/CreditsPage/VO" unique_id=923570699]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.17112228, 0.14282528, 0.13047063, 1)
+theme_override_fonts/font = ExtResource("2_pvgcr")
+theme_override_font_sizes/font_size = 16
+text = "cycolour"
+
+[node name="Space5" type="Control" parent="Margin/Root/Body/PanelContainer/CreditsPage/VO" unique_id=860216537]
+layout_mode = 2
+
+[node name="Label12" type="Label" parent="Margin/Root/Body/PanelContainer/CreditsPage/VO" unique_id=1992304734]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.17112228, 0.14282528, 0.13047063, 1)
+theme_override_fonts/font = ExtResource("2_pvgcr")
+theme_override_font_sizes/font_size = 14
+text = "Junjun:"
+
+[node name="Label14" type="Label" parent="Margin/Root/Body/PanelContainer/CreditsPage/VO" unique_id=408314876]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.17112228, 0.14282528, 0.13047063, 1)
+theme_override_fonts/font = ExtResource("2_pvgcr")
+theme_override_font_sizes/font_size = 16
+text = "cycolour"
+
+[node name="Label13" type="Label" parent="Margin/Root/Body/PanelContainer/CreditsPage/VO" unique_id=2085137448]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.17112228, 0.14282528, 0.13047063, 1)
+theme_override_fonts/font = ExtResource("2_pvgcr")
+theme_override_font_sizes/font_size = 14
+text = "Aya:"
+
+[node name="Label11" type="Label" parent="Margin/Root/Body/PanelContainer/CreditsPage/VO" unique_id=7959624]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.17112228, 0.14282528, 0.13047063, 1)
+theme_override_fonts/font = ExtResource("2_pvgcr")
+theme_override_font_sizes/font_size = 16
+text = "cycolour"
+
+[node name="Space9" type="Control" parent="Margin/Root/Body/PanelContainer/CreditsPage/VO" unique_id=1527404026]
+layout_mode = 2
+
+[node name="Label16" type="Label" parent="Margin/Root/Body/PanelContainer/CreditsPage/VO" unique_id=157222823]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.17112228, 0.14282528, 0.13047063, 1)
+theme_override_fonts/font = ExtResource("2_pvgcr")
+theme_override_font_sizes/font_size = 14
+text = "Aling Teresa:"
+
+[node name="Label15" type="Label" parent="Margin/Root/Body/PanelContainer/CreditsPage/VO" unique_id=919034757]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.17112228, 0.14282528, 0.13047063, 1)
+theme_override_fonts/font = ExtResource("2_pvgcr")
+theme_override_font_sizes/font_size = 16
+text = "cycolour"
+
+[node name="Label18" type="Label" parent="Margin/Root/Body/PanelContainer/CreditsPage/VO" unique_id=961878238]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.17112228, 0.14282528, 0.13047063, 1)
+theme_override_fonts/font = ExtResource("2_pvgcr")
+theme_override_font_sizes/font_size = 14
+text = "Mang Barya:"
+
+[node name="Label17" type="Label" parent="Margin/Root/Body/PanelContainer/CreditsPage/VO" unique_id=1309544376]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.17112228, 0.14282528, 0.13047063, 1)
+theme_override_fonts/font = ExtResource("2_pvgcr")
+theme_override_font_sizes/font_size = 16
+text = "cycolour"
+
+[node name="HSeparator" type="HSeparator" parent="Margin/Root/Body/PanelContainer/CreditsPage" unique_id=1871495784]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="Margin/Root/Body/PanelContainer/CreditsPage" unique_id=1408680275]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.17112228, 0.14282528, 0.13047063, 1)
+theme_override_fonts/font = ExtResource("2_pvgcr")
+theme_override_font_sizes/font_size = 16
+text = "Made in 7 days. For the MFG Gambler's Jam"
+
 [connection signal="pressed" from="Margin/Root/Body/Sidebar/sidebarList/gameplayBtn" to="." method="_on_gameplay_btn_pressed"]
 [connection signal="pressed" from="Margin/Root/Body/Sidebar/sidebarList/displayBtn" to="." method="_on_display_btn_pressed"]
+[connection signal="pressed" from="Margin/Root/Body/Sidebar/sidebarList/creditsBtn" to="." method="_on_credits_btn_pressed"]
 [connection signal="value_changed" from="Margin/Root/Body/PanelContainer/GameplayPage/voice/HBoxContainer/voiceSlider" to="." method="_on_voice_slider_value_changed"]
 [connection signal="pressed" from="Margin/Root/Body/PanelContainer/GameplayPage/voice/voiceMute" to="." method="_on_voice_mute_pressed"]
 [connection signal="value_changed" from="Margin/Root/Body/PanelContainer/GameplayPage/sfx/HBoxContainer/sfxslider" to="." method="_on_sfxslider_value_changed"]
