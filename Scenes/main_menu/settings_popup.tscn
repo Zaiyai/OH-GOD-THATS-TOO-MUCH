@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://box2e81lmmhp"]
 
 [ext_resource type="FontFile" uid="uid://dv7x312v55qa8" path="res://assets/fonts/HennyPenny-Regular.ttf" id="1_7qc3c"]
-[ext_resource type="Script" uid="uid://dx41myhmesgog" path="res://scenes/main_menu/settings_popup.gd" id="1_sh05q"]
+[ext_resource type="Script" uid="uid://dx41myhmesgog" path="res://Scenes/main_menu/settings_popup.gd" id="1_sh05q"]
 [ext_resource type="FontFile" uid="uid://bnu5lnfh6dbti" path="res://assets/fonts/ShortStack-Regular.ttf" id="2_pvgcr"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sggwb"]
@@ -10,7 +10,7 @@ border_width_left = 3
 border_width_top = 3
 border_width_right = 8
 border_width_bottom = 12
-border_color = Color(0.11448299, 0.07794144, 0.053568453, 1)
+border_color = Color(0.11372549, 0.078431375, 0.05490196, 1)
 corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
@@ -369,9 +369,9 @@ mouse_default_cursor_shape = 2
 theme_override_styles/slider = SubResource("StyleBoxLine_ptyr0")
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_0l63i")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_ptyr0")
-max_value = 1.0
+max_value = 2.0
 step = 0.001
-value = 1.0
+value = 2.0
 
 [node name="Label2" type="Label" parent="Margin/Root/Body/PanelContainer/GameplayPage/voice" unique_id=222199120]
 layout_mode = 2
@@ -439,9 +439,9 @@ mouse_default_cursor_shape = 2
 theme_override_styles/slider = SubResource("StyleBoxLine_ptyr0")
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_0l63i")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_ptyr0")
-max_value = 0.4
+max_value = 0.2
 step = 0.001
-value = 0.4
+value = 0.2
 
 [node name="Label2" type="Label" parent="Margin/Root/Body/PanelContainer/GameplayPage/bg" unique_id=227516379]
 layout_mode = 2

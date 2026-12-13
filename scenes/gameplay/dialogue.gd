@@ -403,12 +403,13 @@ func advance_day() -> void:
 		push_warning("Maximum day reached")
 		return
 
-	if not _shift_quota_met():
-		_trigger_quota_failure()
-		return
-
-	# The quota tag is only awarded once every gameplay shift has been cleared.
+	# The Blessings Quota is only judged at the end of the final working shift
+	# (Day 6). Missing an earlier day's quota must not interrupt the run; the
+	# ending is decided on Day 7.
 	if day_counter == MAX_DAY - 1:
+		if not _shift_quota_met():
+			_trigger_quota_failure()
+			return
 		_append_tag("BLESSINGS_QUOTA_MET")
 
 	shift_blessings = 0

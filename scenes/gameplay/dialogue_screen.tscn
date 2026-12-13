@@ -4,6 +4,7 @@
 [ext_resource type="FontFile" uid="uid://bnu5lnfh6dbti" path="res://assets/fonts/ShortStack-Regular.ttf" id="2_qiggc"]
 [ext_resource type="Script" uid="uid://bdotx1iba7dmg" path="res://scenes/gameplay/text_box.gd" id="3_20570"]
 [ext_resource type="PackedScene" uid="uid://qrkot3ef6p3" path="res://scenes/gameplay/dialogueBox.tscn" id="3_alaat"]
+[ext_resource type="Script" uid="uid://byogkig1cwd48" path="res://Scenes/gameplay/voice_player.gd" id="5_voice"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qiggc"]
 bg_color = Color(0.9490196, 0.9529412, 0.9137255, 1)
@@ -222,6 +223,10 @@ polygon = PackedVector2Array(361.75653, 270.3784, 328.3695, 325.49316, 411, 277,
 
 [node name="ChimeAudioPlayer" type="AudioStreamPlayer" parent="." unique_id=1115840756]
 bus = &"SFX"
+
+[node name="VoiceAudioPlayer" type="AudioStreamPlayer" parent="."]
+bus = &"Voice"
+script = ExtResource("5_voice")
 
 [connection signal="pressed" from="BottomContainer/InputContainer/SubmitButtonContainer/SubmitButton" to="." method="_on_submit_button_pressed"]
 [connection signal="pressed" from="BottomContainer/InputContainer/SubmitButtonContainer/SubmitButton" to="BottomContainer/InputContainer/TextBoxContainer/TextBox" method="_on_submit_button_pressed"]

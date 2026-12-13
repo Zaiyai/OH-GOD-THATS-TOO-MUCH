@@ -20,6 +20,11 @@ extends Control
 @onready var bg_bus = AudioServer.get_bus_index("Music")
 @onready var voice_bus = AudioServer.get_bus_index("Voice")
 
+func _ready() -> void:
+	AudioServer.set_bus_volume_db(bg_bus, linear_to_db(bg_slider.value))
+	AudioServer.set_bus_volume_db(voice_bus, linear_to_db(voice_slider.value))
+	AudioServer.set_bus_volume_db(sfx_bus, linear_to_db(sfx_slider.value))
+
 func _on_display_btn_pressed() -> void:
 	gameplay_button.button_pressed = false
 	display_button.button_pressed = true
