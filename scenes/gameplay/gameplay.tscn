@@ -61,7 +61,7 @@ grow_vertical = 0
 theme_override_constants/margin_left = 100
 
 [node name="Character" type="TextureRect" parent="User Interface/CharacterContainer" unique_id=1867924981]
-custom_minimum_size = Vector2(300, 500)
+custom_minimum_size = Vector2(390, 500)
 layout_mode = 2
 texture = ExtResource("3_gh441")
 expand_mode = 1
