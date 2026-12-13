@@ -1,0 +1,312 @@
+{
+  "day": 7,
+  "entries": [
+    {
+      "type": "message",
+      "character": "Bathala",
+      "variants": [
+        {
+          "node_id": "ENDING_FAIL_FORGOTTEN_GOD",
+          "ending": "FORGOTTEN GOD",
+          "game_over": true,
+          "interrupt": true,
+          "conditions": {
+            "requires_all": [
+              "FAITH_ZERO"
+            ],
+            "excludes": [
+              "TERESA_ALL_POSITIVE"
+            ]
+          },
+          "dialogues": [
+            "The mortals have forgotten you.",
+            "Their prayers have faded. Their faith has disappeared.",
+            "A Malayari without the faith of mortals has no purpose.",
+            "Your service is over."
+          ]
+        },
+        {
+          "node_id": "ENDING_FAIL_REALITY_SHATTERS",
+          "ending": "REALITY SHATTERS",
+          "game_over": true,
+          "interrupt": true,
+          "conditions": {
+            "requires_all": [
+              "STRAIN_MAX"
+            ],
+            "excludes": [
+              "TERESA_ALL_POSITIVE"
+            ]
+          },
+          "dialogues": [
+            "You have allowed reality to become unstable.",
+            "The balance has collapsed beyond repair.",
+            "Your decrees were meant to maintain order. Instead, they brought everything to the edge of destruction.",
+            "Your service is over."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "message",
+      "character": "Aling Teresa",
+      "variants": [
+        {
+          "node_id": "ENDING_FAIL_TERESA_VERDICT",
+          "ending": "ALING TERESA'S VERDICT",
+          "game_over": true,
+          "interrupt": true,
+          "conditions": {
+            "requires_all": [
+              "TERESA_W1_NEG",
+              "TERESA_W2_NEG",
+              "TERESA_W3_NEG"
+            ]
+          },
+          "dialogues": [
+            "So that's your answer.",
+            "After everything I've asked of you, this is what you chose.",
+            "Perhaps I expected too much.",
+            "Or perhaps I simply gave you too many chances.",
+            "BATHALA: Your judgment has been decided."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "message",
+      "character": "Bathala",
+      "variants": [
+        {
+          "node_id": "BATHALA_07_OPENING",
+          "conditions": {
+            "excludes": [
+              "GAME_OVER_INTERRUPTED"
+            ]
+          },
+          "dialogues": [
+            "Your final day of service has ended.",
+            "No more wishes will be brought before you today. Your work will now be judged.",
+            "You were assigned to hear the prayers of mortals and answer their wishes. But every decree carried consequences, and you were responsible for maintaining the balance.",
+            "Let us see what your service has brought."
+          ]
+        },
+        {
+          "node_id": "ENDING_QUOTA_MISSED",
+          "ending": "QUOTA MISSED",
+          "game_over": true,
+          "conditions": {
+            "excludes": [
+              "GAME_OVER_INTERRUPTED",
+              "BLESSINGS_QUOTA_MET"
+            ]
+          },
+          "dialogues": [
+            "You have failed to meet the required Blessings Quota.",
+            "Your assignment was clear. You were given the responsibility of answering mortal wishes, and you failed to fulfill your divine duty.",
+            "You know what happens to a Malayari who fails.",
+            "Your sentence is execution."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "message",
+      "character": "Mang Kanor",
+      "variants": [
+        {
+          "node_id": "ENDING_PRIMARY_1_SUNDAY_TOGETHER",
+          "ending": "A SUNDAY TOGETHER",
+          "priority": 1,
+          "conditions": {
+            "requires_all": [
+              "BLESSINGS_QUOTA_MET",
+              "KANOR_D1_POS",
+              "KANOR_D3_POS",
+              "KANOR_D4_POS",
+              "KANOR_D5_POS",
+              "KANOR_D6_POS"
+            ],
+            "excludes": [
+              "GAME_OVER_INTERRUPTED",
+              "KANOR_LEFT_PERMANENT"
+            ]
+          },
+          "dialogues": [
+            "I finally get to spend Sundays with my family.",
+            "For once, I won't have to choose between another shift and being there for JunJun.",
+            "I used to think working harder was the only way to give my family a better life.",
+            "But maybe being there for them is just as important.",
+            "JUNJUN: Papa will be home on Sundays!",
+            "KANOR: Every Sunday, anak. I'll make sure of it."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "message",
+      "character": "Maria",
+      "variants": [
+        {
+          "node_id": "ENDING_PRIMARY_2_PROOF",
+          "ending": "PROOF",
+          "priority": 2,
+          "conditions": {
+            "requires_all": [
+              "BLESSINGS_QUOTA_MET",
+              "AYA_AVAILABLE",
+              "MARIA_D6_TUTORING_POS"
+            ],
+            "excludes": [
+              "GAME_OVER_INTERRUPTED",
+              "MARIA_INACTIVE",
+              "PRIMARY_ENDING_AWARDED"
+            ]
+          },
+          "dialogues": [
+            "The tutoring corner is finally possible.",
+            "I want it to be a place where children can learn without worrying about how much their families can afford.",
+            "AYA: Miss Maria, can I help teach the younger children?",
+            "MARIA: Of course. I was hoping you'd ask.",
+            "AYA: Then I'll study hard so I can help!",
+            "MARIA: I think this is a good beginning."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "message",
+      "character": "Juan",
+      "variants": [
+        {
+          "node_id": "ENDING_PRIMARY_3_CHANCE_TOGETHER",
+          "ending": "A CHANCE TOGETHER",
+          "priority": 3,
+          "conditions": {
+            "requires_all": [
+              "BLESSINGS_QUOTA_MET",
+              "JUAN_D3_REC_POS",
+              "JUAN_D5_REC_POS",
+              "MARIA_GAVE_ANOTHER_CHANCE_D6",
+              "JUAN_MARIA_ROUTE_SELECTED"
+            ],
+            "excludes": [
+              "GAME_OVER_INTERRUPTED",
+              "PRIMARY_ENDING_AWARDED"
+            ]
+          },
+          "dialogues": [
+            "I know we still have a lot to understand about each other.",
+            "But I'm glad we decided to try again.",
+            "I don't want to rush anything. I just want to keep showing up and doing things right.",
+            "MARIA: Then let's take things slowly.",
+            "MARIA: I want us to understand each other better before making promises.",
+            "JUAN: That's more than enough for me."
+          ]
+        },
+        {
+          "node_id": "ENDING_PRIMARY_4_SOMEONE_WHO_STAYED",
+          "ending": "SOMEONE WHO STAYED",
+          "priority": 4,
+          "conditions": {
+            "requires_all": [
+              "BLESSINGS_QUOTA_MET",
+              "BEATRICE_ROUTE_OPEN",
+              "JUAN_CHOSE_BEATRICE",
+              "BEATRICE_AGREED"
+            ],
+            "excludes": [
+              "GAME_OVER_INTERRUPTED",
+              "MARIA_RECOVERY_COMPLETED",
+              "PRIMARY_ENDING_AWARDED"
+            ]
+          },
+          "dialogues": [
+            "I've spent so much time worrying about whether someone would choose me.",
+            "I didn't realize how much I had overlooked the people who were already there.",
+            "Beatrice, I want to give us a chance. Not because I owe you anything, but because I genuinely want to know you better.",
+            "BEATRICE: I don't need you to have everything figured out.",
+            "BEATRICE: I just want you to be honest with me.",
+            "JUAN: I can do that."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "message",
+      "character": "Bathala",
+      "variants": [
+        {
+          "node_id": "ENDING_PRIMARY_5_ANOTHER_SHIFT",
+          "ending": "ANOTHER SHIFT",
+          "priority": 5,
+          "conditions": {
+            "requires_all": [
+              "BLESSINGS_QUOTA_MET"
+            ],
+            "excludes": [
+              "GAME_OVER_INTERRUPTED",
+              "PRIMARY_ENDING_AWARDED"
+            ]
+          },
+          "dialogues": [
+            "Your service has been completed.",
+            "You have fulfilled the required quota, but your work has not brought about a greater resolution.",
+            "Nevertheless, your position remains.",
+            "Another shift awaits you."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "message",
+      "character": "Aling Teresa",
+      "variants": [
+        {
+          "node_id": "EPILOGUE_TERESA",
+          "epilogue": "TERESA'S EPILOGUE",
+          "conditions": {
+            "requires_all": [
+              "BLESSINGS_QUOTA_MET",
+              "TERESA_W1_POS",
+              "TERESA_W2_POS",
+              "TERESA_W3_POS"
+            ],
+            "excludes": [
+              "GAME_OVER_INTERRUPTED"
+            ]
+          },
+          "dialogues": [
+            "I made sure your service wouldn't end here.",
+            "Don't mistake that for kindness. I simply decided you deserved another chance.",
+            "BATHALA: Your continued service has been authorized.",
+            "BATHALA: Do not waste the opportunity.",
+            "TERESA: Make your next shift count."
+          ]
+        }
+      ]
+    }
+  ],
+  "implementation_notes": {
+    "no_new_gameplay": "Day 7 contains no new wishes, decrees, NPCs, or player choices.",
+    "failure_interrupts": "Immediate Game Overs (Forgotten God, Reality Shatters, Aling Teresa's Verdict) interrupt gameplay during Days 1–6 before reaching Day 7.",
+    "quota_check_order": "Blessings Quota is evaluated before character endings. Missing the quota results in Quota Missed regardless of character-ending eligibility, and prevents receiving any character ending or Teresa's epilogue.",
+    "primary_ending_priority": [
+      "1. A Sunday Together (Mang Kanor — all five wishes Positive and never permanently left; note: Day 2 Kanor is a non-decree reaction to Day 1 Positive, plus Days 1, 3, 4, 5, 6)",
+      "2. Proof (Maria — active, Aya available, Maria's Day 6 tutoring wish Positive)",
+      "3. A Chance Together (Juan & Maria — strained-route recovery completed, Day 3 and Day 5 recovery wishes Positive, Maria agrees on Day 6, route selected)",
+      "4. Someone Who Stayed (Juan & Beatrice — Maria recovery not completed, Beatrice route open via Gratitude or Friction, Juan chooses Beatrice, Beatrice agrees)",
+      "5. Another Shift (Fallback when Blessings Quota is passed and no character ending triggers)"
+    ],
+    "teresa_rules": {
+      "unlock_condition": "At least 5 Positive Exaggerations recorded before the beginning of Day 3 (Positive Exaggerations during Day 3 count toward Day 4's check, etc.).",
+      "all_positive": "Prevents Mortal Faith 0% / Reality Strain 100% failure interrupts and appends Teresa's Epilogue after any quota-passing primary ending.",
+      "all_negative": "Causes immediate Game Over (Aling Teresa's Verdict).",
+      "mixed_outcomes": "No special ending or intervention."
+    },
+    "backend_arbitration_required": [
+      "Determine failure priority if Aling Teresa's Verdict (all-Negative) and a meter-based Game Over (Faith 0% or Strain 100%) are triggered by the same decree.",
+      "Determine resolution priority if Mortal Faith 0% and Reality Strain 100% occur simultaneously."
+    ]
+  }
+}

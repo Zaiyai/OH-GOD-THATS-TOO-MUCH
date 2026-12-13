@@ -27,7 +27,7 @@ var current_text : String
 var is_last_text : bool
 
 func _ready() -> void:
-	for i in range(6):
+	for i in range(7):
 		days.append(_load_dialogue_day(i))
 	current_day = days[0]
 	current_entry = current_day["entries"][0]
@@ -46,8 +46,14 @@ func check_if_last_text() -> void:
 	if (text_counter + 1) > current_variant["dialogues"].size() - 1:
 		is_last_text = true
 
+func apply_variant_tag(variant: Dictionary) -> void:
+	if variant.has("adds_tag"):
+		var tag = variant["adds_tag"]
+		if not tags.has(tag):
+			tags.append(tag)
+
 func advance_day() -> void:
-	if day_counter >= 5:
+	if day_counter >= 6:
 		push_warning("Maximum day reached")
 		return
 	day_counter += 1
@@ -94,24 +100,61 @@ func update_entry() -> void:
 	# Loop through all variants until one has a met condition
 	var has_variant = false
 	for variant in current_entry["variants"]:
+		var passes = false
 		if has_variant:
 			break
 		
 		if has_conditions(variant):
-			for requirement in variant["conditions"]["requires_any"]:
-				if requirement in tags:
-					print(str(requirement) + " is in tag")
-					current_variant = variant
-					has_variant = true # The chosen variant is already picked
-					break
+			var conditions = variant["conditions"]
+			var excluded = false
+			
+			if conditions.has("excludes"): # if has exlude tag, move on to next variant
+				for requirement in conditions["excludes"]:
+					if requirement in tags:
+						excluded = true
+						break
+						
+			if excluded:
+				continue # move on to next variant	
+			
+			# if only has excluded condition
+			if not conditions.has("requires_any") and not conditions.has("requires_all"):
+				passes = true
+			
+			if conditions.has("requires_any"): 
+				for requirement in conditions["requires_any"]:
+					if requirement in tags:
+						passes = true
+						break
+						
+			if conditions.has("requires_all"):
+				passes = false
+				if conditions["requires_all"].all(func(item): return tags.has(item)):
+					passes = true
+			
+			if passes:
+				current_variant = variant
+				has_variant = true
+				break
 		
 		else: # If no condition
 			current_variant = variant
+			has_variant = true
+			passes = true
 			break
 	
-	current_dialogue = current_variant["dialogues"]
-	current_text = current_dialogue[0]
-	check_if_last_text()
+	if has_variant:
+		apply_variant_tag(current_variant)
+		current_dialogue = current_variant["dialogues"]
+		current_text = current_dialogue[0]
+		check_if_last_text()
+	else:
+		if entry_counter + 1 < current_day["entries"].size():
+			entry_counter += 1
+			text_counter = 0
+			update_entry()
+		else:
+			advance_day()
 
 func _load_dialogue_day(num: int) -> Dictionary:
 	var path = "res://data/day" + str(num) + ".json"

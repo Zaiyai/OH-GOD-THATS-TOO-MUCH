@@ -2,6 +2,7 @@ extends Control
 
 @export var characterText : Label
 @export var dialogueText : Label
+@export var spaceHelperText : Label
 
 @export var okButton : Button
 
@@ -17,6 +18,12 @@ func _ready() -> void:
 	
 	characterText.text = Dialogue.current_character
 	dialogueText.text = Dialogue.current_text
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.keycode == KEY_SPACE:
+		if event.pressed and not event.echo:
+			if !(Dialogue.current_entry_type == "wish" && Dialogue.is_last_text):
+				Dialogue.advance_text()
 
 func _on_advanced_text() -> void:
 	toggle_input_type()
@@ -36,9 +43,11 @@ func _on_ok_button_pressed() -> void:
 func toggle_input_type() -> void:
 	if Dialogue.current_entry_type == "wish" && Dialogue.is_last_text:
 		textbox.visible = true
-		submitButton.visible = true	
+		submitButton.visible = true
+		spaceHelperText.visible = false
 		okButton.visible = false
 	else:
 		textbox.visible = false
 		submitButton.visible = false
+		spaceHelperText.visible = true
 		okButton.visible = true

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b7tpg5y0itrrh"]
 
-[ext_resource type="Script" uid="uid://bk5ojjo3lg00n" path="res://Scenes/main_menu/main_menu.gd" id="1_uqeha"]
+[ext_resource type="Script" uid="uid://bk5ojjo3lg00n" path="res://scenes/main_menu/main_menu.gd" id="1_uqeha"]
 [ext_resource type="Texture2D" uid="uid://bnahaf47bp1l6" path="res://assets/images/main page .png" id="2_wem23"]
 [ext_resource type="FontFile" uid="uid://dv7x312v55qa8" path="res://assets/fonts/HennyPenny-Regular.ttf" id="3_3ovsr"]
 [ext_resource type="FontFile" uid="uid://bnu5lnfh6dbti" path="res://assets/fonts/ShortStack-Regular.ttf" id="4_5seab"]
@@ -69,6 +69,7 @@ theme_override_constants/separation = 25
 [node name="NewGameBtn" type="Button" parent="ButtonContainer" unique_id=1577895904 groups=["turn_page_button"]]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
+mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
 theme_override_fonts/font = ExtResource("4_5seab")
 theme_override_styles/normal = SubResource("StyleBoxFlat_8rtd0")
@@ -80,6 +81,7 @@ text = "New Game"
 visible = false
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
+mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
 theme_override_fonts/font = ExtResource("4_5seab")
 theme_override_styles/normal = SubResource("StyleBoxFlat_8rtd0")
@@ -90,6 +92,7 @@ text = "Continue"
 [node name="SetttingsBtn" type="Button" parent="ButtonContainer" unique_id=2141673308 groups=["turn_page_button"]]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
+mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
 theme_override_fonts/font = ExtResource("4_5seab")
 theme_override_styles/normal = SubResource("StyleBoxFlat_8rtd0")
@@ -99,6 +102,7 @@ text = "Settings
 "
 
 [node name="SettingsPopup" parent="." unique_id=169865024 instance=ExtResource("5_wem23")]
+visible = false
 
 [node name="BackButtonContainer" type="MarginContainer" parent="." unique_id=1620125463]
 visible = false
@@ -109,6 +113,7 @@ theme_override_constants/margin_top = 40
 
 [node name="BackButton" type="Button" parent="BackButtonContainer" unique_id=1130628517 groups=["turn_page_button"]]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 text = "Back"
 
 [node name="BGMusic" type="AudioStreamPlayer" parent="." unique_id=1214390424]

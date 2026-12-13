@@ -4,18 +4,41 @@
 	{
 	  "type": "wish",
 	  "character": "Juan",
-	  "role": "Hopeless Romantic Student",
 	  "variants": [
 		{
-		  "node_id": "JUAN_02_NEG",
-		  "conditions": { "requires_any": ["JUAN_D1_CREEP"] },
+		  "node_id": "JUAN_02_POS",
+		  "conditions": {
+			"requires_any": [
+              "JUAN_D1_CHARM"
+			]
+		  },
 		  "dialogues": [
-			"Thank you for granting my wish! I don’t think she liked it though. I honestly feel like she hates me now.",
-			"I might still have a chance though.",
-            "I wish she could just give me a hint."
+			"Thank you for granting my wish! She really liked what I gave her.",
+            "I'm just not sure if she likes me that way. I wish she could give me a hint."
 		  ],
-		  "domain_keywords": ["hint", "sign", "clue", "notice", "maria", "love", "chance", "feel", "heart"],
-		  "negative_triggers": ["blind", "glow", "laser", "stalk", "follow", "explode", "scream", "loud", "repel", "curse"],
+		  "domain_keywords": [
+			"hint",
+			"sign",
+			"clue",
+			"notice",
+			"maria",
+			"love",
+			"chance",
+			"feel",
+            "heart"
+		  ],
+		  "negative_triggers": [
+			"blind",
+			"glow",
+			"laser",
+			"stalk",
+			"follow",
+			"explode",
+			"scream",
+			"loud",
+			"repel",
+            "curse"
+		  ],
 		  "outcomes": {
 			"negative": {
 			  "adds_tag": "JUAN_D2_NEG",
@@ -36,14 +59,38 @@
 		},
 		{
 		  "node_id": "JUAN_02_NEU",
-		  "conditions": { "requires_any": ["JUAN_D1_NEU"] },
+		  "conditions": {
+			"requires_any": [
+              "JUAN_D1_NEU"
+			]
+		  },
 		  "dialogues": [
 			"Thank you for granting my wish! I think she liked it.",
-			"But I don’t think she likes me.",
-            "I wish she could just give me a hint."
+            "But I'm still not sure if she likes me. I wish she could give me a hint."
 		  ],
-		  "domain_keywords": ["hint", "sign", "clue", "notice", "maria", "love", "chance", "feel", "heart"],
-		  "negative_triggers": ["blind", "glow", "laser", "stalk", "follow", "explode", "scream", "loud", "repel", "curse"],
+		  "domain_keywords": [
+			"hint",
+			"sign",
+			"clue",
+			"notice",
+			"maria",
+			"love",
+			"chance",
+			"feel",
+            "heart"
+		  ],
+		  "negative_triggers": [
+			"blind",
+			"glow",
+			"laser",
+			"stalk",
+			"follow",
+			"explode",
+			"scream",
+			"loud",
+			"repel",
+            "curse"
+		  ],
 		  "outcomes": {
 			"negative": {
 			  "adds_tag": "JUAN_D2_NEG",
@@ -63,15 +110,39 @@
 		  }
 		},
 		{
-		  "node_id": "JUAN_02_POS",
-		  "conditions": { "requires_any": ["JUAN_D1_CHARM"] },
+		  "node_id": "JUAN_02_NEG",
+		  "conditions": {
+			"requires_any": [
+              "JUAN_D1_CREEP"
+			]
+		  },
 		  "dialogues": [
-			"Thank you for granting my wish! She loved it.",
-			"I’m not too sure if she loves me though.",
-            "I wish she could just give me a hint."
+			"Thank you for granting my wish! I don't think she liked it, though.",
+            "Honestly, I feel like she hates me now. But maybe I still have a chance. I wish she could give me a hint."
 		  ],
-		  "domain_keywords": ["hint", "sign", "clue", "notice", "maria", "love", "chance", "feel", "heart"],
-		  "negative_triggers": ["blind", "glow", "laser", "stalk", "follow", "explode", "scream", "loud", "repel", "curse"],
+		  "domain_keywords": [
+			"hint",
+			"sign",
+			"clue",
+			"notice",
+			"maria",
+			"love",
+			"chance",
+			"feel",
+            "heart"
+		  ],
+		  "negative_triggers": [
+			"blind",
+			"glow",
+			"laser",
+			"stalk",
+			"follow",
+			"explode",
+			"scream",
+			"loud",
+			"repel",
+            "curse"
+		  ],
 		  "outcomes": {
 			"negative": {
 			  "adds_tag": "JUAN_D2_NEG",
@@ -93,19 +164,297 @@
 	  ]
 	},
 	{
-	  "type": "wish",
-	  "character": "Maria",
-	  "role": "Diligent Student & Aya's Tutor",
+	  "type": "message",
+	  "character": "Mang Kanor",
 	  "variants": [
 		{
-		  "node_id": "MARIA_01_CREEP",
-		  "conditions": { "requires_any": ["JUAN_D1_CREEP"] },
+		  "node_id": "KANOR_02_POS",
+		  "conditions": {
+			"requires_any": [
+              "KANOR_D1_POS"
+			]
+		  },
 		  "dialogues": [
-			"I don't know if you're real or not, Malayari, but I wish that this boy from the library would realize that I'm actually not into him.",
-            "It distracts me from my studies."
+			"Thank you for helping my family. They finally got to spend some peaceful time together.",
+            "I wish we could have more days like that."
+		  ]
+		},
+		{
+		  "node_id": "KANOR_02_NEG",
+		  "conditions": {
+			"requires_any": [
+              "KANOR_D1_NEG"
+			]
+		  },
+		  "adds_tag": "KANOR_LEFT_PERMANENT",
+		  "dialogues": [
+			"I don't know what happened, but things haven't been right at home.",
+			"I thought asking for help would make things better. I was wrong.",
+            "I won't be coming back."
+		  ]
+		}
+	  ]
+	},
+	{
+	  "type": "wish",
+	  "character": "Anonymous NPC 1",
+	  "variants": [
+		{
+		  "node_id": "ANON1_02_WORK",
+		  "conditions": {},
+		  "dialogues": [
+            "Please help me find steady work. I want to earn enough to provide for my family without worrying about where our next meal will come from."
 		  ],
-		  "domain_keywords": ["boy", "library", "study", "focus", "away", "leave", "alone", "repel", "shield", "ice"],
-		  "negative_triggers": ["launch", "magnet", "blast", "yeet", "throw", "fly", "banish", "hurt", "wall"],
+		  "domain_keywords": [
+			"work",
+			"job",
+			"steady",
+			"earn",
+			"livelihood",
+			"hire",
+			"wage",
+			"skill",
+			"opportunity",
+            "provide"
+		  ],
+		  "negative_triggers": [
+			"injury",
+			"collapse",
+			"slave",
+			"trap",
+			"steal",
+			"fire",
+			"overwork",
+			"exhaust",
+			"scam",
+            "curse"
+		  ],
+		  "outcomes": {
+			"negative": {
+			  "adds_tag": "ANON1_D2_NEG",
+			  "faith_delta": -10,
+			  "strain_delta": 20
+			},
+			"neutral": {
+			  "adds_tag": "ANON1_D2_NEU",
+			  "faith_delta": 2,
+			  "strain_delta": 5
+			},
+			"positive": {
+			  "adds_tag": "ANON1_D2_POS",
+			  "faith_delta": 12,
+			  "strain_delta": 12
+			}
+		  }
+		}
+	  ]
+	},
+	{
+	  "type": "wish",
+	  "character": "Beatrice",
+	  "variants": [
+		{
+		  "node_id": "BEATRICE_02_CHEER",
+		  "conditions": {
+			"requires_any": [
+              "JUAN_D1_CREEP"
+			]
+		  },
+		  "dialogues": [
+			"Juan seems troubled lately. I don't like seeing him lose hope.",
+            "I wish I could find a way to cheer him up."
+		  ],
+		  "domain_keywords": [
+			"cheer",
+			"smile",
+			"comfort",
+			"laugh",
+			"friend",
+			"lift",
+			"hope",
+			"encourage",
+			"snack",
+            "company"
+		  ],
+		  "negative_triggers": [
+			"clown",
+			"mock",
+			"force",
+			"tickle",
+			"cry",
+			"manic",
+			"embarrass",
+			"drug",
+			"curse",
+            "hurt"
+		  ],
+		  "outcomes": {
+			"negative": {
+			  "adds_tag": "BEATRICE_D2_NEG",
+			  "faith_delta": -10,
+			  "strain_delta": 20
+			},
+			"neutral": {
+			  "adds_tag": "BEATRICE_D2_NEU",
+			  "faith_delta": 2,
+			  "strain_delta": 5
+			},
+			"positive": {
+			  "adds_tag": "BEATRICE_D2_POS",
+			  "faith_delta": 12,
+			  "strain_delta": 12
+			}
+		  }
+		}
+	  ]
+	},
+	{
+	  "type": "wish",
+	  "character": "Anonymous NPC 2",
+	  "variants": [
+		{
+		  "node_id": "ANON2_02_RECOVER",
+		  "conditions": {},
+		  "dialogues": [
+            "Please let our small business recover. We've been struggling to make ends meet, and I'm worried we might not be able to keep it going."
+		  ],
+		  "domain_keywords": [
+			"business",
+			"recover",
+			"customers",
+			"sales",
+			"support",
+			"shop",
+			"market",
+			"income",
+			"sustain",
+            "help"
+		  ],
+		  "negative_triggers": [
+			"bankrupt",
+			"fire",
+			"flood",
+			"rob",
+			"riot",
+			"hoard",
+			"curse",
+			"collapse",
+			"debt",
+            "fraud"
+		  ],
+		  "outcomes": {
+			"negative": {
+			  "adds_tag": "ANON2_D2_NEG",
+			  "faith_delta": -10,
+			  "strain_delta": 20
+			},
+			"neutral": {
+			  "adds_tag": "ANON2_D2_NEU",
+			  "faith_delta": 2,
+			  "strain_delta": 5
+			},
+			"positive": {
+			  "adds_tag": "ANON2_D2_POS",
+			  "faith_delta": 12,
+			  "strain_delta": 12
+			}
+		  }
+		}
+	  ]
+	},
+	{
+	  "type": "wish",
+	  "character": "Maria",
+	  "variants": [
+		{
+		  "node_id": "MARIA_02_AYA",
+		  "conditions": {
+			"requires_any": [
+			  "JUAN_D1_CHARM",
+              "JUAN_D1_NEU"
+			]
+		  },
+		  "dialogues": [
+			"Aya has been working hard with her lessons lately.",
+            "She deserves good things in life. I wish something wonderful would happen to her."
+		  ],
+		  "domain_keywords": [
+			"aya",
+			"bless",
+			"wonderful",
+			"gift",
+			"books",
+			"reward",
+			"joy",
+			"smile",
+			"study",
+            "kindness"
+		  ],
+		  "negative_triggers": [
+			"overwhelm",
+			"monster",
+			"giant",
+			"explode",
+			"scare",
+			"accident",
+			"drop",
+			"curse",
+			"float",
+            "burn"
+		  ],
+		  "outcomes": {
+			"negative": {
+			  "adds_tag": "MARIA_D2_NEG",
+			  "faith_delta": -12,
+			  "strain_delta": 22
+			},
+			"neutral": {
+			  "adds_tag": "MARIA_D2_NEU",
+			  "faith_delta": 2,
+			  "strain_delta": 6
+			},
+			"positive": {
+			  "adds_tag": "MARIA_D2_POS",
+			  "faith_delta": 14,
+			  "strain_delta": 14
+			}
+		  }
+		},
+		{
+		  "node_id": "MARIA_02_CREEP",
+		  "conditions": {
+			"requires_any": [
+              "JUAN_D1_CREEP"
+			]
+		  },
+		  "dialogues": [
+			"I hate this boy from the library.",
+            "I wish he'd leave me alone."
+		  ],
+		  "domain_keywords": [
+			"boy",
+			"library",
+			"study",
+			"focus",
+			"away",
+			"leave",
+			"alone",
+			"repel",
+			"shield",
+            "space"
+		  ],
+		  "negative_triggers": [
+			"launch",
+			"magnet",
+			"blast",
+			"yeet",
+			"throw",
+			"fly",
+			"banish",
+			"hurt",
+			"wall",
+            "kill"
+		  ],
 		  "outcomes": {
 			"negative": {
 			  "adds_tag": "MARIA_GUILTY",
@@ -123,32 +472,83 @@
 			  "strain_delta": 15
 			}
 		  }
-		},
+		}
+	  ]
+	},
+	{
+	  "type": "wish",
+	  "character": "JunJun",
+	  "variants": [
 		{
-		  "node_id": "MARIA_01_EXAMS",
-		  "conditions": {},
+		  "node_id": "JUNJUN_02_REST",
+		  "conditions": {
+			"requires_any": [
+			  "KANOR_D1_POS",
+              "KANOR_D1_NEU"
+			],
+			"excludes": [
+              "KANOR_LEFT_PERMANENT"
+			]
+		  },
 		  "dialogues": [
-            "I don't know if you're real or not, Malayari, but I wish that I'm able to just absorb the knowledge from my books for this upcoming exam."
+			"Please let Papa have some time to rest. He's always working and says he's fine, but I miss spending time with him.",
+            "I wish we could have one peaceful day together."
 		  ],
-		  "domain_keywords": ["book", "absorb", "knowledge", "exam", "brain", "smart", "genius", "read", "study", "memory"],
-		  "negative_triggers": ["eat", "literal", "ink", "skin", "melt", "paper", "explode", "head", "dictionary"],
+		  "domain_keywords": [
+			"papa",
+			"rest",
+			"day off",
+			"together",
+			"play",
+			"peace",
+			"family",
+			"home",
+			"relax",
+            "time"
+		  ],
+		  "negative_triggers": [
+			"fired",
+			"sick",
+			"hospital",
+			"injury",
+			"sleep forever",
+			"freeze",
+			"trap",
+			"broke",
+			"curse",
+            "storm"
+		  ],
 		  "outcomes": {
 			"negative": {
-			  "adds_tag": "MARIA_FOOTNOTE",
-			  "faith_delta": -8,
-			  "strain_delta": 25
+			  "adds_tag": "JUNJUN_D2_NEG",
+			  "faith_delta": -12,
+			  "strain_delta": 22
 			},
 			"neutral": {
-			  "adds_tag": "MARIA_GENIUS",
-			  "faith_delta": 4,
+			  "adds_tag": "JUNJUN_D2_NEU",
+			  "faith_delta": 2,
 			  "strain_delta": 5
 			},
 			"positive": {
-			  "adds_tag": "MARIA_GENIUS",
-			  "faith_delta": 16,
-			  "strain_delta": 14
+			  "adds_tag": "JUNJUN_D2_POS",
+			  "faith_delta": 14,
+			  "strain_delta": 12
 			}
 		  }
+		}
+	  ]
+	},
+	{
+	  "type": "message",
+	  "character": "Bathala",
+	  "variants": [
+		{
+		  "node_id": "BATHALA_02_OUTRO",
+		  "conditions": {},
+		  "dialogues": [
+			"Do not become careless. The consequences of your decisions may take time to reveal themselves.",
+            "Continue your duties."
+		  ]
 		}
 	  ]
 	}
