@@ -12,3 +12,7 @@ func _on_advanced_day() -> void:
 	
 	if Dialogue.day_counter == 7:
 		subtitle.text = "Judgement Day"
+
+func show_ending(ending_title: String, ending_subtitle: String) -> void:
+	title.text = ending_title
+	subtitle.text = ending_subtitle

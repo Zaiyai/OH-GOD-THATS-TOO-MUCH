@@ -16,6 +16,7 @@ const BLESSINGS_FADE_DURATION := 0.5
 @export var strainText : Label
 
 var on_title_screen = false
+var on_ending_title_screen = false
 var portrait_cache : Dictionary = {}
 var blessings_base_modulate := Color.WHITE
 var faith_base_modulate := Color.WHITE
@@ -33,6 +34,7 @@ func _ready() -> void:
 	Dialogue.blessings_changed.connect(_on_blessings_changed)
 	Dialogue.meters_changed.connect(_on_meters_changed)
 	Dialogue.game_over_triggered.connect(_on_game_over_triggered)
+	Dialogue.ending_completed.connect(_on_ending_completed)
 	
 	if pointsText != null:
 		blessings_base_modulate = pointsText.modulate
@@ -50,6 +52,7 @@ func _ready() -> void:
 func _on_advanced_day() -> void:
 	dayText.text = "Day " + str(Dialogue.day_counter)
 	on_title_screen = true
+	on_ending_title_screen = false
 	dialogue_screen.visible = false
 	title_screen.visible = true
 	update_character()
@@ -59,9 +62,18 @@ func _on_advanced_entry() -> void:
 
 func _on_game_over_triggered(_ending_tag: String) -> void:
 	on_title_screen = false
+	on_ending_title_screen = false
 	title_screen.visible = false
 	dialogue_screen.visible = true
 	dayText.text = "Day " + str(Dialogue.day_counter)
+	update_character()
+
+func _on_ending_completed(ending_title: String, ending_subtitle: String) -> void:
+	on_title_screen = true
+	on_ending_title_screen = true
+	dialogue_screen.visible = false
+	title_screen.visible = true
+	title_screen.show_ending(ending_title, ending_subtitle)
 	update_character()
 
 func _on_blessings_changed(current: int, quota: int) -> void:
@@ -148,6 +160,10 @@ func _on_title_screen_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			if on_title_screen:
+				if on_ending_title_screen:
+					get_tree().change_scene_to_file("res://scenes/main_menu/main_menu.tscn")
+					return
+
 				on_title_screen = false
 				dialogue_screen.visible = true
 				title_screen.visible = false

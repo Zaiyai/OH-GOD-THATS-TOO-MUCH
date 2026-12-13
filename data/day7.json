@@ -8,7 +8,8 @@
 	  "variants": [
 		{
 		  "node_id": "ENDING_FAIL_FORGOTTEN_GOD",
-		  "ending": "FORGOTTEN GOD",
+			"ending": "Forgotten God",
+			"ending_subtitle": "Mortal faith reached zero; the people have forgotten you.",
 		  "game_over": true,
 		  "interrupt": true,
 		  "conditions": {
@@ -30,7 +31,8 @@
 		},
 		{
 		  "node_id": "ENDING_FAIL_REALITY_SHATTERS",
-		  "ending": "REALITY SHATTERS",
+			"ending": "Reality Shatters",
+			"ending_subtitle": "Reality strain reached its limit and the balance collapsed.",
 		  "game_over": true,
 		  "interrupt": true,
 		  "conditions": {
@@ -58,7 +60,8 @@
 	  "variants": [
 		{
 		  "node_id": "ENDING_FAIL_TERESA_VERDICT",
-		  "ending": "ALING TERESA'S VERDICT",
+			"ending": "Aling Teresa's Verdict",
+			"ending_subtitle": "All three of Teresa's wishes received negative outcomes.",
 		  "game_over": true,
 		  "interrupt": true,
 		  "conditions": {
@@ -102,7 +105,8 @@
 		},
 		{
 		  "node_id": "ENDING_QUOTA_MISSED",
-		  "ending": "QUOTA MISSED",
+			"ending": "Quota Missed",
+			"ending_subtitle": "The Blessings quota was not fulfilled by Day 7.",
 		  "game_over": true,
 		  "conditions": {
 			"excludes": [
@@ -127,7 +131,8 @@
 	  "variants": [
 		{
 		  "node_id": "ENDING_PRIMARY_1_SUNDAY_TOGETHER",
-		  "ending": "A SUNDAY TOGETHER",
+			"ending": "A Sunday Together",
+			"ending_subtitle": "Mang Kanor can finally spend Sundays with his family.",
 		  "priority": 1,
 		  "conditions": {
 			"requires_all": [
@@ -162,7 +167,8 @@
 	  "variants": [
 		{
 		  "node_id": "ENDING_PRIMARY_2_PROOF",
-		  "ending": "PROOF",
+			"ending": "Proof",
+			"ending_subtitle": "Maria can finally open a tutoring corner for children.",
 		  "priority": 2,
 		  "conditions": {
 			"requires_all": [
@@ -195,7 +201,8 @@
 	  "variants": [
 		{
 		  "node_id": "ENDING_PRIMARY_3_CHANCE_TOGETHER",
-		  "ending": "A CHANCE TOGETHER",
+			"ending": "A Chance Together",
+			"ending_subtitle": "Juan and Maria decide to try again, one step at a time.",
 		  "priority": 3,
 		  "conditions": {
 			"requires_all": [
@@ -223,7 +230,8 @@
 		},
 		{
 		  "node_id": "ENDING_PRIMARY_4_SOMEONE_WHO_STAYED",
-		  "ending": "SOMEONE WHO STAYED",
+			"ending": "Someone Who Stayed",
+			"ending_subtitle": "Juan chooses to give Beatrice a genuine chance.",
 		  "priority": 4,
 		  "conditions": {
 			"requires_all": [
@@ -257,7 +265,8 @@
 	  "variants": [
 		{
 		  "node_id": "ENDING_PRIMARY_5_ANOTHER_SHIFT",
-		  "ending": "ANOTHER SHIFT",
+			"ending": "Another Shift",
+			"ending_subtitle": "The quota was met, but no greater resolution was reached.",
 		  "priority": 5,
 		  "conditions": {
 			"requires_all": [

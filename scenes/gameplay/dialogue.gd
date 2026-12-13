@@ -34,6 +34,7 @@ signal blessings_awarded(points: int)
 signal meters_changed(faith: int, strain: int)
 signal blessings_changed(current: int, quota: int)
 signal game_over_triggered(ending_tag: String)
+signal ending_completed(ending_title: String, ending_subtitle: String)
 
 var tags: Array[String] = []
 var word_fatigue: Dictionary = {}
@@ -66,6 +67,7 @@ var current_text : String
 var is_last_text : bool
 
 var endings_by_node_id : Dictionary = {}
+var active_ending: Dictionary = {}
 
 func _ready() -> void:
 	for i in range(MAX_DAY + 1):
@@ -83,6 +85,7 @@ func reset_run() -> void:
 	is_game_over = false
 	tags.clear()
 	word_fatigue.clear()
+	active_ending.clear()
 
 	day_counter = 0
 	entry_counter = 0
@@ -132,6 +135,8 @@ func apply_variant_tag(variant: Dictionary) -> void:
 	_append_tag(str(variant.get("adds_tag", "")))
 	if variant.has("priority"):
 		_append_tag("PRIMARY_ENDING_AWARDED")
+	if variant.has("ending"):
+		active_ending = variant
 
 func _append_tag(tag: String) -> void:
 	if not tag.is_empty() and not tags.has(tag):
@@ -231,6 +236,10 @@ func _score_key(score: int) -> String:
 			return "neutral"
 
 func _check_fail_states() -> bool:
+	if tags.has("TERESA_W1_NEG") and tags.has("TERESA_W2_NEG") and tags.has("TERESA_W3_NEG"):
+		_trigger_game_over("TERESA_ALL_NEGATIVE")
+		return true
+
 	# Teresa's all-positive run prevents meter-based failure interrupts.
 	if tags.has("TERESA_ALL_POSITIVE"):
 		return false
@@ -257,6 +266,8 @@ func _trigger_game_over(fail_tag: String) -> void:
 	var ending_id := "ENDING_FAIL_FORGOTTEN_GOD"
 	if fail_tag == "STRAIN_MAX":
 		ending_id = "ENDING_FAIL_REALITY_SHATTERS"
+	elif fail_tag == "TERESA_ALL_NEGATIVE":
+		ending_id = "ENDING_FAIL_TERESA_VERDICT"
 
 	_start_ending(ending_id)
 	game_over_triggered.emit(ending_id)
@@ -298,6 +309,15 @@ func _start_ending(node_id: String) -> void:
 
 	update_entry()
 	advanced_entry.emit()
+
+func _complete_ending() -> void:
+	if active_ending.is_empty():
+		return
+	ending_completed.emit(
+		str(active_ending.get("ending", "")),
+		str(active_ending.get("ending_subtitle", ""))
+	)
+	active_ending.clear()
 
 func _normalize_text(value: String) -> String:
 	var regex := RegEx.new()
@@ -399,10 +419,12 @@ func _record_word_usage(words: Array) -> void:
 
 func advance_day() -> void:
 	if is_game_over:
+		if day_counter == MAX_DAY:
+			_complete_ending()
 		return
 
 	if day_counter >= MAX_DAY:
-		push_warning("Maximum day reached")
+		_complete_ending()
 		return
 
 	# The Blessings Quota is only judged at the end of the final working shift
@@ -429,6 +451,9 @@ func _shift_quota_met() -> bool:
 	return shift_blessings >= blessings_quota
 
 func advance_entry() -> void:
+	if day_counter == MAX_DAY and entry_counter >= current_day["entries"].size() - 1:
+		_complete_ending()
+		return
 	if (entry_counter + 1) > current_day["entries"].size() - 1:
 		advance_day()
 		return
