@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cagxy5b02w75x"
+path="res://.godot/imported/day4_s1l2.ogg-4e7f9eeb87ac2bf42c6395d256e346f4.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/voices/Mang Kanor/day4_s1l2.ogg"
+dest_files=["res://.godot/imported/day4_s1l2.ogg-4e7f9eeb87ac2bf42c6395d256e346f4.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

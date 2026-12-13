@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bqimqct4nnfqm"
+path="res://.godot/imported/day3_l2.ogg-3c159f77111235289bde25f5e595da0f.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/voices/Aling Teresa/day3_l2.ogg"
+dest_files=["res://.godot/imported/day3_l2.ogg-3c159f77111235289bde25f5e595da0f.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
