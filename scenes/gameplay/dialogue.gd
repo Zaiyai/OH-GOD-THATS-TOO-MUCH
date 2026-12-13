@@ -47,7 +47,7 @@ func check_if_last_text() -> void:
 		is_last_text = true
 
 func advance_day() -> void:
-	if day_counter >= 5:
+	if day_counter >= 6:
 		push_warning("Maximum day reached")
 		return
 	day_counter += 1
