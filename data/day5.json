@@ -1,5 +1,6 @@
 {
   "day": 5,
+  "blessings_quota": 64,
   "entries": [
     {
       "type": "wish",

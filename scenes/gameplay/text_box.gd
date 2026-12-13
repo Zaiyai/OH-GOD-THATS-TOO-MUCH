@@ -25,6 +25,9 @@ func _load_chime_sounds():
 		return
 	
 	for file in directory.get_files():
+		if file.get_extension().to_lower() not in ["ogg", "wav", "mp3"]:
+			continue
+		
 		var sound = load("res://assets/sfx/chime/" + file) as AudioStream
 		if sound:
 			chime_sounds.append(sound)
@@ -46,8 +49,10 @@ func handle_decree() -> void:
 	chime_player.stream = chime_sounds.pick_random()
 	chime_player.play()
 	
-	Dialogue.handle_decree(text)
+	var can_advance: bool = Dialogue.handle_decree(text)
 	points_popup_fade_out()
 	
-	Dialogue.advance_entry()
+	if can_advance:
+		Dialogue.advance_entry()
+	
 	clear()

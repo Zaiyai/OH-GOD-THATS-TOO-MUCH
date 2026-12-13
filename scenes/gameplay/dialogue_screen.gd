@@ -16,6 +16,7 @@ func _ready() -> void:
 	Dialogue.advanced_day.connect(_on_advanced_day)
 	Dialogue.advanced_entry.connect(_on_advanced_entry)
 	Dialogue.advanced_text.connect(_on_advanced_text)
+	Dialogue.game_over_triggered.connect(_on_game_over_triggered)
 	
 	characterText.text = Dialogue.current_character
 	dialogueText.text = Dialogue.current_text
@@ -37,6 +38,14 @@ func _on_advanced_entry() -> void:
 
 func _on_advanced_day() -> void:
 	_on_advanced_entry()
+
+func _on_game_over_triggered(_ending_tag: String) -> void:
+	characterText.text = Dialogue.current_character
+	dialogueText.text = Dialogue.current_text
+	textbox.visible = false
+	submitButton.visible = false
+	spaceHelperText.visible = true
+	bottomContainer.visible = false
 
 func toggle_input_type() -> void:
 	if Dialogue.current_entry_type == "wish" && Dialogue.is_last_text:

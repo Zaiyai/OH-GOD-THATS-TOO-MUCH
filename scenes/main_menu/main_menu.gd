@@ -9,6 +9,7 @@ func _on_back_button_pressed() -> void:
 	buttons_container.visible = true
 
 func _on_start_btn_pressed() -> void:
+	Dialogue.reset_run()
 	get_tree().change_scene_to_file("res://scenes/gameplay/gameplay.tscn")
 
 func _on_new_game_btn_pressed() -> void:

@@ -22,14 +22,28 @@ const EXAGGERATION_TIERS := {
 # to a usable integer range (roughly 0-44).
 const BLESSINGS_POINT_SCALE := 100.0
 
+const STARTING_FAITH := 55
+const STARTING_STRAIN := 20
+const MAX_METER := 100
+const MAX_DAY := 7
+
 signal advanced_day()
 signal advanced_entry()
 signal advanced_text()
 signal blessings_awarded(points: int)
+signal meters_changed(faith: int, strain: int)
+signal blessings_changed(current: int, quota: int)
+signal game_over_triggered(ending_tag: String)
 
 var tags: Array[String] = []
 var word_fatigue: Dictionary = {}
+var shift_blessings := 0
 var total_blessings := 0
+var blessings_quota := 0
+
+var mortal_faith := STARTING_FAITH
+var reality_strain := STARTING_STRAIN
+var is_game_over := false
 
 var days: Array[Dictionary] = []
 var day_counter := 0
@@ -51,18 +65,53 @@ var current_text : String
 
 var is_last_text : bool
 
+var endings_by_node_id : Dictionary = {}
+
 func _ready() -> void:
-	for i in range(8):
+	for i in range(MAX_DAY + 1):
 		days.append(_load_dialogue_day(i))
+	_index_endings()
+	reset_run()
+
+# Restore every value that should be fresh at the start of a new run.
+func reset_run() -> void:
+	mortal_faith = STARTING_FAITH
+	reality_strain = STARTING_STRAIN
+	shift_blessings = 0
+	total_blessings = 0
+	blessings_quota = 0
+	is_game_over = false
+	tags.clear()
+	word_fatigue.clear()
+
+	day_counter = 0
+	entry_counter = 0
+	text_counter = 0
 	current_day = days[0]
+	blessings_quota = int(current_day.get("blessings_quota", 0))
+
 	current_entry = current_day["entries"][0]
-	current_entry_type = current_entry["type"]
-	current_character = current_entry["character"]
-	
+	current_entry_type = str(current_entry["type"])
+	current_character = str(current_entry["character"])
+
 	current_variant = current_entry["variants"][0]
 	update_character()
 	current_dialogue = current_variant["dialogues"]
-	current_text = current_dialogue[0]
+	current_text = str(current_dialogue[0])
+	check_if_last_text()
+
+# Day 7 variants are indexed so a game over can jump straight to its ending.
+func _index_endings() -> void:
+	endings_by_node_id.clear()
+	if days.size() <= MAX_DAY:
+		return
+
+	var ending_entries: Array = days[MAX_DAY].get("entries", [])
+	for entry in ending_entries:
+		for variant in entry.get("variants", []):
+			var node_id := str(variant.get("node_id", ""))
+			if not node_id.is_empty():
+				endings_by_node_id[node_id] = {"entry": entry, "variant": variant}
 
 func has_conditions(variant: Dictionary) -> bool:
 	return !variant["conditions"].is_empty()
@@ -80,19 +129,29 @@ func check_if_last_text() -> void:
 		is_last_text = true
 
 func apply_variant_tag(variant: Dictionary) -> void:
-	if variant.has("adds_tag"):
-		var tag = variant["adds_tag"]
-		if not tags.has(tag):
-			tags.append(tag)
+	_append_tag(str(variant.get("adds_tag", "")))
+	if variant.has("priority"):
+		_append_tag("PRIMARY_ENDING_AWARDED")
 
-func handle_decree(decree: String) -> int:
+func _append_tag(tag: String) -> void:
+	if not tag.is_empty() and not tags.has(tag):
+		tags.append(tag)
+
+func handle_decree(decree: String) -> bool:
 	var evaluation := evaluate_decree(decree)
-	add_tag(evaluation["score"])
-	_record_word_usage(evaluation["power_words"])
-	
-	total_blessings += int(evaluation["points"])
-	blessings_awarded.emit(int(evaluation["points"]))
-	return int(evaluation["points"])
+	var score: int = int(evaluation["score"])
+	var points: int = int(evaluation["points"])
+	var power_words: Array = evaluation["power_words"]
+
+	apply_outcome(score, evaluation)
+	_record_word_usage(power_words)
+
+	shift_blessings += points
+	total_blessings += points
+	blessings_awarded.emit(points)
+	blessings_changed.emit(shift_blessings, blessings_quota)
+
+	return not _check_fail_states()
 
 func evaluate_decree(decree: String) -> Dictionary:
 	var normalized := _normalize_text(decree)
@@ -128,6 +187,115 @@ func evaluate_decree(decree: String) -> Dictionary:
 		"power_words": exaggeration["words"],
 		"score": score,
 	}
+
+# Apply the authored outcome for the selected score, then let the exaggeration
+# tier push the Reality Strain meter in the direction the design describes.
+func apply_outcome(score: int, evaluation: Dictionary) -> void:
+	if not current_variant.has("outcomes"):
+		return
+
+	var outcomes: Dictionary = current_variant["outcomes"]
+	var outcome_variant: Variant = outcomes.get(_score_key(score))
+	if outcome_variant == null:
+		outcome_variant = outcomes.get("neutral")
+	if not outcome_variant is Dictionary:
+		return
+
+	var outcome: Dictionary = outcome_variant
+	var faith_delta := float(outcome.get("faith_delta", 0))
+	var strain_delta := float(outcome.get("strain_delta", 0))
+	var exaggeration := int(evaluation.get("exaggeration", 1))
+
+	if exaggeration >= 7:
+		strain_delta += float(exaggeration - 6) * 3.0
+	elif exaggeration <= 4:
+		strain_delta -= float(5 - exaggeration) * 2.0
+
+	mortal_faith = clampi(roundi(float(mortal_faith) + faith_delta), 0, MAX_METER)
+	reality_strain = clampi(roundi(float(reality_strain) + strain_delta), 0, MAX_METER)
+
+	current_expression = str(outcome.get("expression", current_expression))
+	_append_tag(str(outcome.get("adds_tag", "")))
+
+	meters_changed.emit(mortal_faith, reality_strain)
+
+func _score_key(score: int) -> String:
+	match score:
+		Score.POSITIVE:
+			return "positive"
+		Score.NEGATIVE:
+			return "negative"
+		_:
+			return "neutral"
+
+func _check_fail_states() -> bool:
+	# Teresa's all-positive run prevents meter-based failure interrupts.
+	if tags.has("TERESA_ALL_POSITIVE"):
+		return false
+
+	# Reality Shatters wins if both meters reach their fail state together.
+	if reality_strain >= MAX_METER:
+		_trigger_game_over("STRAIN_MAX")
+		return true
+
+	if mortal_faith <= 0:
+		_trigger_game_over("FAITH_ZERO")
+		return true
+
+	return false
+
+func _trigger_game_over(fail_tag: String) -> void:
+	if is_game_over:
+		return
+
+	is_game_over = true
+	_append_tag(fail_tag)
+	_append_tag("GAME_OVER_INTERRUPTED")
+
+	var ending_id := "ENDING_FAIL_FORGOTTEN_GOD"
+	if fail_tag == "STRAIN_MAX":
+		ending_id = "ENDING_FAIL_REALITY_SHATTERS"
+
+	_start_ending(ending_id)
+	game_over_triggered.emit(ending_id)
+
+func _trigger_quota_failure() -> void:
+	if is_game_over:
+		return
+
+	is_game_over = true
+	_start_ending("ENDING_QUOTA_MISSED")
+	game_over_triggered.emit("ENDING_QUOTA_MISSED")
+
+# Jump straight into a single forced ending instead of walking through every
+# Day 7 entry. The variant is detached from its conditions so it always plays.
+func _start_ending(node_id: String) -> void:
+	if not endings_by_node_id.has(node_id):
+		push_error("Unknown ending: " + node_id)
+		return
+
+	var ending_data: Dictionary = endings_by_node_id[node_id]
+	var source_entry: Dictionary = ending_data["entry"]
+	var source_variant: Dictionary = ending_data["variant"]
+
+	var forced_variant: Dictionary = source_variant.duplicate(true)
+	forced_variant["conditions"] = {}
+
+	var ending_entry := {
+		"type": "message",
+		"character": str(source_entry.get("character", "Bathala")),
+		"variants": [forced_variant],
+	}
+
+	day_counter = MAX_DAY
+	entry_counter = 0
+	text_counter = 0
+	word_fatigue.clear()
+	blessings_quota = 0
+	current_day = {"day": MAX_DAY, "entries": [ending_entry]}
+
+	update_entry()
+	advanced_entry.emit()
 
 func _normalize_text(value: String) -> String:
 	var regex := RegEx.new()
@@ -228,16 +396,34 @@ func _record_word_usage(words: Array) -> void:
 		word_fatigue[word] = int(word_fatigue.get(word, 0)) + 1
 
 func advance_day() -> void:
-	if day_counter >= 7:
+	if is_game_over:
+		return
+
+	if day_counter >= MAX_DAY:
 		push_warning("Maximum day reached")
 		return
+
+	if not _shift_quota_met():
+		_trigger_quota_failure()
+		return
+
+	# The quota tag is only awarded once every gameplay shift has been cleared.
+	if day_counter == MAX_DAY - 1:
+		_append_tag("BLESSINGS_QUOTA_MET")
+
+	shift_blessings = 0
 	day_counter += 1
 	current_day = days[day_counter]
 	entry_counter = 0
 	text_counter = 0
 	word_fatigue.clear()
+	blessings_quota = int(current_day.get("blessings_quota", 0))
 	update_entry()
+	blessings_changed.emit(shift_blessings, blessings_quota)
 	advanced_day.emit()
+
+func _shift_quota_met() -> bool:
+	return shift_blessings >= blessings_quota
 
 func advance_entry() -> void:
 	if (entry_counter + 1) > current_day["entries"].size() - 1:
@@ -257,20 +443,10 @@ func advance_text() -> void:
 	check_if_last_text()
 	advanced_text.emit()
 
-func add_tag(score: Score) -> void:
-	var outcomes = current_variant["outcomes"]
-	match score:
-		Score.POSITIVE:
-			tags.append(outcomes["positive"]["adds_tag"])
-		Score.NEGATIVE:
-			tags.append(outcomes["negative"]["adds_tag"])
-		Score.NEUTRAL:
-			tags.append(outcomes["neutral"]["adds_tag"])
-
 func update_entry() -> void:
 	current_entry = current_day["entries"][entry_counter]
-	current_entry_type = current_entry["type"]
-	current_character = current_entry["character"]
+	current_entry_type = str(current_entry["type"])
+	current_character = str(current_entry["character"])
 	
 	# Loop through all variants until one has a met condition
 	var has_variant = false
