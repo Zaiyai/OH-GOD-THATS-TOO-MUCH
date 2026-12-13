@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+const PORTRAIT_DIRECTORY := "res://assets/images/characters/"
+
 @export var dialogue_screen : Control
 @export var title_screen : Control
 
@@ -7,16 +9,49 @@ extends CanvasLayer
 @export var characterTexture : TextureRect
 
 var on_title_screen = false
+var portrait_cache : Dictionary = {}
 
 func _ready() -> void:
 	Dialogue.advanced_day.connect(_on_advanced_day)
+	Dialogue.advanced_entry.connect(_on_advanced_entry)
 	dayText.text = "Day " + str(Dialogue.day_counter)
+	update_character()
 	
 func _on_advanced_day() -> void:
 	dayText.text = "Day " + str(Dialogue.day_counter)
 	on_title_screen = true
 	dialogue_screen.visible = false
 	title_screen.visible = true
+	update_character()
+
+func _on_advanced_entry() -> void:
+	update_character()
+
+func update_character() -> void:
+	if characterTexture == null:
+		push_warning("Character texture is not assigned.")
+		return
+	
+	var texture := _load_portrait(Dialogue.current_portrait)
+	characterTexture.texture = texture
+	characterTexture.visible = texture != null
+
+func _load_portrait(portrait: String) -> Texture2D:
+	if portrait.is_empty():
+		return null
+	
+	if portrait_cache.has(portrait):
+		return portrait_cache[portrait] as Texture2D
+	
+	var path := PORTRAIT_DIRECTORY + portrait
+	if not ResourceLoader.exists(path):
+		push_warning("Portrait not found: " + path)
+		portrait_cache[portrait] = null
+		return null
+	
+	var texture := load(path) as Texture2D
+	portrait_cache[portrait] = texture
+	return texture
 
 func _on_title_screen_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:

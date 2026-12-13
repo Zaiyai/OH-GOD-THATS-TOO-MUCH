@@ -3,9 +3,9 @@
 [ext_resource type="Script" uid="uid://cu3rx112w08qp" path="res://scenes/gameplay/gameplay.gd" id="1_gh441"]
 [ext_resource type="Script" uid="uid://dep5vq0n7jt5r" path="res://scenes/gameplay/user_interface.gd" id="1_l1v76"]
 [ext_resource type="PackedScene" uid="uid://pcosxg30kkx2" path="res://scenes/gameplay/dialogue_screen.tscn" id="2_ct7aa"]
+[ext_resource type="Texture2D" uid="uid://dpqvon7g67bp6" path="res://assets/images/characters/aling theresa speaking.png" id="3_gh441"]
 [ext_resource type="PackedScene" uid="uid://br62ml2ivc0wk" path="res://scenes/gameplay/title_screen.tscn" id="3_ocj2s"]
 [ext_resource type="PackedScene" uid="uid://dlvn2g8g52odo" path="res://scenes/gameplay/topbar.tscn" id="4_m3hu3"]
-[ext_resource type="Texture2D" uid="uid://dso602qbqqs5x" path="res://icon.svg" id="5_q64rj"]
 [ext_resource type="PackedScene" uid="uid://box2e81lmmhp" path="res://scenes/main_menu/settings_popup.tscn" id="7_gh441"]
 
 [node name="Gameplay" type="Node2D" unique_id=1172849116 node_paths=PackedStringArray("music_node", "menu_button", "settings_popup")]
@@ -14,11 +14,12 @@ music_node = NodePath("AudioStreamPlayer")
 menu_button = NodePath("User Interface/TopBar/MenuContainer/MenuButton")
 settings_popup = NodePath("User Interface/SettingsPopup")
 
-[node name="User Interface" type="CanvasLayer" parent="." unique_id=1362483272 node_paths=PackedStringArray("dialogue_screen", "title_screen", "dayText")]
+[node name="User Interface" type="CanvasLayer" parent="." unique_id=1362483272 node_paths=PackedStringArray("dialogue_screen", "title_screen", "dayText", "characterTexture")]
 script = ExtResource("1_l1v76")
 dialogue_screen = NodePath("DialogueScreen")
 title_screen = NodePath("title_screen")
 dayText = NodePath("DayContainer/Day")
+characterTexture = NodePath("CharacterContainer/Character")
 
 [node name="DayContainer" type="MarginContainer" parent="User Interface" unique_id=630058787]
 offset_right = 58.0
@@ -35,14 +36,15 @@ anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_top = -328.0
-offset_right = 288.0
+offset_right = 338.0
 grow_vertical = 0
-theme_override_constants/margin_left = 210
-theme_override_constants/margin_bottom = 200
+theme_override_constants/margin_left = 100
 
 [node name="Character" type="TextureRect" parent="User Interface/CharacterContainer" unique_id=1867924981]
+custom_minimum_size = Vector2(300, 500)
 layout_mode = 2
-texture = ExtResource("5_q64rj")
+texture = ExtResource("3_gh441")
+expand_mode = 1
 
 [node name="DialogueScreen" parent="User Interface" unique_id=530766272 instance=ExtResource("2_ct7aa")]
 

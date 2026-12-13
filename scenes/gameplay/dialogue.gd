@@ -17,6 +17,8 @@ var current_entry : Dictionary
 var current_entry_type : String
 
 var current_character := "Bathala"
+var current_expression := "idle"
+var current_portrait := ""
 var current_variant : Dictionary
 
 var current_dialogue : Array
@@ -35,11 +37,19 @@ func _ready() -> void:
 	current_character = current_entry["character"]
 	
 	current_variant = current_entry["variants"][0]
+	update_character()
 	current_dialogue = current_variant["dialogues"]
 	current_text = current_dialogue[0]
 
 func has_conditions(variant: Dictionary) -> bool:
 	return !variant["conditions"].is_empty()
+
+func update_character() -> void:
+	current_character = str(current_entry["character"])
+	current_expression = str(current_variant.get("expression", "idle"))
+	
+	var portrait: Variant = current_variant.get("portrait")
+	current_portrait = str(portrait) if portrait != null else ""
 
 func check_if_last_text() -> void:
 	is_last_text = false
@@ -144,6 +154,7 @@ func update_entry() -> void:
 			break
 	
 	if has_variant:
+		update_character()
 		apply_variant_tag(current_variant)
 		current_dialogue = current_variant["dialogues"]
 		current_text = current_dialogue[0]
