@@ -3,16 +3,34 @@
 [ext_resource type="Script" uid="uid://cu3rx112w08qp" path="res://scenes/gameplay/gameplay.gd" id="1_gh441"]
 [ext_resource type="Script" uid="uid://dep5vq0n7jt5r" path="res://scenes/gameplay/user_interface.gd" id="1_l1v76"]
 [ext_resource type="PackedScene" uid="uid://pcosxg30kkx2" path="res://scenes/gameplay/dialogue_screen.tscn" id="2_ct7aa"]
+[ext_resource type="Texture2D" uid="uid://7afrf5mhpkc6" path="res://assets/images/bg.png" id="2_pa1on"]
 [ext_resource type="Texture2D" uid="uid://dpqvon7g67bp6" path="res://assets/images/characters/aling theresa speaking.png" id="3_gh441"]
 [ext_resource type="PackedScene" uid="uid://br62ml2ivc0wk" path="res://scenes/gameplay/title_screen.tscn" id="3_ocj2s"]
 [ext_resource type="PackedScene" uid="uid://dlvn2g8g52odo" path="res://scenes/gameplay/topbar.tscn" id="4_m3hu3"]
 [ext_resource type="PackedScene" uid="uid://box2e81lmmhp" path="res://scenes/main_menu/settings_popup.tscn" id="7_gh441"]
 
-[node name="Gameplay" type="Node2D" unique_id=1172849116 node_paths=PackedStringArray("music_node", "menu_button", "settings_popup")]
+[node name="Gameplay" type="Control" unique_id=1879540616 node_paths=PackedStringArray("music_node", "menu_button", "settings_popup")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_gh441")
 music_node = NodePath("AudioStreamPlayer")
 menu_button = NodePath("User Interface/TopBar/MenuContainer/MenuButton")
 settings_popup = NodePath("User Interface/SettingsPopup")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1079523523]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_pa1on")
+expand_mode = 1
+stretch_mode = 4
 
 [node name="User Interface" type="CanvasLayer" parent="." unique_id=1362483272 node_paths=PackedStringArray("dialogue_screen", "title_screen", "dayText", "characterTexture")]
 script = ExtResource("1_l1v76")

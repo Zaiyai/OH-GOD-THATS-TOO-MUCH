@@ -1,4 +1,4 @@
-extends Node2D
+extends Control
 
 @export var music_node : AudioStreamPlayer
 @export var menu_button : Button
