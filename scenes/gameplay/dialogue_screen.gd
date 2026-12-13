@@ -1,10 +1,11 @@
 extends Control
 
+@export var bottomContainer : Control
+@export var characterNameContainer : Control
+
 @export var characterText : Label
 @export var dialogueText : Label
 @export var spaceHelperText : Label
-
-@export var okButton : Button
 
 @export var textbox : TextEdit
 @export var submitButton : Button
@@ -37,17 +38,16 @@ func _on_advanced_entry() -> void:
 func _on_advanced_day() -> void:
 	_on_advanced_entry()
 
-func _on_ok_button_pressed() -> void:
-	Dialogue.advance_text()
-
 func toggle_input_type() -> void:
 	if Dialogue.current_entry_type == "wish" && Dialogue.is_last_text:
 		textbox.visible = true
 		submitButton.visible = true
 		spaceHelperText.visible = false
-		okButton.visible = false
+		bottomContainer.visible = true
+		characterNameContainer.visible = true
 	else:
 		textbox.visible = false
 		submitButton.visible = false
 		spaceHelperText.visible = true
-		okButton.visible = true
+		bottomContainer.visible = false
+		characterNameContainer.visible = false

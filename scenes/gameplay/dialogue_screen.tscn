@@ -79,7 +79,7 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[node name="DialogueScreen" type="Control" unique_id=530766272 node_paths=PackedStringArray("characterText", "dialogueText", "spaceHelperText", "okButton", "textbox", "submitButton")]
+[node name="DialogueScreen" type="Control" unique_id=530766272 node_paths=PackedStringArray("bottomContainer", "characterNameContainer", "characterText", "dialogueText", "spaceHelperText", "textbox", "submitButton")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -87,14 +87,16 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_uhn5l")
+bottomContainer = NodePath("BottomContainer")
+characterNameContainer = NodePath("CharacterNameContainer")
 characterText = NodePath("CharacterNameContainer/CharacterName")
 dialogueText = NodePath("DialogueContainer/DialogueBox/chatBubble/dialogueLbl")
 spaceHelperText = NodePath("DialogueContainer/DialogueBox/chatBubble/spacebarLbl")
-okButton = NodePath("BottomContainer/InputContainer/TextBoxContainer/OkButton")
 textbox = NodePath("BottomContainer/InputContainer/TextBoxContainer/TextBox")
 submitButton = NodePath("BottomContainer/InputContainer/SubmitButtonContainer/SubmitButton")
 
 [node name="BottomContainer" type="MarginContainer" parent="." unique_id=504790561]
+visible = false
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -140,10 +142,6 @@ theme_override_constants/margin_top = 40
 theme_override_constants/margin_right = 40
 theme_override_constants/margin_bottom = 40
 
-[node name="OkButton" type="Button" parent="BottomContainer/InputContainer/TextBoxContainer" unique_id=21345005]
-layout_mode = 2
-text = "Ok"
-
 [node name="TextBox" type="TextEdit" parent="BottomContainer/InputContainer/TextBoxContainer" unique_id=2055372665 node_paths=PackedStringArray("chime_player")]
 visible = false
 layout_mode = 2
@@ -179,6 +177,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_tnhgd")
 text = "Submit"
 
 [node name="CharacterNameContainer" type="MarginContainer" parent="." unique_id=1502332531]
+visible = false
 layout_mode = 0
 offset_left = 77.0
 offset_top = 432.0
@@ -225,7 +224,6 @@ polygon = PackedVector2Array(361.75653, 270.3784, 328.3695, 325.49316, 411, 277,
 [node name="ChimeAudioPlayer" type="AudioStreamPlayer" parent="." unique_id=1115840756]
 bus = &"SFX"
 
-[connection signal="pressed" from="BottomContainer/InputContainer/TextBoxContainer/OkButton" to="." method="_on_ok_button_pressed"]
 [connection signal="pressed" from="BottomContainer/InputContainer/SubmitButtonContainer/SubmitButton" to="." method="_on_submit_button_pressed"]
 [connection signal="pressed" from="BottomContainer/InputContainer/SubmitButtonContainer/SubmitButton" to="BottomContainer/InputContainer/TextBoxContainer/TextBox" method="_on_submit_button_pressed"]
 

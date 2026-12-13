@@ -12,6 +12,8 @@
               "JUAN_D1_CHARM"
 			]
 		  },
+		  "expression": "positive",
+		  "portrait": "juanPOSITIVE.png",
 		  "dialogues": [
 			"Thank you for granting my wish! She really liked what I gave her.",
             "I'm just not sure if she likes me that way. I wish she could give me a hint."
@@ -41,16 +43,19 @@
 		  ],
 		  "outcomes": {
 			"negative": {
+			  "expression": "negative",
 			  "adds_tag": "JUAN_D2_NEG",
 			  "faith_delta": -12,
 			  "strain_delta": 22
 			},
 			"neutral": {
+			  "expression": "negative",
 			  "adds_tag": "JUAN_D2_NEU",
 			  "faith_delta": -4,
 			  "strain_delta": 8
 			},
 			"positive": {
+			  "expression": "positive",
 			  "adds_tag": "JUAN_D2_POS",
 			  "faith_delta": 14,
 			  "strain_delta": 14
@@ -64,6 +69,8 @@
               "JUAN_D1_NEU"
 			]
 		  },
+		  "expression": "speaking",
+		  "portrait": "juanSpeaking.png",
 		  "dialogues": [
 			"Thank you for granting my wish! I think she liked it.",
             "But I'm still not sure if she likes me. I wish she could give me a hint."
@@ -93,16 +100,19 @@
 		  ],
 		  "outcomes": {
 			"negative": {
+			  "expression": "negative",
 			  "adds_tag": "JUAN_D2_NEG",
 			  "faith_delta": -12,
 			  "strain_delta": 22
 			},
 			"neutral": {
+			  "expression": "negative",
 			  "adds_tag": "JUAN_D2_NEU",
 			  "faith_delta": -4,
 			  "strain_delta": 8
 			},
 			"positive": {
+			  "expression": "positive",
 			  "adds_tag": "JUAN_D2_POS",
 			  "faith_delta": 14,
 			  "strain_delta": 14
@@ -116,6 +126,8 @@
               "JUAN_D1_CREEP"
 			]
 		  },
+		  "expression": "negative",
+		  "portrait": "juanMUNDANE_NEGATIVE.png",
 		  "dialogues": [
 			"Thank you for granting my wish! I don't think she liked it, though.",
             "Honestly, I feel like she hates me now. But maybe I still have a chance. I wish she could give me a hint."
@@ -145,16 +157,19 @@
 		  ],
 		  "outcomes": {
 			"negative": {
+			  "expression": "negative",
 			  "adds_tag": "JUAN_D2_NEG",
 			  "faith_delta": -12,
 			  "strain_delta": 22
 			},
 			"neutral": {
+			  "expression": "negative",
 			  "adds_tag": "JUAN_D2_NEU",
 			  "faith_delta": -4,
 			  "strain_delta": 8
 			},
 			"positive": {
+			  "expression": "positive",
 			  "adds_tag": "JUAN_D2_POS",
 			  "faith_delta": 14,
 			  "strain_delta": 14
@@ -174,6 +189,8 @@
               "KANOR_D1_POS"
 			]
 		  },
+		  "expression": "positive",
+		  "portrait": "mangKanorPositive.png",
 		  "dialogues": [
 			"Thank you for helping my family. They finally got to spend some peaceful time together.",
             "I wish we could have more days like that."
@@ -187,6 +204,8 @@
 			]
 		  },
 		  "adds_tag": "KANOR_LEFT_PERMANENT",
+		  "expression": "negative",
+		  "portrait": "mangkanorNegative_Mundane.png",
 		  "dialogues": [
 			"I don't know what happened, but things haven't been right at home.",
 			"I thought asking for help would make things better. I was wrong.",
@@ -202,6 +221,8 @@
 		{
 		  "node_id": "ANON1_02_WORK",
 		  "conditions": {},
+		  "expression": "idle",
+		  "portrait": null,
 		  "dialogues": [
             "Please help me find steady work. I want to earn enough to provide for my family without worrying about where our next meal will come from."
 		  ],
@@ -231,16 +252,19 @@
 		  ],
 		  "outcomes": {
 			"negative": {
+			  "expression": "negative",
 			  "adds_tag": "ANON1_D2_NEG",
 			  "faith_delta": -10,
 			  "strain_delta": 20
 			},
 			"neutral": {
+			  "expression": "idle",
 			  "adds_tag": "ANON1_D2_NEU",
 			  "faith_delta": 2,
 			  "strain_delta": 5
 			},
 			"positive": {
+			  "expression": "positive",
 			  "adds_tag": "ANON1_D2_POS",
 			  "faith_delta": 12,
 			  "strain_delta": 12
@@ -260,6 +284,8 @@
               "JUAN_D1_CREEP"
 			]
 		  },
+		  "expression": "speaking",
+		  "portrait": "beatriceSpeaking.png",
 		  "dialogues": [
 			"Juan seems troubled lately. I don't like seeing him lose hope.",
             "I wish I could find a way to cheer him up."
@@ -290,16 +316,19 @@
 		  ],
 		  "outcomes": {
 			"negative": {
+			  "expression": "negative",
 			  "adds_tag": "BEATRICE_D2_NEG",
 			  "faith_delta": -10,
 			  "strain_delta": 20
 			},
 			"neutral": {
+			  "expression": "negative",
 			  "adds_tag": "BEATRICE_D2_NEU",
 			  "faith_delta": 2,
 			  "strain_delta": 5
 			},
 			"positive": {
+			  "expression": "positive",
 			  "adds_tag": "BEATRICE_D2_POS",
 			  "faith_delta": 12,
 			  "strain_delta": 12
@@ -315,6 +344,8 @@
 		{
 		  "node_id": "ANON2_02_RECOVER",
 		  "conditions": {},
+		  "expression": "idle",
+		  "portrait": null,
 		  "dialogues": [
             "Please let our small business recover. We've been struggling to make ends meet, and I'm worried we might not be able to keep it going."
 		  ],
@@ -344,16 +375,19 @@
 		  ],
 		  "outcomes": {
 			"negative": {
+			  "expression": "negative",
 			  "adds_tag": "ANON2_D2_NEG",
 			  "faith_delta": -10,
 			  "strain_delta": 20
 			},
 			"neutral": {
+			  "expression": "idle",
 			  "adds_tag": "ANON2_D2_NEU",
 			  "faith_delta": 2,
 			  "strain_delta": 5
 			},
 			"positive": {
+			  "expression": "positive",
 			  "adds_tag": "ANON2_D2_POS",
 			  "faith_delta": 12,
 			  "strain_delta": 12
@@ -374,6 +408,8 @@
               "JUAN_D1_NEU"
 			]
 		  },
+		  "expression": "speaking",
+		  "portrait": "mariaSpeaking.png",
 		  "dialogues": [
 			"Aya has been working hard with her lessons lately.",
             "She deserves good things in life. I wish something wonderful would happen to her."
@@ -404,16 +440,19 @@
 		  ],
 		  "outcomes": {
 			"negative": {
+			  "expression": "negative",
 			  "adds_tag": "MARIA_D2_NEG",
 			  "faith_delta": -12,
 			  "strain_delta": 22
 			},
 			"neutral": {
+			  "expression": "negative",
 			  "adds_tag": "MARIA_D2_NEU",
 			  "faith_delta": 2,
 			  "strain_delta": 6
 			},
 			"positive": {
+			  "expression": "positive",
 			  "adds_tag": "MARIA_D2_POS",
 			  "faith_delta": 14,
 			  "strain_delta": 14
@@ -427,6 +466,8 @@
               "JUAN_D1_CREEP"
 			]
 		  },
+		  "expression": "negative",
+		  "portrait": "mariaNegative_Mundane.png",
 		  "dialogues": [
 			"I hate this boy from the library.",
             "I wish he'd leave me alone."
@@ -457,16 +498,19 @@
 		  ],
 		  "outcomes": {
 			"negative": {
+			  "expression": "negative",
 			  "adds_tag": "MARIA_GUILTY",
 			  "faith_delta": -10,
 			  "strain_delta": 24
 			},
 			"neutral": {
+			  "expression": "negative",
 			  "adds_tag": "MARIA_ICE_QUEEN",
 			  "faith_delta": 2,
 			  "strain_delta": 6
 			},
 			"positive": {
+			  "expression": "negative",
 			  "adds_tag": "MARIA_ICE_QUEEN",
 			  "faith_delta": 12,
 			  "strain_delta": 15
@@ -490,6 +534,8 @@
               "KANOR_LEFT_PERMANENT"
 			]
 		  },
+		  "expression": "speaking",
+		  "portrait": "junjunSpeaking.png",
 		  "dialogues": [
 			"Please let Papa have some time to rest. He's always working and says he's fine, but I miss spending time with him.",
             "I wish we could have one peaceful day together."
@@ -520,16 +566,19 @@
 		  ],
 		  "outcomes": {
 			"negative": {
+			  "expression": "idle",
 			  "adds_tag": "JUNJUN_D2_NEG",
 			  "faith_delta": -12,
 			  "strain_delta": 22
 			},
 			"neutral": {
+			  "expression": "idle",
 			  "adds_tag": "JUNJUN_D2_NEU",
 			  "faith_delta": 2,
 			  "strain_delta": 5
 			},
 			"positive": {
+			  "expression": "idle",
 			  "adds_tag": "JUNJUN_D2_POS",
 			  "faith_delta": 14,
 			  "strain_delta": 12
@@ -545,6 +594,8 @@
 		{
 		  "node_id": "BATHALA_02_OUTRO",
 		  "conditions": {},
+		  "expression": "idle",
+		  "portrait": "bathala 1.png",
 		  "dialogues": [
 			"Do not become careless. The consequences of your decisions may take time to reveal themselves.",
             "Continue your duties."

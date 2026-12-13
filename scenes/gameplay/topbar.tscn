@@ -1,10 +1,30 @@
 [gd_scene format=3 uid="uid://dlvn2g8g52odo"]
 
 [ext_resource type="FontFile" uid="uid://bnu5lnfh6dbti" path="res://assets/fonts/ShortStack-Regular.ttf" id="1_2k7no"]
-[ext_resource type="Texture2D" uid="uid://dso602qbqqs5x" path="res://icon.svg" id="1_blgfh"]
+[ext_resource type="Texture2D" uid="uid://b37eol7jp88js" path="res://assets/images/stats/blessings.png" id="2_bs1sy"]
+[ext_resource type="Texture2D" uid="uid://bwywem13cjgwn" path="res://assets/images/stats/candle.png" id="3_8ad1l"]
+[ext_resource type="Texture2D" uid="uid://ck7oedyir8sn6" path="res://assets/images/stats/rice pot lid.png" id="4_wigcm"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_igc4g"]
 font_color = Color(0.21568628, 0.70980394, 0.16862746, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_igc4g"]
+bg_color = Color(0.90588236, 0.8862745, 0.87058824, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 11
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qbeyy"]
+bg_color = Color(0.7093231, 0.6615253, 0.622945, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 11
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 14
+
+[sub_resource type="Curve" id="Curve_8ikka"]
+_data = [Vector2(0.1980198, 0.41573036), 0.0, -0.3647672, 0, 0, Vector2(0.4207921, 0.4044944), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [node name="TopBar" type="Control" unique_id=485907154]
 layout_mode = 3
@@ -32,6 +52,7 @@ layout_mode = 2
 theme_override_constants/separation = 30
 
 [node name="PopupContainer" type="HBoxContainer" parent="StatsContainer/VBoxContainer/Stats" unique_id=562292919]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 10
@@ -42,10 +63,10 @@ theme_override_fonts/font = ExtResource("1_2k7no")
 text = "+ 1000"
 label_settings = SubResource("LabelSettings_igc4g")
 
-[node name="StrainIcon" type="TextureRect" parent="StatsContainer/VBoxContainer/Stats/PopupContainer" unique_id=614401051]
+[node name="PointsIcon" type="TextureRect" parent="StatsContainer/VBoxContainer/Stats/PopupContainer" unique_id=614401051]
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
-texture = ExtResource("1_blgfh")
+texture = ExtResource("2_bs1sy")
 expand_mode = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="StatsContainer/VBoxContainer/Stats" unique_id=1697605041]
@@ -55,7 +76,7 @@ theme_override_constants/separation = 12
 [node name="FaithIcon" type="TextureRect" parent="StatsContainer/VBoxContainer/Stats/HBoxContainer" unique_id=1819588360]
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
-texture = ExtResource("1_blgfh")
+texture = ExtResource("3_8ad1l")
 expand_mode = 1
 
 [node name="FaithMeter" type="Label" parent="StatsContainer/VBoxContainer/Stats/HBoxContainer" unique_id=1233679557]
@@ -70,7 +91,7 @@ theme_override_constants/separation = 12
 [node name="StrainIcon" type="TextureRect" parent="StatsContainer/VBoxContainer/Stats/HBoxContainer2" unique_id=1350510014]
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
-texture = ExtResource("1_blgfh")
+texture = ExtResource("4_wigcm")
 expand_mode = 1
 
 [node name="StrainMeter" type="Label" parent="StatsContainer/VBoxContainer/Stats/HBoxContainer2" unique_id=86292434]
@@ -89,9 +110,25 @@ grow_horizontal = 0
 theme_override_constants/margin_top = 30
 theme_override_constants/margin_right = 30
 
-[node name="MenuButton" type="TextureButton" parent="MenuContainer" unique_id=766674968]
+[node name="MenuButton" type="Button" parent="MenuContainer" unique_id=1846276455]
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
-texture_normal = ExtResource("1_blgfh")
-ignore_texture_size = true
-stretch_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_igc4g")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_qbeyy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qbeyy")
+
+[node name="Line2D" type="Line2D" parent="MenuContainer/MenuButton" unique_id=221615813]
+points = PackedVector2Array(5, 10, 35, 10)
+width_curve = SubResource("Curve_8ikka")
+default_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
+
+[node name="Line2D2" type="Line2D" parent="MenuContainer/MenuButton" unique_id=58637703]
+points = PackedVector2Array(5, 21, 35, 21)
+width_curve = SubResource("Curve_8ikka")
+default_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
+
+[node name="Line2D3" type="Line2D" parent="MenuContainer/MenuButton" unique_id=622790019]
+points = PackedVector2Array(5, 32, 34, 31)
+width_curve = SubResource("Curve_8ikka")
+default_color = Color(0.21960784, 0.16078432, 0.12156863, 1)
