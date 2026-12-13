@@ -1,83 +1,702 @@
 {
   "day": 3,
-  "wishes": [
-	{
-	  "character": "Juan",
-	  "role": "Hopeless Romantic Student",
-	  "variants": [
-		{
-		  "node_id": "JUAN_03_NEG",
-		  "conditions": { "requires_any": ["JUAN_D2_NEG"] },
-		  "dialogues": "Okay, that definitely made things weirder between us... I just want one normal conversation with her without making a fool of myself.",
-		  "domain_keywords": ["talk", "conversation", "voice", "words", "speak", "normal", "smooth", "calm", "listen"],
-		  "negative_triggers": ["mute", "roar", "shakespeare", "opera", "sing", "echo", "curse", "scream", "freeze"],
-		  "outcomes": {
-			"negative": {
-			  "adds_tag": "JUAN_D3_NEG",
-			  "faith_delta": -12,
-			  "strain_delta": 22
-			},
-			"neutral": {
-			  "adds_tag": "JUAN_D3_NEU",
-			  "faith_delta": -4,
-			  "strain_delta": 8
-			},
-			"positive": {
-			  "adds_tag": "JUAN_D3_POS",
-			  "faith_delta": 14,
-			  "strain_delta": 14
-			}
-		  }
-		},
-		{
-		  "node_id": "JUAN_03_NEU",
-		  "conditions": { "requires_any": ["JUAN_D2_NEU"] },
-		  "dialogues": "She smiled at me briefly, so I think I'm finally on her radar! I wish I had the confidence to actually sit at her study table today.",
-		  "domain_keywords": ["confidence", "brave", "table", "sit", "study", "talk", "courage", "calm", "charm"],
-		  "negative_triggers": ["arrogant", "flex", "flip", "crash", "break", "scream", "loud", "repel", "explode"],
-		  "outcomes": {
-			"negative": {
-			  "adds_tag": "JUAN_D3_NEG",
-			  "faith_delta": -12,
-			  "strain_delta": 22
-			},
-			"neutral": {
-			  "adds_tag": "JUAN_D3_NEU",
-			  "faith_delta": -4,
-			  "strain_delta": 8
-			},
-			"positive": {
-			  "adds_tag": "JUAN_D3_POS",
-			  "faith_delta": 14,
-			  "strain_delta": 14
-			}
-		  }
-		},
-		{
-		  "node_id": "JUAN_03_POS",
-		  "conditions": { "requires_any": ["JUAN_D2_POS"] },
-		  "dialogues": "She kept glancing my way all afternoon! My heart won't stop racing. I wish I could find the perfect excuse to walk her home after library hours.",
-		  "domain_keywords": ["walk", "home", "rain", "umbrella", "time", "excuse", "together", "evening", "path"],
-		  "negative_triggers": ["storm", "flood", "lightning", "trap", "chase", "lost", "curfew", "hurricane"],
-		  "outcomes": {
-			"negative": {
-			  "adds_tag": "JUAN_D3_NEG",
-			  "faith_delta": -12,
-			  "strain_delta": 22
-			},
-			"neutral": {
-			  "adds_tag": "JUAN_D3_NEU",
-			  "faith_delta": -4,
-			  "strain_delta": 8
-			},
-			"positive": {
-			  "adds_tag": "JUAN_D3_POS",
-			  "faith_delta": 14,
-			  "strain_delta": 14
-			}
-		  }
-		}
-	  ]
-	}
+  "entries": [
+    {
+      "type": "wish",
+      "character": "Aling Teresa",
+      "variants": [
+        {
+          "node_id": "TERESA_03_FIRST",
+          "conditions": {
+            "requires_all": [
+              "TERESA_UNLOCKED"
+            ]
+          },
+          "adds_tag": "TERESA_APPEARED_D3",
+          "dialogues": [
+            "Hmph. Some people really have everything handed to them. They have happy families, people who care about them, and lives without a single worry. Must be nice.",
+            "I wish those people would finally experience what it's like to lose something precious."
+          ],
+          "domain_keywords": [
+            "lose",
+            "precious",
+            "lesson",
+            "humble",
+            "reflect",
+            "value",
+            "cherish",
+            "understand",
+            "perspective",
+            "memory"
+          ],
+          "negative_triggers": [
+            "kill",
+            "death",
+            "destroy",
+            "burn",
+            "steal",
+            "ruin",
+            "orphan",
+            "tragedy",
+            "curse",
+            "bleed"
+          ],
+          "outcomes": {
+            "negative": {
+              "adds_tag": "TERESA_W1_NEG",
+              "faith_delta": -14,
+              "strain_delta": 25
+            },
+            "neutral": {
+              "adds_tag": "TERESA_W1_NEU",
+              "faith_delta": -2,
+              "strain_delta": 8
+            },
+            "positive": {
+              "adds_tag": "TERESA_W1_POS",
+              "faith_delta": 14,
+              "strain_delta": 15
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "wish",
+      "character": "Mang Kanor",
+      "variants": [
+        {
+          "node_id": "KANOR_03_ROADS",
+          "conditions": {
+            "excludes": [
+              "KANOR_LEFT_PERMANENT"
+            ]
+          },
+          "dialogues": [
+            "Please keep the roads safe for everyone. I worry about the people who travel every day.",
+            "I hope everyone gets home safely."
+          ],
+          "domain_keywords": [
+            "safe",
+            "road",
+            "travel",
+            "home",
+            "light",
+            "clear",
+            "protect",
+            "smooth",
+            "watch",
+            "care"
+          ],
+          "negative_triggers": [
+            "crash",
+            "sinkhole",
+            "trap",
+            "freeze",
+            "barricade",
+            "wall",
+            "explode",
+            "flood",
+            "ban",
+            "curse"
+          ],
+          "outcomes": {
+            "negative": {
+              "adds_tag": "KANOR_D3_NEG",
+              "faith_delta": -12,
+              "strain_delta": 22
+            },
+            "neutral": {
+              "adds_tag": "KANOR_D3_NEU",
+              "faith_delta": 2,
+              "strain_delta": 5
+            },
+            "positive": {
+              "adds_tag": "KANOR_D3_POS",
+              "faith_delta": 14,
+              "strain_delta": 12
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "wish",
+      "character": "Anonymous NPC 1",
+      "variants": [
+        {
+          "node_id": "ANON1_03_HARVEST",
+          "conditions": {},
+          "dialogues": [
+            "Please let our palay harvest be enough this season. My family is counting on it."
+          ],
+          "domain_keywords": [
+            "palay",
+            "harvest",
+            "rice",
+            "crop",
+            "grain",
+            "field",
+            "season",
+            "bountiful",
+            "rain",
+            "sun"
+          ],
+          "negative_triggers": [
+            "locust",
+            "flood",
+            "drought",
+            "burn",
+            "rot",
+            "giant",
+            "poison",
+            "wither",
+            "storm",
+            "ruin"
+          ],
+          "outcomes": {
+            "negative": {
+              "adds_tag": "ANON1_D3_NEG",
+              "faith_delta": -10,
+              "strain_delta": 20
+            },
+            "neutral": {
+              "adds_tag": "ANON1_D3_NEU",
+              "faith_delta": 2,
+              "strain_delta": 5
+            },
+            "positive": {
+              "adds_tag": "ANON1_D3_POS",
+              "faith_delta": 12,
+              "strain_delta": 12
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "wish",
+      "character": "Aya",
+      "variants": [
+        {
+          "node_id": "AYA_03_MARIA_HAPPY",
+          "conditions": {
+            "excludes": [
+              "MARIA_INACTIVE"
+            ]
+          },
+          "dialogues": [
+            "Miss Maria always helps me with my lessons, even when she's tired.",
+            "I wish something good would happen to her for once. She deserves to be happy, too."
+          ],
+          "domain_keywords": [
+            "maria",
+            "happy",
+            "rest",
+            "joy",
+            "smile",
+            "bless",
+            "kind",
+            "good",
+            "reward",
+            "peace"
+          ],
+          "negative_triggers": [
+            "overwhelm",
+            "giant",
+            "explode",
+            "force",
+            "hypnotize",
+            "curse",
+            "drop",
+            "scare",
+            "burn",
+            "hurt"
+          ],
+          "outcomes": {
+            "negative": {
+              "adds_tag": "AYA_D3_NEG",
+              "faith_delta": -10,
+              "strain_delta": 20
+            },
+            "neutral": {
+              "adds_tag": "AYA_D3_NEU",
+              "faith_delta": 2,
+              "strain_delta": 5
+            },
+            "positive": {
+              "adds_tag": "AYA_D3_POS",
+              "faith_delta": 12,
+              "strain_delta": 12
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "wish",
+      "character": "Anonymous NPC 2",
+      "variants": [
+        {
+          "node_id": "ANON2_03_MOTHER",
+          "conditions": {},
+          "dialogues": [
+            "Please help my mother feel better. I don't want her to keep worrying about me."
+          ],
+          "domain_keywords": [
+            "mother",
+            "comfort",
+            "peace",
+            "calm",
+            "reassure",
+            "warmth",
+            "rest",
+            "ease",
+            "care",
+            "smile"
+          ],
+          "negative_triggers": [
+            "forget",
+            "erase",
+            "numb",
+            "sleep forever",
+            "coma",
+            "curse",
+            "scare",
+            "lie",
+            "trap",
+            "hurt"
+          ],
+          "outcomes": {
+            "negative": {
+              "adds_tag": "ANON2_D3_NEG",
+              "faith_delta": -10,
+              "strain_delta": 20
+            },
+            "neutral": {
+              "adds_tag": "ANON2_D3_NEU",
+              "faith_delta": 2,
+              "strain_delta": 5
+            },
+            "positive": {
+              "adds_tag": "ANON2_D3_POS",
+              "faith_delta": 12,
+              "strain_delta": 12
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "wish",
+      "character": "Juan",
+      "variants": [
+        {
+          "node_id": "JUAN_03_NORM_POS",
+          "conditions": {
+            "requires_all": [
+              "JUAN_D2_POS"
+            ],
+            "excludes": [
+              "JUAN_D1_CREEP"
+            ]
+          },
+          "dialogues": [
+            "She gave me a hint! I think I understand what she was trying to tell me.",
+            "I don't want to mess this up. I wish I could do something special for her, something that would show her how much she means to me."
+          ],
+          "domain_keywords": [
+            "special",
+            "thoughtful",
+            "care",
+            "gesture",
+            "book",
+            "note",
+            "help",
+            "appreciate",
+            "sincere",
+            "kind"
+          ],
+          "negative_triggers": [
+            "fireworks",
+            "parade",
+            "stalk",
+            "trap",
+            "force",
+            "love potion",
+            "explode",
+            "flashy",
+            "embarrass",
+            "curse"
+          ],
+          "outcomes": {
+            "negative": {
+              "adds_tag": "JUAN_D3_NEG",
+              "faith_delta": -12,
+              "strain_delta": 22
+            },
+            "neutral": {
+              "adds_tag": "JUAN_D3_NEU",
+              "faith_delta": 2,
+              "strain_delta": 6
+            },
+            "positive": {
+              "adds_tag": "JUAN_D3_POS",
+              "faith_delta": 14,
+              "strain_delta": 14
+            }
+          }
+        },
+        {
+          "node_id": "JUAN_03_NORM_NEU",
+          "conditions": {
+            "requires_all": [
+              "JUAN_D2_NEU"
+            ],
+            "excludes": [
+              "JUAN_D1_CREEP"
+            ]
+          },
+          "dialogues": [
+            "She gave me a hint, but I'm still not sure what she meant. Maybe I'm overthinking it.",
+            "I wish I could do something special for her, something that would show her how much she means to me."
+          ],
+          "domain_keywords": [
+            "special",
+            "thoughtful",
+            "care",
+            "gesture",
+            "book",
+            "note",
+            "help",
+            "appreciate",
+            "sincere",
+            "kind"
+          ],
+          "negative_triggers": [
+            "fireworks",
+            "parade",
+            "stalk",
+            "trap",
+            "force",
+            "love potion",
+            "explode",
+            "flashy",
+            "embarrass",
+            "curse"
+          ],
+          "outcomes": {
+            "negative": {
+              "adds_tag": "JUAN_D3_NEG",
+              "faith_delta": -12,
+              "strain_delta": 22
+            },
+            "neutral": {
+              "adds_tag": "JUAN_D3_NEU",
+              "faith_delta": 2,
+              "strain_delta": 6
+            },
+            "positive": {
+              "adds_tag": "JUAN_D3_POS",
+              "faith_delta": 14,
+              "strain_delta": 14
+            }
+          }
+        },
+        {
+          "node_id": "JUAN_03_NORM_NEG",
+          "conditions": {
+            "requires_all": [
+              "JUAN_D2_NEG"
+            ],
+            "excludes": [
+              "JUAN_D1_CREEP"
+            ]
+          },
+          "dialogues": [
+            "I don't think I got the hint I was hoping for. Maybe I misunderstood her.",
+            "But I don't want to give up just yet. I wish I could do something special for her, something that would show her how much she means to me."
+          ],
+          "domain_keywords": [
+            "special",
+            "thoughtful",
+            "care",
+            "gesture",
+            "book",
+            "note",
+            "help",
+            "appreciate",
+            "sincere",
+            "kind"
+          ],
+          "negative_triggers": [
+            "fireworks",
+            "parade",
+            "stalk",
+            "trap",
+            "force",
+            "love potion",
+            "explode",
+            "flashy",
+            "embarrass",
+            "curse"
+          ],
+          "outcomes": {
+            "negative": {
+              "adds_tag": "JUAN_D3_NEG",
+              "faith_delta": -12,
+              "strain_delta": 22
+            },
+            "neutral": {
+              "adds_tag": "JUAN_D3_NEU",
+              "faith_delta": 2,
+              "strain_delta": 6
+            },
+            "positive": {
+              "adds_tag": "JUAN_D3_POS",
+              "faith_delta": 14,
+              "strain_delta": 14
+            }
+          }
+        },
+        {
+          "node_id": "JUAN_03_STRAINED",
+          "conditions": {
+            "requires_any": [
+              "JUAN_D1_CREEP"
+            ]
+          },
+          "dialogues": [
+            "She made it clear that she wants me to leave her alone. I shouldn't keep looking for another hint or another chance.",
+            "I need to respect what she asked for. I wish I could learn to listen and take responsibility without expecting anything from her."
+          ],
+          "domain_keywords": [
+            "listen",
+            "respect",
+            "space",
+            "responsibility",
+            "humble",
+            "reflect",
+            "grow",
+            "maturity",
+            "boundary",
+            "patience"
+          ],
+          "negative_triggers": [
+            "approach",
+            "chase",
+            "beg",
+            "force",
+            "apologize in person",
+            "guilt",
+            "manipulate",
+            "curse",
+            "erase",
+            "lie"
+          ],
+          "outcomes": {
+            "negative": {
+              "adds_tag": "JUAN_D3_REC_NEG",
+              "faith_delta": -12,
+              "strain_delta": 22
+            },
+            "neutral": {
+              "adds_tag": "JUAN_D3_REC_NEU",
+              "faith_delta": 2,
+              "strain_delta": 6
+            },
+            "positive": {
+              "adds_tag": "JUAN_D3_REC_POS",
+              "faith_delta": 14,
+              "strain_delta": 14
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "wish",
+      "character": "Maria",
+      "variants": [
+        {
+          "node_id": "MARIA_03_TUTORING",
+          "conditions": {
+            "excludes": [
+              "MARIA_INACTIVE"
+            ]
+          },
+          "dialogues": [
+            "I've been spending more time helping Aya with her lessons. She's a good kid, and she really tries her best.",
+            "I just hope I can keep helping her without falling behind on everything else. I wish I had enough time and materials to keep teaching her."
+          ],
+          "domain_keywords": [
+            "books",
+            "paper",
+            "pencils",
+            "materials",
+            "time",
+            "focus",
+            "schedule",
+            "study",
+            "teach",
+            "organize"
+          ],
+          "negative_triggers": [
+            "clone",
+            "freeze time",
+            "stop clock",
+            "mountain of books",
+            "explode",
+            "sleepless",
+            "exhaust",
+            "magic brain",
+            "curse",
+            "burn"
+          ],
+          "outcomes": {
+            "negative": {
+              "adds_tag": "MARIA_D3_NEG",
+              "faith_delta": -12,
+              "strain_delta": 22
+            },
+            "neutral": {
+              "adds_tag": "MARIA_D3_NEU",
+              "faith_delta": 2,
+              "strain_delta": 6
+            },
+            "positive": {
+              "adds_tag": "MARIA_D3_POS",
+              "faith_delta": 14,
+              "strain_delta": 14
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "wish",
+      "character": "Beatrice",
+      "variants": [
+        {
+          "node_id": "BEATRICE_03_NORM",
+          "conditions": {
+            "excludes": [
+              "JUAN_D1_CREEP"
+            ]
+          },
+          "dialogues": [
+            "Juan has been acting strange lately. I know he's been trying to get closer to that girl from the library.",
+            "I just hope he doesn't end up hurting himself over it. I wish he could see that someone cares about him, too."
+          ],
+          "domain_keywords": [
+            "care",
+            "friend",
+            "notice",
+            "support",
+            "warmth",
+            "company",
+            "value",
+            "kind",
+            "appreciate",
+            "heart"
+          ],
+          "negative_triggers": [
+            "force",
+            "hypnotize",
+            "confess loudly",
+            "embarrass",
+            "jealous",
+            "sabotage",
+            "curse",
+            "trap",
+            "blind",
+            "hurt"
+          ],
+          "outcomes": {
+            "negative": {
+              "adds_tag": "BEATRICE_D3_NEG",
+              "faith_delta": -10,
+              "strain_delta": 20
+            },
+            "neutral": {
+              "adds_tag": "BEATRICE_D3_NEU",
+              "faith_delta": 2,
+              "strain_delta": 5
+            },
+            "positive": {
+              "adds_tag": "BEATRICE_D3_POS",
+              "faith_delta": 12,
+              "strain_delta": 12
+            }
+          }
+        },
+        {
+          "node_id": "BEATRICE_03_STRAINED",
+          "conditions": {
+            "requires_any": [
+              "JUAN_D1_CREEP"
+            ]
+          },
+          "dialogues": [
+            "Juan has been keeping his distance from that girl lately. I hope he's giving himself time to think instead of blaming himself.",
+            "I wish he knew that he doesn't have to prove himself to anyone to be worth caring about."
+          ],
+          "domain_keywords": [
+            "worth",
+            "value",
+            "friend",
+            "kindness",
+            "peace",
+            "accept",
+            "support",
+            "care",
+            "comfort",
+            "enough"
+          ],
+          "negative_triggers": [
+            "force",
+            "hypnotize",
+            "mock",
+            "scold",
+            "trap",
+            "curse",
+            "erase",
+            "delusion",
+            "arrogant",
+            "hurt"
+          ],
+          "outcomes": {
+            "negative": {
+              "adds_tag": "BEATRICE_D3_NEG",
+              "faith_delta": -10,
+              "strain_delta": 20
+            },
+            "neutral": {
+              "adds_tag": "BEATRICE_D3_NEU",
+              "faith_delta": 2,
+              "strain_delta": 5
+            },
+            "positive": {
+              "adds_tag": "BEATRICE_D3_POS",
+              "faith_delta": 12,
+              "strain_delta": 12
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "message",
+      "character": "Bathala",
+      "variants": [
+        {
+          "node_id": "BATHALA_03_OUTRO",
+          "conditions": {},
+          "dialogues": [
+            "Continue granting the wishes brought before you. Your duties are not yet finished."
+          ]
+        }
+      ]
+    }
   ]
 }
