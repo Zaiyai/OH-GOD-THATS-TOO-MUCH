@@ -24,7 +24,6 @@ func _ready() -> void:
 	if pointsText != null:
 		pointsText.visible = false
 	
-	dayText.text = "Day " + str(Dialogue.day_counter)
 	_apply_meters(Dialogue.mortal_faith, Dialogue.reality_strain)
 	update_character()
 	
