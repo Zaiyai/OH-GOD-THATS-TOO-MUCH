@@ -69,6 +69,9 @@ expand_mode = 1
 
 [node name="DialogueScreen" parent="User Interface" unique_id=530766272 instance=ExtResource("2_ct7aa")]
 
+[node name="TextBox" parent="User Interface/DialogueScreen/BottomContainer/InputContainer/TextBoxContainer" parent_id_path=PackedInt32Array(530766272, 1937474785) index="0" unique_id=2055372665 node_paths=PackedStringArray("points_popup")]
+points_popup = NodePath("../../../../../TopBar/StatsContainer/VBoxContainer/Stats/PopupContainer")
+
 [node name="title_screen" parent="User Interface" unique_id=511533015 instance=ExtResource("3_ocj2s")]
 visible = false
 
@@ -84,5 +87,7 @@ bus = &"Music"
 [connection signal="pressed" from="User Interface/TopBar/MenuContainer/MenuButton" to="." method="_on_menu_button_pressed"]
 [connection signal="pressed" from="User Interface/SettingsPopup/Margin/Root/HBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
 
+[editable path="User Interface/DialogueScreen"]
+[editable path="User Interface/DialogueScreen/DialogueContainer/DialogueBox"]
 [editable path="User Interface/TopBar"]
 [editable path="User Interface/SettingsPopup"]
