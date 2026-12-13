@@ -16,7 +16,6 @@ func _ready() -> void:
 	Dialogue.advanced_day.connect(_on_advanced_day)
 	Dialogue.advanced_entry.connect(_on_advanced_entry)
 	Dialogue.blessings_awarded.connect(_on_blessings_awarded)
-	dayText.text = "Day " + str(Dialogue.day_counter)
 	if pointsText != null:
 		pointsText.visible = false
 	update_character()
