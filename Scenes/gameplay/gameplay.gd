@@ -22,5 +22,6 @@ func _load_days_music() -> void:
 					days_music.append(sound)
 
 func _on_advanced_day() -> void:
-	music_node.stream = days_music[Dialogue.day_counter - 1]
-	music_node.play()
+	if Dialogue.day_counter - 1 < days_music.size():
+		music_node.stream = days_music[Dialogue.day_counter - 1]
+		music_node.play()

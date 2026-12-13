@@ -157,7 +157,6 @@ placeholder_text = "Input your decree here..."
 script = ExtResource("3_20570")
 
 [node name="SubmitButtonContainer" type="MarginContainer" parent="BottomContainer/InputContainer" unique_id=1683903390]
-visible = false
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
@@ -165,6 +164,7 @@ theme_override_constants/margin_right = 30
 theme_override_constants/margin_bottom = 30
 
 [node name="SubmitButton" type="Button" parent="BottomContainer/InputContainer/SubmitButtonContainer" unique_id=1369944670]
+visible = false
 custom_minimum_size = Vector2(90, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9098039, 0.8627451, 0.76862746, 1)

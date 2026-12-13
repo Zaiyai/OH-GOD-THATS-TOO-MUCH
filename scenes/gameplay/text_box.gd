@@ -11,13 +11,13 @@ func _on_submit_button_pressed() -> void:
 	handle_decree()
 
 func handle_decree() -> void:
-	clear()
-	
 	if text.contains("yes"):
 		Dialogue.add_tag(Dialogue.Score.POSITIVE)
 	elif text.contains("no"):
 		Dialogue.add_tag(Dialogue.Score.NEGATIVE)
 	else:
 		Dialogue.add_tag(Dialogue.Score.NEUTRAL)
+	print(text)
 	
 	Dialogue.advance_entry()
+	clear()
