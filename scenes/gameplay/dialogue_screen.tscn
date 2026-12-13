@@ -143,7 +143,7 @@ theme_override_constants/margin_bottom = 40
 layout_mode = 2
 text = "Ok"
 
-[node name="TextBox" type="TextEdit" parent="BottomContainer/InputContainer/TextBoxContainer" unique_id=2055372665]
+[node name="TextBox" type="TextEdit" parent="BottomContainer/InputContainer/TextBoxContainer" unique_id=2055372665 node_paths=PackedStringArray("chime_player")]
 visible = false
 layout_mode = 2
 theme_override_colors/font_selected_color = Color(0.20847273, 0.118292, 0.08045787, 0.5294118)
@@ -155,6 +155,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_qiggc")
 theme_override_styles/focus = SubResource("StyleBoxFlat_geftl")
 placeholder_text = "Input your decree here..."
 script = ExtResource("3_20570")
+chime_player = NodePath("../../../../ChimeAudioPlayer")
 
 [node name="SubmitButtonContainer" type="MarginContainer" parent="BottomContainer/InputContainer" unique_id=1683903390]
 layout_mode = 2
@@ -220,7 +221,11 @@ width = 10.0
 [node name="chatBubble" parent="DialogueContainer/DialogueBox" index="1" unique_id=1405232331]
 polygon = PackedVector2Array(361.75653, 270.3784, 328.3695, 325.49316, 411, 277, 496, 281, 709.6247, 276.43665, 858.1014, 273.95624, 973.5832, 271.47583, 992.82904, 89.43706, 615.4358, 70.87085, 394, 75, 393, 227)
 
+[node name="ChimeAudioPlayer" type="AudioStreamPlayer" parent="." unique_id=1115840756]
+bus = &"SFX"
+
 [connection signal="pressed" from="BottomContainer/InputContainer/TextBoxContainer/OkButton" to="." method="_on_ok_button_pressed"]
+[connection signal="pressed" from="BottomContainer/InputContainer/SubmitButtonContainer/SubmitButton" to="." method="_on_submit_button_pressed"]
 [connection signal="pressed" from="BottomContainer/InputContainer/SubmitButtonContainer/SubmitButton" to="BottomContainer/InputContainer/TextBoxContainer/TextBox" method="_on_submit_button_pressed"]
 
 [editable path="DialogueContainer/DialogueBox"]

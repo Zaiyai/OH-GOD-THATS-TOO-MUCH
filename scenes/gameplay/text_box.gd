@@ -1,5 +1,23 @@
 extends TextEdit
 
+@export var chime_player : AudioStreamPlayer
+var chime_sounds: Array[AudioStream] = []
+
+func _ready() -> void:
+	_load_chime_sounds()
+
+func _load_chime_sounds():
+	var directory = DirAccess.open("res://assets/sfx/chime")
+	
+	if directory == null:
+		push_warning("Chime sound folder not found.")
+		return
+	
+	for file in directory.get_files():
+		var sound = load("res://assets/sfx/chime/" + file) as AudioStream
+		if sound:
+			chime_sounds.append(sound)
+
 # ON SUBMIT
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
@@ -11,6 +29,9 @@ func _on_submit_button_pressed() -> void:
 	handle_decree()
 
 func handle_decree() -> void:
+	chime_player.stream = chime_sounds.pick_random()
+	chime_player.play()
+	
 	if text.contains("yes"):
 		Dialogue.add_tag(Dialogue.Score.POSITIVE)
 	elif text.contains("no"):
