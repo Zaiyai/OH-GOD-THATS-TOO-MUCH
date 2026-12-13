@@ -33,7 +33,7 @@ theme_override_font_sizes/font_size = 18
 text = "Sample text...."
 autowrap_mode = 2
 
-[node name="Label" type="Label" parent="chatBubble" unique_id=1032664627]
+[node name="spacebarLbl" type="Label" parent="chatBubble" unique_id=1032664627]
 offset_left = 742.8833
 offset_top = 240.61905
 offset_right = 949.5215

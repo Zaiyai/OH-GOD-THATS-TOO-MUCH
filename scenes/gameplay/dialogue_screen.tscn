@@ -79,7 +79,7 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[node name="DialogueScreen" type="Control" unique_id=530766272 node_paths=PackedStringArray("characterText", "dialogueText", "okButton", "textbox", "submitButton")]
+[node name="DialogueScreen" type="Control" unique_id=530766272 node_paths=PackedStringArray("characterText", "dialogueText", "spaceHelperText", "okButton", "textbox", "submitButton")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -89,6 +89,7 @@ grow_vertical = 2
 script = ExtResource("1_uhn5l")
 characterText = NodePath("CharacterNameContainer/CharacterName")
 dialogueText = NodePath("DialogueContainer/DialogueBox/chatBubble/dialogueLbl")
+spaceHelperText = NodePath("DialogueContainer/DialogueBox/chatBubble/spacebarLbl")
 okButton = NodePath("BottomContainer/InputContainer/TextBoxContainer/OkButton")
 textbox = NodePath("BottomContainer/InputContainer/TextBoxContainer/TextBox")
 submitButton = NodePath("BottomContainer/InputContainer/SubmitButtonContainer/SubmitButton")
