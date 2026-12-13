@@ -22,6 +22,7 @@ func _on_advanced_day() -> void:
 	on_title_screen = true
 	dialogue_screen.visible = false
 	title_screen.visible = true
+	characterTexture.visible = false
 	update_character()
 
 func _on_advanced_entry() -> void:
@@ -34,7 +35,7 @@ func update_character() -> void:
 	
 	var texture := _load_portrait(Dialogue.current_portrait)
 	characterTexture.texture = texture
-	characterTexture.visible = texture != null
+	characterTexture.visible = texture != null and not on_title_screen
 
 func _load_portrait(portrait: String) -> Texture2D:
 	if portrait.is_empty():
@@ -60,3 +61,5 @@ func _on_title_screen_gui_input(event: InputEvent) -> void:
 				on_title_screen = false
 				dialogue_screen.visible = true
 				title_screen.visible = false
+				update_character()
+				characterTexture.visible = true
