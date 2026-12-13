@@ -146,9 +146,11 @@ func handle_decree(decree: String) -> bool:
 	apply_outcome(score, evaluation)
 	_record_word_usage(power_words)
 
-	shift_blessings += points
-	total_blessings += points
-	blessings_awarded.emit(points)
+	# Blessings are shift-scoped and cannot exceed the current day's quota.
+	var awarded_points := mini(points, maxi(blessings_quota - shift_blessings, 0))
+	shift_blessings += awarded_points
+	total_blessings += awarded_points
+	blessings_awarded.emit(awarded_points)
 	blessings_changed.emit(shift_blessings, blessings_quota)
 
 	return not _check_fail_states()

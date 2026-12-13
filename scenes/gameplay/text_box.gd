@@ -8,15 +8,6 @@ var chime_sounds: Array[AudioStream] = []
 func _ready() -> void:
 	_load_chime_sounds()
 
-func points_popup_fade_out() -> void:
-	points_popup.modulate.a = 1.0
-	
-	var tween := create_tween()
-	tween.tween_interval(1)
-	tween.tween_property(points_popup, "modulate:a", 0.0, 0.5)
-	
-	await tween.finished
-
 func _load_chime_sounds():
 	var directory = DirAccess.open("res://assets/sfx/chime")
 	
@@ -50,7 +41,6 @@ func handle_decree() -> void:
 	chime_player.play()
 	
 	var can_advance: bool = Dialogue.handle_decree(text)
-	points_popup_fade_out()
 	
 	if can_advance:
 		Dialogue.advance_entry()

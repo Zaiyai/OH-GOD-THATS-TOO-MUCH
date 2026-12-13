@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://ck7oedyir8sn6" path="res://assets/images/stats/rice pot lid.png" id="4_wigcm"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_igc4g"]
-font_color = Color(0.21568628, 0.70980394, 0.16862746, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_igc4g"]
 bg_color = Color(0.90588236, 0.8862745, 0.87058824, 1)
@@ -52,7 +51,6 @@ layout_mode = 2
 theme_override_constants/separation = 30
 
 [node name="PopupContainer" type="HBoxContainer" parent="StatsContainer/VBoxContainer/Stats" unique_id=562292919]
-modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 10
@@ -60,7 +58,7 @@ theme_override_constants/separation = 10
 [node name="Label" type="Label" parent="StatsContainer/VBoxContainer/Stats/PopupContainer" unique_id=1244824561]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_2k7no")
-text = "+ 1000"
+text = "0/48"
 label_settings = SubResource("LabelSettings_igc4g")
 
 [node name="PointsIcon" type="TextureRect" parent="StatsContainer/VBoxContainer/Stats/PopupContainer" unique_id=614401051]
@@ -69,32 +67,32 @@ layout_mode = 2
 texture = ExtResource("2_bs1sy")
 expand_mode = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="StatsContainer/VBoxContainer/Stats" unique_id=1697605041]
+[node name="FaithContainer" type="HBoxContainer" parent="StatsContainer/VBoxContainer/Stats" unique_id=1697605041]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="FaithIcon" type="TextureRect" parent="StatsContainer/VBoxContainer/Stats/HBoxContainer" unique_id=1819588360]
+[node name="FaithIcon" type="TextureRect" parent="StatsContainer/VBoxContainer/Stats/FaithContainer" unique_id=1819588360]
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 texture = ExtResource("3_8ad1l")
 expand_mode = 1
 
-[node name="FaithMeter" type="Label" parent="StatsContainer/VBoxContainer/Stats/HBoxContainer" unique_id=1233679557]
+[node name="FaithMeter" type="Label" parent="StatsContainer/VBoxContainer/Stats/FaithContainer" unique_id=1233679557]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_2k7no")
 text = "40"
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="StatsContainer/VBoxContainer/Stats" unique_id=1342798851]
+[node name="StrainContainer" type="HBoxContainer" parent="StatsContainer/VBoxContainer/Stats" unique_id=1342798851]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="StrainIcon" type="TextureRect" parent="StatsContainer/VBoxContainer/Stats/HBoxContainer2" unique_id=1350510014]
+[node name="StrainIcon" type="TextureRect" parent="StatsContainer/VBoxContainer/Stats/StrainContainer" unique_id=1350510014]
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 texture = ExtResource("4_wigcm")
 expand_mode = 1
 
-[node name="StrainMeter" type="Label" parent="StatsContainer/VBoxContainer/Stats/HBoxContainer2" unique_id=86292434]
+[node name="StrainMeter" type="Label" parent="StatsContainer/VBoxContainer/Stats/StrainContainer" unique_id=86292434]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_2k7no")
 text = "40%"

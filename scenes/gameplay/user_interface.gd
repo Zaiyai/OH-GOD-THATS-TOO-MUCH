@@ -1,6 +1,10 @@
 extends CanvasLayer
 
 const PORTRAIT_DIRECTORY := "res://assets/images/characters/"
+const BLESSINGS_FLASH_COLOR := Color("#99fe8e")
+const METER_RED_COLOR := Color("#a6291f")
+const BLESSINGS_FLASH_DURATION := 1.0
+const BLESSINGS_FADE_DURATION := 0.5
 
 @export var dialogue_screen : Control
 @export var title_screen : Control
@@ -13,16 +17,32 @@ const PORTRAIT_DIRECTORY := "res://assets/images/characters/"
 
 var on_title_screen = false
 var portrait_cache : Dictionary = {}
+var blessings_base_modulate := Color.WHITE
+var faith_base_modulate := Color.WHITE
+var strain_base_modulate := Color.WHITE
+var last_faith := 0
+var last_strain := 0
+var blessings_tween: Tween
+var faith_tween: Tween
+var strain_tween: Tween
 
 func _ready() -> void:
 	Dialogue.advanced_day.connect(_on_advanced_day)
 	Dialogue.advanced_entry.connect(_on_advanced_entry)
 	Dialogue.blessings_awarded.connect(_on_blessings_awarded)
+	Dialogue.blessings_changed.connect(_on_blessings_changed)
 	Dialogue.meters_changed.connect(_on_meters_changed)
 	Dialogue.game_over_triggered.connect(_on_game_over_triggered)
 	
 	if pointsText != null:
-		pointsText.visible = false
+		blessings_base_modulate = pointsText.modulate
+		_update_blessings_display(Dialogue.shift_blessings, Dialogue.blessings_quota)
+	if faithText != null:
+		faith_base_modulate = faithText.modulate
+	if strainText != null:
+		strain_base_modulate = strainText.modulate
+	last_faith = Dialogue.mortal_faith
+	last_strain = Dialogue.reality_strain
 	
 	_apply_meters(Dialogue.mortal_faith, Dialogue.reality_strain)
 	update_character()
@@ -44,16 +64,53 @@ func _on_game_over_triggered(_ending_tag: String) -> void:
 	dayText.text = "Day " + str(Dialogue.day_counter)
 	update_character()
 
-func _on_blessings_awarded(points: int) -> void:
+func _on_blessings_changed(current: int, quota: int) -> void:
+	_update_blessings_display(current, quota)
+
+func _update_blessings_display(current: int, quota: int) -> void:
 	if pointsText == null:
-		push_warning("Points label is not assigned.")
 		return
 	
-	pointsText.text = "+ " + str(points)
-	pointsText.visible = true
+	pointsText.text = str(current) + "/" + str(quota)
+
+func _on_blessings_awarded(_points: int) -> void:
+	_flash_blessings()
+
+func _flash_blessings() -> void:
+	if pointsText == null:
+		return
+
+	if blessings_tween != null:
+		blessings_tween.kill()
+
+	pointsText.modulate = BLESSINGS_FLASH_COLOR
+	blessings_tween = create_tween()
+	blessings_tween.tween_interval(BLESSINGS_FLASH_DURATION)
+	blessings_tween.tween_property(pointsText, "modulate", blessings_base_modulate, BLESSINGS_FADE_DURATION)
 
 func _on_meters_changed(faith: int, strain: int) -> void:
 	_apply_meters(faith, strain)
+	if faith != last_faith:
+		var faith_color := BLESSINGS_FLASH_COLOR if faith > last_faith else METER_RED_COLOR
+		faith_tween = _flash_label(faithText, faith_base_modulate, faith_tween, faith_color)
+	if strain != last_strain:
+		var strain_color := METER_RED_COLOR if strain > last_strain else BLESSINGS_FLASH_COLOR
+		strain_tween = _flash_label(strainText, strain_base_modulate, strain_tween, strain_color)
+	last_faith = faith
+	last_strain = strain
+
+func _flash_label(label: Label, base_modulate: Color, current_tween: Tween, flash_color: Color) -> Tween:
+	if label == null:
+		return current_tween
+
+	if current_tween != null:
+		current_tween.kill()
+
+	label.modulate = flash_color
+	var tween := create_tween()
+	tween.tween_interval(BLESSINGS_FLASH_DURATION)
+	tween.tween_property(label, "modulate", base_modulate, BLESSINGS_FADE_DURATION)
+	return tween
 
 func _apply_meters(faith: int, strain: int) -> void:
 	if faithText != null:

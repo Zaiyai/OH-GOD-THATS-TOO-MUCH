@@ -40,8 +40,8 @@ title_screen = NodePath("title_screen")
 dayText = NodePath("DayContainer/Day")
 characterTexture = NodePath("CharacterContainer/Character")
 pointsText = NodePath("TopBar/StatsContainer/VBoxContainer/Stats/PopupContainer/Label")
-faithText = NodePath("TopBar/StatsContainer/VBoxContainer/Stats/HBoxContainer/FaithMeter")
-strainText = NodePath("TopBar/StatsContainer/VBoxContainer/Stats/HBoxContainer2/StrainMeter")
+faithText = NodePath("TopBar/StatsContainer/VBoxContainer/Stats/FaithContainer/FaithMeter")
+strainText = NodePath("TopBar/StatsContainer/VBoxContainer/Stats/StrainContainer/StrainMeter")
 
 [node name="DayContainer" type="MarginContainer" parent="User Interface" unique_id=630058787]
 offset_right = 58.0
@@ -81,10 +81,10 @@ visible = false
 [node name="PointsIcon" parent="User Interface/TopBar/StatsContainer/VBoxContainer/Stats/PopupContainer" parent_id_path=PackedInt32Array(485907154, 562292919) index="1" unique_id=614401051]
 custom_minimum_size = Vector2(50, 50)
 
-[node name="FaithIcon" parent="User Interface/TopBar/StatsContainer/VBoxContainer/Stats/HBoxContainer" parent_id_path=PackedInt32Array(485907154, 1697605041) index="0" unique_id=1819588360]
+[node name="FaithIcon" parent="User Interface/TopBar/StatsContainer/VBoxContainer/Stats/FaithContainer" parent_id_path=PackedInt32Array(485907154, 1697605041) index="0" unique_id=1819588360]
 custom_minimum_size = Vector2(60, 60)
 
-[node name="StrainIcon" parent="User Interface/TopBar/StatsContainer/VBoxContainer/Stats/HBoxContainer2" parent_id_path=PackedInt32Array(485907154, 1342798851) index="0" unique_id=1350510014]
+[node name="StrainIcon" parent="User Interface/TopBar/StatsContainer/VBoxContainer/Stats/StrainContainer" parent_id_path=PackedInt32Array(485907154, 1342798851) index="0" unique_id=1350510014]
 custom_minimum_size = Vector2(60, 60)
 
 [node name="SettingsPopup" parent="User Interface" unique_id=609990656 instance=ExtResource("7_gh441")]
