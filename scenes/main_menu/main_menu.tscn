@@ -112,5 +112,6 @@ bus = &"Music"
 [connection signal="pressed" from="ButtonContainer/NewGameBtn" to="." method="_on_new_game_btn_pressed"]
 [connection signal="pressed" from="ButtonContainer/SetttingsBtn" to="." method="_on_setttings_btn_pressed"]
 [connection signal="pressed" from="SettingsPopup/Margin/Root/HBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="SettingsPopup/Margin/Root/Body/Sidebar/sidebarList/exitBtn" to="." method="_on_exit_btn_pressed"]
 
 [editable path="SettingsPopup"]

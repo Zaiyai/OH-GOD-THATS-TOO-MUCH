@@ -17,3 +17,6 @@ func _on_new_game_btn_pressed() -> void:
 func _on_setttings_btn_pressed() -> void:
 	settings_popup.visible = true
 	buttons_container.visible = false
+
+func _on_exit_btn_pressed() -> void:
+	get_tree().quit()

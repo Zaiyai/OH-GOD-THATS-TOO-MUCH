@@ -262,6 +262,23 @@ toggle_mode = true
 text = "CREDITS"
 alignment = 2
 
+[node name="exitBtn" type="Button" parent="Margin/Root/Body/Sidebar/sidebarList" unique_id=1634458156]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.6509804, 0.16078432, 0.12156863, 1)
+theme_override_colors/font_pressed_color = Color(0.6509804, 0.16078432, 0.12156863, 1)
+theme_override_colors/font_hover_color = Color(0.6509804, 0.16078432, 0.12156863, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.6509804, 0.16078432, 0.12156863, 1)
+theme_override_fonts/font = ExtResource("2_pvgcr")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_gn6xx")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dw77s")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pvgcr")
+toggle_mode = true
+text = "EXIT"
+alignment = 2
+
 [node name="PanelContainer" type="PanelContainer" parent="Margin/Root/Body" unique_id=229684527]
 layout_mode = 2
 size_flags_horizontal = 3

@@ -86,6 +86,7 @@ bus = &"Music"
 [connection signal="gui_input" from="User Interface/title_screen" to="User Interface" method="_on_title_screen_gui_input"]
 [connection signal="pressed" from="User Interface/TopBar/MenuContainer/MenuButton" to="." method="_on_menu_button_pressed"]
 [connection signal="pressed" from="User Interface/SettingsPopup/Margin/Root/HBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="User Interface/SettingsPopup/Margin/Root/Body/Sidebar/sidebarList/exitBtn" to="." method="_on_exit_btn_pressed"]
 
 [editable path="User Interface/DialogueScreen"]
 [editable path="User Interface/DialogueScreen/DialogueContainer/DialogueBox"]
