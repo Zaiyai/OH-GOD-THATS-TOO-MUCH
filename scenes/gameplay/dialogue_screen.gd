@@ -25,6 +25,9 @@ func _input(event: InputEvent) -> void:
 	if not is_visible_in_tree():
 		return
 
+	if _settings_popup_is_open():
+		return
+
 	if Dialogue.current_entry_type == "wish" and Dialogue.is_last_text:
 		return
 
@@ -33,9 +36,22 @@ func _input(event: InputEvent) -> void:
 			Dialogue.advance_text()
 	elif event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			Dialogue.advance_text()
+			call_deferred("_advance_text_if_available")
 	elif event is InputEventScreenTouch and event.pressed:
-		Dialogue.advance_text()
+		call_deferred("_advance_text_if_available")
+
+func _advance_text_if_available() -> void:
+	if not is_visible_in_tree() or _settings_popup_is_open():
+		return
+
+	if Dialogue.current_entry_type == "wish" and Dialogue.is_last_text:
+		return
+
+	Dialogue.advance_text()
+
+func _settings_popup_is_open() -> bool:
+	var settings_popup := get_node_or_null("../SettingsPopup") as Control
+	return settings_popup != null and settings_popup.is_visible_in_tree()
 
 func _on_advanced_text() -> void:
 	toggle_input_type()
