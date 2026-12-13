@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://pcosxg30kkx2"]
 
-[ext_resource type="Script" uid="uid://d2foraj2g2ymq" path="res://scenes/gameplay/dialogue_screen.gd" id="1_uhn5l"]
+[ext_resource type="Script" uid="uid://d2foraj2g2ymq" path="res://Scenes/gameplay/dialogue_screen.gd" id="1_uhn5l"]
 [ext_resource type="FontFile" uid="uid://bnu5lnfh6dbti" path="res://assets/fonts/ShortStack-Regular.ttf" id="2_qiggc"]
-[ext_resource type="Script" uid="uid://bdotx1iba7dmg" path="res://scenes/gameplay/text_box.gd" id="3_20570"]
-[ext_resource type="PackedScene" uid="uid://qrkot3ef6p3" path="res://scenes/gameplay/dialogueBox.tscn" id="3_alaat"]
+[ext_resource type="Script" uid="uid://bdotx1iba7dmg" path="res://Scenes/gameplay/text_box.gd" id="3_20570"]
+[ext_resource type="PackedScene" uid="uid://qrkot3ef6p3" path="res://Scenes/gameplay/dialogueBox.tscn" id="3_alaat"]
 [ext_resource type="Script" uid="uid://byogkig1cwd48" path="res://Scenes/gameplay/voice_player.gd" id="5_voice"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qiggc"]
@@ -80,7 +80,7 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[node name="DialogueScreen" type="Control" unique_id=530766272 node_paths=PackedStringArray("bottomContainer", "characterNameContainer", "characterText", "dialogueText", "spaceHelperText", "textbox", "submitButton")]
+[node name="DialogueScreen2" type="Control" unique_id=530766272 node_paths=PackedStringArray("bottomContainer", "characterNameContainer", "characterText", "dialogueText", "spaceHelperText", "textbox", "submitButton")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -224,7 +224,7 @@ polygon = PackedVector2Array(361.75653, 270.3784, 328.3695, 325.49316, 411, 277,
 [node name="ChimeAudioPlayer" type="AudioStreamPlayer" parent="." unique_id=1115840756]
 bus = &"SFX"
 
-[node name="VoiceAudioPlayer" type="AudioStreamPlayer" parent="."]
+[node name="VoiceAudioPlayer" type="AudioStreamPlayer" parent="." unique_id=498189823]
 bus = &"Voice"
 script = ExtResource("5_voice")
 

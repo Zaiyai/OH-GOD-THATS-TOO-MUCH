@@ -22,10 +22,20 @@ func _ready() -> void:
 	dialogueText.text = Dialogue.current_text
 
 func _input(event: InputEvent) -> void:
+	if not is_visible_in_tree():
+		return
+
+	if Dialogue.current_entry_type == "wish" and Dialogue.is_last_text:
+		return
+
 	if event is InputEventKey and event.keycode == KEY_SPACE:
 		if event.pressed and not event.echo:
-			if !(Dialogue.current_entry_type == "wish" && Dialogue.is_last_text):
-				Dialogue.advance_text()
+			Dialogue.advance_text()
+	elif event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			Dialogue.advance_text()
+	elif event is InputEventScreenTouch and event.pressed:
+		Dialogue.advance_text()
 
 func _on_advanced_text() -> void:
 	toggle_input_type()
