@@ -27,7 +27,7 @@ var current_text : String
 var is_last_text : bool
 
 func _ready() -> void:
-	for i in range(6):
+	for i in range(1,7):
 		days.append(_load_dialogue_day(i))
 	current_day = days[0]
 	current_entry = current_day["entries"][0]

@@ -1,367 +1,367 @@
 {
   "day": 1,
   "entries": [
-    {
-      "type": "message",
-      "character": "Bathala",
-      "variants": [
-        {
-          "node_id": "BATHALA_01_INTRO",
-          "conditions": {},
-          "dialogues": [
-            "Another one takes the position.",
-            "The Malayari before you was asked for money. He granted one copper coin. One. Nobody believed in him anymore. Poof.",
-            "The one before him never hit the Blessings Quota. Poof.",
-            "And the one before THAT overloaded reality. Monkeys as big as trees. Dragons eating the moon, with sound effects. We had to remove him.",
-            "Your assignment is simple. Hear the prayers of mortals and answer their wishes.",
-            "Do not mistake this for a game. Your work has consequences.",
+	{
+	  "type": "message",
+	  "character": "Bathala",
+	  "variants": [
+		{
+		  "node_id": "BATHALA_01_INTRO",
+		  "conditions": {},
+		  "dialogues": [
+			"Another one takes the position.",
+			"The Malayari before you was asked for money. He granted one copper coin. One. Nobody believed in him anymore. Poof.",
+			"The one before him never hit the Blessings Quota. Poof.",
+			"And the one before THAT overloaded reality. Monkeys as big as trees. Dragons eating the moon, with sound effects. We had to remove him.",
+			"Your assignment is simple. Hear the prayers of mortals and answer their wishes.",
+			"Do not mistake this for a game. Your work has consequences.",
             "Begin."
-          ]
-        }
-      ]
-    },
-    {
-      "type": "wish",
-      "character": "Mang Barya",
-      "variants": [
-        {
-          "node_id": "BARYA_01_TUTORIAL",
-          "conditions": {},
-          "dialogues": [
-            "I haven't eaten much today. Even a few pieces of pandesal would be enough.",
+		  ]
+		}
+	  ]
+	},
+	{
+	  "type": "wish",
+	  "character": "Mang Barya",
+	  "variants": [
+		{
+		  "node_id": "BARYA_01_TUTORIAL",
+		  "conditions": {},
+		  "dialogues": [
+			"I haven't eaten much today. Even a few pieces of pandesal would be enough.",
             "I don't need anything fancy. I just want something to fill my stomach."
-          ],
-          "tutorial": "Type how you grant each wish. Too plain and they stop believing. Too wild and reality strains.",
-          "domain_keywords": [
-            "bread",
-            "pandesal",
-            "food",
-            "eat",
-            "warm",
-            "basket",
-            "bakery",
-            "meal",
-            "stomach",
+		  ],
+		  "tutorial": "Type how you grant each wish. Too plain and they stop believing. Too wild and reality strains.",
+		  "domain_keywords": [
+			"bread",
+			"pandesal",
+			"food",
+			"eat",
+			"warm",
+			"basket",
+			"bakery",
+			"meal",
+			"stomach",
             "fill"
-          ],
-          "negative_triggers": [
-            "poison",
-            "rock",
-            "dirt",
-            "giant",
-            "explode",
-            "infinite",
-            "mountain",
-            "rot",
-            "mold",
+		  ],
+		  "negative_triggers": [
+			"poison",
+			"rock",
+			"dirt",
+			"giant",
+			"explode",
+			"infinite",
+			"mountain",
+			"rot",
+			"mold",
             "choke"
-          ],
-          "outcomes": {
-            "negative": {
-              "adds_tag": "BARYA_D1_NEG",
-              "faith_delta": -10,
-              "strain_delta": 20
-            },
-            "neutral": {
-              "adds_tag": "BARYA_D1_NEU",
-              "faith_delta": 2,
-              "strain_delta": 4
-            },
-            "positive": {
-              "adds_tag": "BARYA_D1_POS",
-              "faith_delta": 12,
-              "strain_delta": 10
-            }
-          }
-        }
-      ]
-    },
-    {
-      "type": "wish",
-      "character": "Juan",
-      "variants": [
-        {
-          "node_id": "JUAN_01_GIFT",
-          "conditions": {},
-          "dialogues": [
-            "There's a girl I like. I met her at the library, and she's always helping people.",
+		  ],
+		  "outcomes": {
+			"negative": {
+			  "adds_tag": "BARYA_D1_NEG",
+			  "faith_delta": -10,
+			  "strain_delta": 20
+			},
+			"neutral": {
+			  "adds_tag": "BARYA_D1_NEU",
+			  "faith_delta": 2,
+			  "strain_delta": 4
+			},
+			"positive": {
+			  "adds_tag": "BARYA_D1_POS",
+			  "faith_delta": 12,
+			  "strain_delta": 10
+			}
+		  }
+		}
+	  ]
+	},
+	{
+	  "type": "wish",
+	  "character": "Juan",
+	  "variants": [
+		{
+		  "node_id": "JUAN_01_GIFT",
+		  "conditions": {},
+		  "dialogues": [
+			"There's a girl I like. I met her at the library, and she's always helping people.",
             "I want to give her something that shows I appreciate her. I wish I could find the perfect gift for her."
-          ],
-          "domain_keywords": [
-            "gift",
-            "book",
-            "bookmark",
-            "flower",
-            "note",
-            "library",
-            "thoughtful",
-            "present",
-            "appreciate",
+		  ],
+		  "domain_keywords": [
+			"gift",
+			"book",
+			"bookmark",
+			"flower",
+			"note",
+			"library",
+			"thoughtful",
+			"present",
+			"appreciate",
             "charm"
-          ],
-          "negative_triggers": [
-            "stalk",
-            "creep",
-            "lock",
-            "chain",
-            "explode",
-            "curse",
-            "spy",
-            "love potion",
-            "force",
+		  ],
+		  "negative_triggers": [
+			"stalk",
+			"creep",
+			"lock",
+			"chain",
+			"explode",
+			"curse",
+			"spy",
+			"love potion",
+			"force",
             "weird"
-          ],
-          "outcomes": {
-            "negative": {
-              "adds_tag": "JUAN_D1_CREEP",
-              "faith_delta": -12,
-              "strain_delta": 22
-            },
-            "neutral": {
-              "adds_tag": "JUAN_D1_NEU",
-              "faith_delta": 2,
-              "strain_delta": 5
-            },
-            "positive": {
-              "adds_tag": "JUAN_D1_CHARM",
-              "faith_delta": 14,
-              "strain_delta": 12
-            }
-          }
-        }
-      ]
-    },
-    {
-      "type": "wish",
-      "character": "Mang Kanor",
-      "variants": [
-        {
-          "node_id": "KANOR_01_PEACE",
-          "conditions": {},
-          "dialogues": [
-            "Work keeps me away from home more often than I'd like. I barely get to spend time with my family.",
+		  ],
+		  "outcomes": {
+			"negative": {
+			  "adds_tag": "JUAN_D1_CREEP",
+			  "faith_delta": -12,
+			  "strain_delta": 22
+			},
+			"neutral": {
+			  "adds_tag": "JUAN_D1_NEU",
+			  "faith_delta": 2,
+			  "strain_delta": 5
+			},
+			"positive": {
+			  "adds_tag": "JUAN_D1_CHARM",
+			  "faith_delta": 14,
+			  "strain_delta": 12
+			}
+		  }
+		}
+	  ]
+	},
+	{
+	  "type": "wish",
+	  "character": "Mang Kanor",
+	  "variants": [
+		{
+		  "node_id": "KANOR_01_PEACE",
+		  "conditions": {},
+		  "dialogues": [
+			"Work keeps me away from home more often than I'd like. I barely get to spend time with my family.",
             "I wish they could have a peaceful day together, without worrying about anything for once."
-          ],
-          "domain_keywords": [
-            "peace",
-            "family",
-            "home",
-            "rest",
-            "calm",
-            "quiet",
-            "together",
-            "meal",
-            "comfort",
+		  ],
+		  "domain_keywords": [
+			"peace",
+			"family",
+			"home",
+			"rest",
+			"calm",
+			"quiet",
+			"together",
+			"meal",
+			"comfort",
             "safe"
-          ],
-          "negative_triggers": [
-            "fired",
-            "lose job",
-            "trap",
-            "freeze",
-            "sleep forever",
-            "coma",
-            "storm",
-            "accident",
-            "broke",
+		  ],
+		  "negative_triggers": [
+			"fired",
+			"lose job",
+			"trap",
+			"freeze",
+			"sleep forever",
+			"coma",
+			"storm",
+			"accident",
+			"broke",
             "curse"
-          ],
-          "outcomes": {
-            "negative": {
-              "adds_tag": "KANOR_D1_NEG",
-              "faith_delta": -14,
-              "strain_delta": 24
-            },
-            "neutral": {
-              "adds_tag": "KANOR_D1_NEU",
-              "faith_delta": 2,
-              "strain_delta": 5
-            },
-            "positive": {
-              "adds_tag": "KANOR_D1_POS",
-              "faith_delta": 14,
-              "strain_delta": 12
-            }
-          }
-        }
-      ]
-    },
-    {
-      "type": "wish",
-      "character": "Anonymous NPC 1",
-      "variants": [
-        {
-          "node_id": "ANON1_01_HARVEST",
-          "conditions": {},
-          "dialogues": [
+		  ],
+		  "outcomes": {
+			"negative": {
+			  "adds_tag": "KANOR_D1_NEG",
+			  "faith_delta": -14,
+			  "strain_delta": 24
+			},
+			"neutral": {
+			  "adds_tag": "KANOR_D1_NEU",
+			  "faith_delta": 2,
+			  "strain_delta": 5
+			},
+			"positive": {
+			  "adds_tag": "KANOR_D1_POS",
+			  "faith_delta": 14,
+			  "strain_delta": 12
+			}
+		  }
+		}
+	  ]
+	},
+	{
+	  "type": "wish",
+	  "character": "Anonymous NPC 1",
+	  "variants": [
+		{
+		  "node_id": "ANON1_01_HARVEST",
+		  "conditions": {},
+		  "dialogues": [
             "Please let our palay harvest be enough this season. My family is counting on it."
-          ],
-          "domain_keywords": [
-            "palay",
-            "rice",
-            "harvest",
-            "crop",
-            "rain",
-            "sun",
-            "field",
-            "grain",
-            "bountiful",
+		  ],
+		  "domain_keywords": [
+			"palay",
+			"rice",
+			"harvest",
+			"crop",
+			"rain",
+			"sun",
+			"field",
+			"grain",
+			"bountiful",
             "farm"
-          ],
-          "negative_triggers": [
-            "locust",
-            "flood",
-            "drought",
-            "burn",
-            "rot",
-            "giant",
-            "monster",
-            "poison",
-            "wither",
+		  ],
+		  "negative_triggers": [
+			"locust",
+			"flood",
+			"drought",
+			"burn",
+			"rot",
+			"giant",
+			"monster",
+			"poison",
+			"wither",
             "storm"
-          ],
-          "outcomes": {
-            "negative": {
-              "adds_tag": "ANON1_D1_NEG",
-              "faith_delta": -10,
-              "strain_delta": 20
-            },
-            "neutral": {
-              "adds_tag": "ANON1_D1_NEU",
-              "faith_delta": 2,
-              "strain_delta": 5
-            },
-            "positive": {
-              "adds_tag": "ANON1_D1_POS",
-              "faith_delta": 12,
-              "strain_delta": 12
-            }
-          }
-        }
-      ]
-    },
-    {
-      "type": "wish",
-      "character": "Anonymous NPC 2",
-      "variants": [
-        {
-          "node_id": "ANON2_01_STORE",
-          "conditions": {},
-          "dialogues": [
+		  ],
+		  "outcomes": {
+			"negative": {
+			  "adds_tag": "ANON1_D1_NEG",
+			  "faith_delta": -10,
+			  "strain_delta": 20
+			},
+			"neutral": {
+			  "adds_tag": "ANON1_D1_NEU",
+			  "faith_delta": 2,
+			  "strain_delta": 5
+			},
+			"positive": {
+			  "adds_tag": "ANON1_D1_POS",
+			  "faith_delta": 12,
+			  "strain_delta": 12
+			}
+		  }
+		}
+	  ]
+	},
+	{
+	  "type": "wish",
+	  "character": "Anonymous NPC 2",
+	  "variants": [
+		{
+		  "node_id": "ANON2_01_STORE",
+		  "conditions": {},
+		  "dialogues": [
             "I wish my sari-sari store would get more customers. It's been a slow month, and I'm starting to worry about our expenses."
-          ],
-          "domain_keywords": [
-            "store",
-            "sari-sari",
-            "customers",
-            "shop",
-            "buyers",
-            "goods",
-            "coin",
-            "business",
-            "neighbors",
+		  ],
+		  "domain_keywords": [
+			"store",
+			"sari-sari",
+			"customers",
+			"shop",
+			"buyers",
+			"goods",
+			"coin",
+			"business",
+			"neighbors",
             "prosper"
-          ],
-          "negative_triggers": [
-            "rob",
-            "steal",
-            "stampede",
-            "riot",
-            "hypnotize",
-            "mind control",
-            "collapse",
-            "burn",
-            "debt",
+		  ],
+		  "negative_triggers": [
+			"rob",
+			"steal",
+			"stampede",
+			"riot",
+			"hypnotize",
+			"mind control",
+			"collapse",
+			"burn",
+			"debt",
             "empty"
-          ],
-          "outcomes": {
-            "negative": {
-              "adds_tag": "ANON2_D1_NEG",
-              "faith_delta": -10,
-              "strain_delta": 20
-            },
-            "neutral": {
-              "adds_tag": "ANON2_D1_NEU",
-              "faith_delta": 2,
-              "strain_delta": 5
-            },
-            "positive": {
-              "adds_tag": "ANON2_D1_POS",
-              "faith_delta": 12,
-              "strain_delta": 12
-            }
-          }
-        }
-      ]
-    },
-    {
-      "type": "wish",
-      "character": "Beatrice",
-      "variants": [
-        {
-          "node_id": "BEATRICE_01_CONFIDENCE",
-          "conditions": {},
-          "dialogues": [
-            "Juan has been trying so hard to make someone happy, but he keeps doubting himself.",
+		  ],
+		  "outcomes": {
+			"negative": {
+			  "adds_tag": "ANON2_D1_NEG",
+			  "faith_delta": -10,
+			  "strain_delta": 20
+			},
+			"neutral": {
+			  "adds_tag": "ANON2_D1_NEU",
+			  "faith_delta": 2,
+			  "strain_delta": 5
+			},
+			"positive": {
+			  "adds_tag": "ANON2_D1_POS",
+			  "faith_delta": 12,
+			  "strain_delta": 12
+			}
+		  }
+		}
+	  ]
+	},
+	{
+	  "type": "wish",
+	  "character": "Beatrice",
+	  "variants": [
+		{
+		  "node_id": "BEATRICE_01_CONFIDENCE",
+		  "conditions": {},
+		  "dialogues": [
+			"Juan has been trying so hard to make someone happy, but he keeps doubting himself.",
             "I wish I could help him feel more confident. He deserves to know that someone cares about him."
-          ],
-          "domain_keywords": [
-            "confidence",
-            "courage",
-            "encourage",
-            "support",
-            "friend",
-            "care",
-            "smile",
-            "believe",
-            "kind",
+		  ],
+		  "domain_keywords": [
+			"confidence",
+			"courage",
+			"encourage",
+			"support",
+			"friend",
+			"care",
+			"smile",
+			"believe",
+			"kind",
             "warmth"
-          ],
-          "negative_triggers": [
-            "arrogant",
-            "ego",
-            "delusion",
-            "reckless",
-            "humiliate",
-            "mock",
-            "shout",
-            "force",
-            "brainwash",
+		  ],
+		  "negative_triggers": [
+			"arrogant",
+			"ego",
+			"delusion",
+			"reckless",
+			"humiliate",
+			"mock",
+			"shout",
+			"force",
+			"brainwash",
             "hurt"
-          ],
-          "outcomes": {
-            "negative": {
-              "adds_tag": "BEATRICE_D1_NEG",
-              "faith_delta": -10,
-              "strain_delta": 20
-            },
-            "neutral": {
-              "adds_tag": "BEATRICE_D1_NEU",
-              "faith_delta": 2,
-              "strain_delta": 5
-            },
-            "positive": {
-              "adds_tag": "BEATRICE_D1_POS",
-              "faith_delta": 12,
-              "strain_delta": 12
-            }
-          }
-        }
-      ]
-    },
-    {
-      "type": "message",
-      "character": "Bathala",
-      "variants": [
-        {
-          "node_id": "BATHALA_01_OUTRO",
-          "conditions": {},
-          "dialogues": [
-            "The prayers will not cease. Be ready to hear them again.",
+		  ],
+		  "outcomes": {
+			"negative": {
+			  "adds_tag": "BEATRICE_D1_NEG",
+			  "faith_delta": -10,
+			  "strain_delta": 20
+			},
+			"neutral": {
+			  "adds_tag": "BEATRICE_D1_NEU",
+			  "faith_delta": 2,
+			  "strain_delta": 5
+			},
+			"positive": {
+			  "adds_tag": "BEATRICE_D1_POS",
+			  "faith_delta": 12,
+			  "strain_delta": 12
+			}
+		  }
+		}
+	  ]
+	},
+	{
+	  "type": "message",
+	  "character": "Bathala",
+	  "variants": [
+		{
+		  "node_id": "BATHALA_01_OUTRO",
+		  "conditions": {},
+		  "dialogues": [
+			"The prayers will not cease. Be ready to hear them again.",
             "Remember: every decree carries consequences. Their effects will reveal themselves in time."
-          ]
-        }
-      ]
-    }
+		  ]
+		}
+	  ]
+	}
   ]
 }
