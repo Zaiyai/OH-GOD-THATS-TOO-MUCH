@@ -1,6 +1,20 @@
 {
   "day": 7,
   "blessings_quota": 0,
+  "failure_warnings": {
+	"QUOTA": [
+	  "Your Blessings have fallen below the required quota for today.",
+	  "I will allow you to continue, but fail again tomorrow and your service will end."
+	],
+	"FAITH": [
+	  "Mortal Faith has fallen to nothing.",
+	  "Restore the faith of the mortals tomorrow, or you will be forgotten."
+	],
+	"STRAIN": [
+	  "Reality Strain has reached its limit.",
+	  "Restore the balance tomorrow, or reality itself will shatter."
+	]
+	},
   "entries": [
 	{
 	  "type": "message",
@@ -106,7 +120,7 @@
 		{
 		  "node_id": "ENDING_QUOTA_MISSED",
 			"ending": "Quota Missed",
-			"ending_subtitle": "The Blessings quota was not fulfilled by Day 7.",
+			"ending_subtitle": "The Blessings quota was not fulfilled.",
 		  "game_over": true,
 		  "conditions": {
 			"excludes": [

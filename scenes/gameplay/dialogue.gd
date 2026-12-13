@@ -41,6 +41,12 @@ var word_fatigue: Dictionary = {}
 var shift_blessings := 0
 var total_blessings := 0
 var blessings_quota := 0
+var quota_warning_active := false
+var faith_warning_active := false
+var strain_warning_active := false
+var faith_hit_today := false
+var strain_hit_today := false
+var showing_day_end_warning := false
 
 var mortal_faith := STARTING_FAITH
 var reality_strain := STARTING_STRAIN
@@ -77,11 +83,20 @@ func _ready() -> void:
 
 # Restore every value that should be fresh at the start of a new run.
 func reset_run() -> void:
+	if showing_day_end_warning:
+		current_day["entries"].pop_back()
+
 	mortal_faith = STARTING_FAITH
 	reality_strain = STARTING_STRAIN
 	shift_blessings = 0
 	total_blessings = 0
 	blessings_quota = 0
+	quota_warning_active = false
+	faith_warning_active = false
+	strain_warning_active = false
+	faith_hit_today = false
+	strain_hit_today = false
+	showing_day_end_warning = false
 	is_game_over = false
 	tags.clear()
 	word_fatigue.clear()
@@ -117,6 +132,7 @@ func _index_endings() -> void:
 				endings_by_node_id[node_id] = {"entry": entry, "variant": variant}
 
 func has_conditions(variant: Dictionary) -> bool:
+	if !variant.has("conditions"): return false
 	return !variant["conditions"].is_empty()
 
 func update_character() -> void:
@@ -128,7 +144,7 @@ func update_character() -> void:
 
 func check_if_last_text() -> void:
 	is_last_text = false
-	if (text_counter + 1) > current_variant["dialogues"].size() - 1:
+	if (text_counter + 1) > current_dialogue.size() - 1:
 		is_last_text = true
 
 func apply_variant_tag(variant: Dictionary) -> void:
@@ -244,14 +260,18 @@ func _check_fail_states() -> bool:
 	if tags.has("TERESA_ALL_POSITIVE"):
 		return false
 
-	# Reality Shatters wins if both meters reach their fail state together.
+	# Fail only when the same meter reaches its limit on consecutive days.
 	if reality_strain >= MAX_METER:
-		_trigger_game_over("STRAIN_MAX")
-		return true
+		if strain_warning_active:
+			_trigger_game_over("STRAIN_MAX")
+			return true
+		strain_hit_today = true
 
 	if mortal_faith <= 0:
-		_trigger_game_over("FAITH_ZERO")
-		return true
+		if faith_warning_active:
+			_trigger_game_over("FAITH_ZERO")
+			return true
+		faith_hit_today = true
 
 	return false
 
@@ -427,14 +447,11 @@ func advance_day() -> void:
 		_complete_ending()
 		return
 
-	# The Blessings Quota is only judged at the end of the final working shift
-	# (Day 6). Missing an earlier day's quota must not interrupt the run; the
-	# ending is decided on Day 7.
-	if day_counter == MAX_DAY - 1:
-		if not _shift_quota_met():
-			_trigger_quota_failure()
-			return
-		_append_tag("BLESSINGS_QUOTA_MET")
+	if showing_day_end_warning:
+		current_day["entries"].pop_back()
+		showing_day_end_warning = false
+	elif _process_day_end():
+		return
 
 	shift_blessings = 0
 	day_counter += 1
@@ -442,10 +459,76 @@ func advance_day() -> void:
 	entry_counter = 0
 	text_counter = 0
 	word_fatigue.clear()
+	faith_hit_today = false
+	strain_hit_today = false
 	blessings_quota = int(current_day.get("blessings_quota", 0))
 	update_entry()
 	blessings_changed.emit(shift_blessings, blessings_quota)
 	advanced_day.emit()
+
+func _process_day_end() -> bool:
+	var warning_dialogues: Array[String] = []
+
+	if not _shift_quota_met():
+		if quota_warning_active:
+			_trigger_quota_failure()
+			return true
+		quota_warning_active = true
+		_append_failure_warning(warning_dialogues, "QUOTA")
+	else:
+		quota_warning_active = false
+
+	if tags.has("TERESA_ALL_POSITIVE"):
+		faith_warning_active = false
+		strain_warning_active = false
+	else:
+		if faith_hit_today:
+			faith_warning_active = true
+			_append_failure_warning(warning_dialogues, "FAITH")
+		else:
+			faith_warning_active = false
+
+		if strain_hit_today:
+			strain_warning_active = true
+			_append_failure_warning(warning_dialogues, "STRAIN")
+		else:
+			strain_warning_active = false
+
+	if day_counter == MAX_DAY - 1 and _shift_quota_met():
+		_append_tag("BLESSINGS_QUOTA_MET")
+
+	if not warning_dialogues.is_empty():
+		_show_day_end_warnings(warning_dialogues)
+		return true
+
+	return false
+
+func _append_failure_warning(dialogues: Array[String], warning_type: String) -> void:
+	var failure_warnings: Dictionary = days[MAX_DAY].get("failure_warnings", {})
+	var warning_lines: Variant = failure_warnings.get(warning_type)
+	if not warning_lines is Array:
+		push_error("Missing failure warning lines for " + warning_type)
+		return
+
+	for line in warning_lines:
+		dialogues.append(str(line))
+
+func _show_day_end_warnings(dialogues: Array[String]) -> void:
+	var warning_entry := {
+		"type": "message",
+		"character": "Bathala",
+		"variants": [{
+			"expression": "negative",
+			"portrait": "bathala 2.png",
+			"dialogues": dialogues,
+		}],
+	}
+	current_day["entries"].append(warning_entry)
+	entry_counter = current_day["entries"].size() - 1
+	text_counter = 0
+	showing_day_end_warning = true
+	update_entry()
+	advanced_entry.emit()
 
 func _shift_quota_met() -> bool:
 	return shift_blessings >= blessings_quota
@@ -463,7 +546,7 @@ func advance_entry() -> void:
 	advanced_entry.emit()
 
 func advance_text() -> void:
-	if (text_counter + 1) > current_variant["dialogues"].size() - 1:
+	if (text_counter + 1) > current_dialogue.size() - 1:
 		advance_entry()
 		return
 	text_counter += 1
