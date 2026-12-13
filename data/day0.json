@@ -13,12 +13,14 @@
 		  "portrait": "bathala 1.png",
 		  "dialogues": [
 			"Another one takes the position.",
-			"The Malayari before you was asked for money. He granted one copper coin. One. Nobody believed in him anymore. Poof.",
-			"The one before him never hit the Blessings Quota. Poof.",
-			"And the one before THAT overloaded reality. Monkeys as big as trees. Dragons eating the moon. We had to remove him.",
+			"The Malayari before you was asked for money. He granted one copper coin. One. Nobody believed in him anymore. (that candle on the top left is how much people believe in you)",
+			"And the one before that overloaded reality. Monkeys as big as trees. Dragons eating the moon. We had to remove him. (that pot lid is how much reality is messing up)",
 			"Your assignment is simple. Hear the prayers of mortals and answer their wishes.",
+			"BUT! The more absurd your wishes, the higher your points. And there is a quota on points every other day. (that scroll is how much points you have)",
+			"Why? Because I said so.",
 			"Do not mistake this for a game. Your work has consequences.",
-            "Begin."
+			"Begin.",
+			"(Type how you grant each wish. Too plain and they stop believing. Too wild and reality strains.)"
 		  ],
 		  "tutorial": "Type how you grant each wish. Too plain and they stop believing. Too wild and reality strains."
 		}
