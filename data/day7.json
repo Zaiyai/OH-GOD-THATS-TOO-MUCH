@@ -18,6 +18,8 @@
               "TERESA_ALL_POSITIVE"
             ]
           },
+          "expression": "negative",
+          "portrait": "bathala 2.png",
           "dialogues": [
             "The mortals have forgotten you.",
             "Their prayers have faded. Their faith has disappeared.",
@@ -38,6 +40,8 @@
               "TERESA_ALL_POSITIVE"
             ]
           },
+          "expression": "negative",
+          "portrait": "bathala 2.png",
           "dialogues": [
             "You have allowed reality to become unstable.",
             "The balance has collapsed beyond repair.",
@@ -63,6 +67,8 @@
               "TERESA_W3_NEG"
             ]
           },
+          "expression": "negative",
+          "portrait": "aling theresa negative_.png",
           "dialogues": [
             "So that's your answer.",
             "After everything I've asked of you, this is what you chose.",
@@ -84,6 +90,8 @@
               "GAME_OVER_INTERRUPTED"
             ]
           },
+          "expression": "idle",
+          "portrait": "bathala 2.png",
           "dialogues": [
             "Your final day of service has ended.",
             "No more wishes will be brought before you today. Your work will now be judged.",
@@ -101,6 +109,8 @@
               "BLESSINGS_QUOTA_MET"
             ]
           },
+          "expression": "negative",
+          "portrait": "bathala 2.png",
           "dialogues": [
             "You have failed to meet the required Blessings Quota.",
             "Your assignment was clear. You were given the responsibility of answering mortal wishes, and you failed to fulfill your divine duty.",
@@ -132,6 +142,8 @@
               "KANOR_LEFT_PERMANENT"
             ]
           },
+          "expression": "positive",
+          "portrait": "mangKanorPositive.png",
           "dialogues": [
             "I finally get to spend Sundays with my family.",
             "For once, I won't have to choose between another shift and being there for JunJun.",
@@ -163,6 +175,8 @@
               "PRIMARY_ENDING_AWARDED"
             ]
           },
+          "expression": "positive",
+          "portrait": "mariaPositive.png",
           "dialogues": [
             "The tutoring corner is finally possible.",
             "I want it to be a place where children can learn without worrying about how much their families can afford.",
@@ -195,6 +209,8 @@
               "PRIMARY_ENDING_AWARDED"
             ]
           },
+          "expression": "positive",
+          "portrait": "juanPOSITIVE.png",
           "dialogues": [
             "I know we still have a lot to understand about each other.",
             "But I'm glad we decided to try again.",
@@ -221,6 +237,8 @@
               "PRIMARY_ENDING_AWARDED"
             ]
           },
+          "expression": "positive",
+          "portrait": "juanPOSITIVE.png",
           "dialogues": [
             "I've spent so much time worrying about whether someone would choose me.",
             "I didn't realize how much I had overlooked the people who were already there.",
@@ -249,6 +267,8 @@
               "PRIMARY_ENDING_AWARDED"
             ]
           },
+          "expression": "idle",
+          "portrait": "bathala 1.png",
           "dialogues": [
             "Your service has been completed.",
             "You have fulfilled the required quota, but your work has not brought about a greater resolution.",
@@ -276,6 +296,8 @@
               "GAME_OVER_INTERRUPTED"
             ]
           },
+          "expression": "idle",
+          "portrait": "aling theresa.png",
           "dialogues": [
             "I made sure your service wouldn't end here.",
             "Don't mistake that for kindness. I simply decided you deserved another chance.",
