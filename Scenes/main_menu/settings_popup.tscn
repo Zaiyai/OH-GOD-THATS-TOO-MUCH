@@ -268,7 +268,6 @@ size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_1f8g2")
 
 [node name="GameplayPage" type="VBoxContainer" parent="Margin/Root/Body/PanelContainer" unique_id=2068250049]
-visible = false
 layout_mode = 2
 theme_override_constants/separation = 12
 
@@ -673,6 +672,7 @@ theme_override_font_sizes/font_size = 12
 text = "Uses an alternative readable font."
 
 [node name="CreditsPage" type="VBoxContainer" parent="Margin/Root/Body/PanelContainer" unique_id=1729863964]
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 20
 
@@ -787,7 +787,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.17112228, 0.14282528, 0.13047063, 1)
 theme_override_fonts/font = ExtResource("2_pvgcr")
 theme_override_font_sizes/font_size = 16
-text = "cycolour"
+text = "joshiel-ldc"
 
 [node name="Label6" type="Label" parent="Margin/Root/Body/PanelContainer/CreditsPage/VO" unique_id=1962847343]
 layout_mode = 2
@@ -801,7 +801,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.17112228, 0.14282528, 0.13047063, 1)
 theme_override_fonts/font = ExtResource("2_pvgcr")
 theme_override_font_sizes/font_size = 16
-text = "cycolour"
+text = "Narisha"
 
 [node name="Space6" type="Control" parent="Margin/Root/Body/PanelContainer/CreditsPage/VO" unique_id=1525615675]
 layout_mode = 2
@@ -818,7 +818,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.17112228, 0.14282528, 0.13047063, 1)
 theme_override_fonts/font = ExtResource("2_pvgcr")
 theme_override_font_sizes/font_size = 16
-text = "cycolour"
+text = "Elisha"
 
 [node name="Label10" type="Label" parent="Margin/Root/Body/PanelContainer/CreditsPage/VO" unique_id=930994288]
 layout_mode = 2
@@ -832,7 +832,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.17112228, 0.14282528, 0.13047063, 1)
 theme_override_fonts/font = ExtResource("2_pvgcr")
 theme_override_font_sizes/font_size = 16
-text = "cycolour"
+text = "Glanz"
 
 [node name="Space5" type="Control" parent="Margin/Root/Body/PanelContainer/CreditsPage/VO" unique_id=860216537]
 layout_mode = 2
@@ -849,7 +849,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.17112228, 0.14282528, 0.13047063, 1)
 theme_override_fonts/font = ExtResource("2_pvgcr")
 theme_override_font_sizes/font_size = 16
-text = "cycolour"
+text = "esnupipat"
 
 [node name="Label13" type="Label" parent="Margin/Root/Body/PanelContainer/CreditsPage/VO" unique_id=2085137448]
 layout_mode = 2
@@ -863,7 +863,6 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.17112228, 0.14282528, 0.13047063, 1)
 theme_override_fonts/font = ExtResource("2_pvgcr")
 theme_override_font_sizes/font_size = 16
-text = "cycolour"
 
 [node name="Space9" type="Control" parent="Margin/Root/Body/PanelContainer/CreditsPage/VO" unique_id=1527404026]
 layout_mode = 2
@@ -880,7 +879,6 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.17112228, 0.14282528, 0.13047063, 1)
 theme_override_fonts/font = ExtResource("2_pvgcr")
 theme_override_font_sizes/font_size = 16
-text = "cycolour"
 
 [node name="Label18" type="Label" parent="Margin/Root/Body/PanelContainer/CreditsPage/VO" unique_id=961878238]
 layout_mode = 2
@@ -894,7 +892,6 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.17112228, 0.14282528, 0.13047063, 1)
 theme_override_fonts/font = ExtResource("2_pvgcr")
 theme_override_font_sizes/font_size = 16
-text = "cycolour"
 
 [node name="HSeparator" type="HSeparator" parent="Margin/Root/Body/PanelContainer/CreditsPage" unique_id=1871495784]
 layout_mode = 2
@@ -904,7 +901,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.17112228, 0.14282528, 0.13047063, 1)
 theme_override_fonts/font = ExtResource("2_pvgcr")
 theme_override_font_sizes/font_size = 16
-text = "Made in 7 days. For the MFG Gambler's Jam"
+text = "Made in 8 days. For the MFG Gambler's Jam"
 
 [connection signal="pressed" from="Margin/Root/Body/Sidebar/sidebarList/gameplayBtn" to="." method="_on_gameplay_btn_pressed"]
 [connection signal="pressed" from="Margin/Root/Body/Sidebar/sidebarList/displayBtn" to="." method="_on_display_btn_pressed"]
