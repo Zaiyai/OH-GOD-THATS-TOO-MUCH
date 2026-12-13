@@ -77,6 +77,15 @@ visible = false
 
 [node name="TopBar" parent="User Interface" unique_id=485907154 instance=ExtResource("4_m3hu3")]
 
+[node name="PointsIcon" parent="User Interface/TopBar/StatsContainer/VBoxContainer/Stats/PopupContainer" parent_id_path=PackedInt32Array(485907154, 562292919) index="1" unique_id=614401051]
+custom_minimum_size = Vector2(50, 50)
+
+[node name="FaithIcon" parent="User Interface/TopBar/StatsContainer/VBoxContainer/Stats/HBoxContainer" parent_id_path=PackedInt32Array(485907154, 1697605041) index="0" unique_id=1819588360]
+custom_minimum_size = Vector2(60, 60)
+
+[node name="StrainIcon" parent="User Interface/TopBar/StatsContainer/VBoxContainer/Stats/HBoxContainer2" parent_id_path=PackedInt32Array(485907154, 1342798851) index="0" unique_id=1350510014]
+custom_minimum_size = Vector2(60, 60)
+
 [node name="SettingsPopup" parent="User Interface" unique_id=609990656 instance=ExtResource("7_gh441")]
 visible = false
 
