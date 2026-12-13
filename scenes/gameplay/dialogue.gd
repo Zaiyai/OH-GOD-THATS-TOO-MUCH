@@ -9,7 +9,7 @@ signal advanced_text()
 var tags: Array[String] = []
 
 var days: Array[Dictionary] = []
-var day_counter := 6
+var day_counter := 0
 var current_day : Dictionary
 
 var entry_counter := 0
@@ -59,7 +59,7 @@ func check_if_last_text() -> void:
 func apply_variant_tag(variant: Dictionary) -> void:
 	if variant.has("adds_tag"):
 		var tag = variant["adds_tag"]
-		if not tags.has(tag):
+		if not tags.has(tag):	
 			tags.append(tag)
 
 func advance_day() -> void:
