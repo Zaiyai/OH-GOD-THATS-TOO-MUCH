@@ -110,7 +110,7 @@ grow_horizontal = 0
 theme_override_constants/margin_top = 30
 theme_override_constants/margin_right = 30
 
-[node name="MenuButton" type="Button" parent="MenuContainer" unique_id=1846276455]
+[node name="MenuButton" type="Button" parent="MenuContainer" unique_id=1846276455 groups=["turn_page_button"]]
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 mouse_default_cursor_shape = 2
