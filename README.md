@@ -3,6 +3,8 @@
 # OH, GOD! THAT'S... TOO MUCH!
 `A game made in 8 days, for the MFG Gambler's Jam. Play as a god and grant your people's wishes in whimsical and exaggerated ways!`
 
+## Play it on:  &nbsp; [![Itch.io](https://img.shields.io/badge/itch.io-%23FF0B34.svg?style=for-the-badge&logo=Itch.io&logoColor=white)](https://cycolour.itch.io/oh-god-thats-too-much)
+
 ## Screenshots:
 <div align="center">
   <img src="docs/screenshots%20%281%29.png" alt="Screenshot1" width="400">
